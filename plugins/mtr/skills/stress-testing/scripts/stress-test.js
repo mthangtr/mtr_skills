@@ -360,12 +360,31 @@ const snapshot = () => JSON.stringify({
   agents: { spawned, cap: MAX_AGENTS, dropped }, contract: scope, claimResults, estimate, calibration, disputes: disputeLog, reportCorrections: notes, history, ledger,
 }, null, 1)
 
+// A ledger can exceed one tool call's output (a 380 KB ledger was lost this way), so it is
+// written in numbered parts, each checked by length, and joined by a script, not retyped.
+const PART_CHARS = 20000
+function ledgerParts(text) {
+  const parts = []
+  let cur = ''
+  for (const line of text.split('\n')) {
+    if (cur && cur.length + line.length + 1 > PART_CHARS) { parts.push(cur); cur = '' }
+    cur += (cur ? '\n' : '') + line
+  }
+  if (cur) parts.push(cur)
+  return parts
+}
+
 async function writeReport(label) {
+  const parts = ledgerParts(snapshot())
+  const dir = `${OUT}/ledger.parts`
+  const lens = parts.map(p => p.length).join(',')
   return run(
     `Write two files. Do not add findings, verdicts or opinions of your own; render the data.
-1. ${OUT}/ledger.json: exactly this JSON, unmodified:
-${snapshot()}
-2. ${OUT}/REPORT.md, rendered from that JSON, in this order:
+1. ${OUT}/ledger.json, in ${parts.length} parts. Write each part below verbatim, one Write call per part, to ${dir}/NN.txt (NN = 01, 02, ...). Keep every character. Do not shorten, reformat or summarise any part. Then run this command exactly; it checks each part's length, joins them, validates the JSON and removes the parts:
+python3 -c "import json,os,sys; d='${dir}'; L=[${lens}]; P=[open(os.path.join(d,'%02d.txt'%(i+1))).read().strip('\\n') for i in range(len(L))]; bad=[i+1 for i,(p,n) in enumerate(zip(P,L)) if len(p)!=n]; bad and sys.exit('rewrite parts %s: length mismatch'%bad); t=chr(10).join(P); json.loads(t); open('${OUT}/ledger.json','w').write(t); [os.remove(os.path.join(d,f)) for f in os.listdir(d)]; os.rmdir(d); print('ok')"
+If it names parts, rewrite those parts and run it again until it prints ok.
+${parts.map((p, i) => `----- part ${String(i + 1).padStart(2, '0')} (${p.length} chars) -----\n${p}\n`).join('')}----- end of parts -----
+2. ${OUT}/REPORT.md, rendered from ${OUT}/ledger.json (read the file; do not work from memory), in this order:
    - Verdict line: status, each condition verbatim, then each note verbatim under 'Known risks'. One sentence on what the status means: PASS = no open blocker and the panel met its calibration threshold; FAIL = a critical/major defect is unfixed, unchecked, unverified or waiting on a decision; UNPROVEN = no open blocker found, but the panel missed too many planted defects (or calibration did not run), so the review, not the artifact, must be redone. Notes (unverifiable claims, residual estimate, budget skips) never change the status.
    - Blockers table: id, severity, location, title, status, evidence type, evidence (short), what changed. Every CONFIRMED/FIXED/VERIFIED/UNRESOLVED/DECISION_NEEDED blocker.
    - Decisions needed: each with its options. These defects are still present in the delivered artifact; say so.
