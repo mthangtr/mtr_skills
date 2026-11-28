@@ -70,6 +70,8 @@ Each run ends at its verdict. The loop that improves an artifact is:
 3. Start a fresh run, with the previous `ledger.json` in `sources` so settled findings are not raised again.
 4. Stop at PASS.
 
+**Cap: two runs per artifact.** Run 1 finds and fixes. Run 2 checks those fixes, then runs the dispute test and calibration. If run 2 does not pass, apply its fixes and decisions, record what is left as known risk, and move the remaining assurance to executable checks: tests or computed examples tied to the artifact's requirement IDs. Each review-and-fix round adds text, and the added text yields new findings. In observed runs (finance-core 14 then 16 confirmed blockers, most in freshly fixed text), more rounds moved the defects around rather than removing them. The fixer therefore prefers fixes that remove or simplify over fixes that add rules.
+
 Quality is shown to be rising when each fresh run confirms fewer new blockers while calibration holds. Escalate instead of running again when either of these happens:
 
 - **The same region yields confirmed blockers in three runs.** The design of that part is wrong, not its wording. Stop patching and redesign that part with the user.
