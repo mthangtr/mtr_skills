@@ -33,7 +33,8 @@ const RESEARCHER = A.researcherType === null ? undefined : (A.researcherType || 
 const T = TIERS[A.tier || 'standard']
 if (!T) throw new Error(`unknown tier ${A.tier}`)
 const MAX_AGENTS = A.maxAgents || T.maxAgents
-const RESERVE = T.disputePasses + 1                // always kept for the report writers (one draft per dispute pass + final)
+const PART_WRITERS_RESERVE = 12
+const RESERVE = PART_WRITERS_RESERVE + 1           // always kept for the final report: part writers + joiner/renderer
 const LATE_RESERVE = T.disputers + 1 + T.votes + (FIX === 'none' ? 0 : 3)  // kept for the dispute test: disputers + dedup + one verify batch + fix/regress/delta
 const FIX_RESERVE = FIX === 'none' ? 0 : 3         // kept for the first fix cycle: fix + regress + delta
 const CALIBRATE = T.calibrate && A.calibrate !== false
@@ -355,19 +356,35 @@ function verdict() {
   conditions.push(...proof)
   return { status, openBlockers: open.map(e => `${e.id} ${e.status}`), conditions, notes }
 }
-const snapshot = () => JSON.stringify({
-  verdict: verdict(), artifact: ARTS, output: current(), fixMode: FIX, tier: A.tier || 'standard',
-  agents: { spawned, cap: MAX_AGENTS, dropped }, contract: scope, claimResults, estimate, calibration, disputes: disputeLog, reportCorrections: notes, history, ledger,
-}, null, 1)
 
-// A ledger can exceed one tool call's output (a 380 KB ledger was lost this way), so it is
-// written in numbered parts, each checked by length, and joined by a script, not retyped.
-const PART_CHARS = 20000
-function ledgerParts(text) {
+// Persistence. A workflow script has no file access, so every file is written by an agent that re-emits the data.
+// One agent cannot re-emit a 400 KB ledger (two runs lost theirs that way), so:
+// - mid-run readers (disputers) get the data inline in their prompt; no file is written mid-run;
+// - at the end, the ledger is cut to its reviewable core (findings, statuses, short evidence, short votes,
+//   changes, options, claim verdicts) and written by parallel part writers, each one part of at most
+//   PART_CHARS that it checks by length; one agent joins the parts and renders REPORT.md from the file.
+const PART_CHARS = 15000
+const PART_WRITERS = PART_WRITERS_RESERVE          // part size grows if the ledger is larger
+const cut = (x, n) => { const t = String(x ?? ''); return t.length <= n ? t : t.slice(0, n) + '…' }
+const coreData = () => ({
+  verdict: verdict(), artifact: ARTS, output: current(), fixMode: FIX, tier: A.tier || 'standard',
+  agents: { spawned, cap: MAX_AGENTS, dropped }, estimate, calibration, disputes: disputeLog, history, reportCorrections: notes,
+  requirements: (scope && scope.requirements) || [],
+  claims: claimResults.map(c => ({ ...c, evidence: cut(c.evidence, 240) })),
+  findings: ledger.map(e => ({
+    id: e.id, title: e.title, location: e.location, kind: e.kind, severity: e.severity, status: e.status,
+    finders: e.finders, round: e.round, fixAttempts: e.fixAttempts, reopens: e.reopens,
+    evidence: cut(e.evidence, 500), failureScenario: cut(e.failureScenario, 300), change: cut(e.change, 500),
+    options: (e.options || []).map(o => cut(o, 400)),
+    votes: (e.votes || []).map(v => ({ lens: v.lens, upheld: v.upheld, severity: v.severity, evidenceType: v.evidenceType, why: cut(v.evidence, 240) })),
+    history: (e.history || []).slice(-3).map(h => cut(h, 200)),
+  })),
+})
+function splitLines(text, size) {
   const parts = []
   let cur = ''
   for (const line of text.split('\n')) {
-    if (cur && cur.length + line.length + 1 > PART_CHARS) { parts.push(cur); cur = '' }
+    if (cur && cur.length + line.length + 1 > size) { parts.push(cur); cur = '' }
     cur += (cur ? '\n' : '') + line
   }
   if (cur) parts.push(cur)
@@ -375,23 +392,32 @@ function ledgerParts(text) {
 }
 
 async function writeReport(label) {
-  const parts = ledgerParts(snapshot())
+  const text = JSON.stringify(coreData(), null, 1)
+  const parts = splitLines(text, Math.max(PART_CHARS, Math.ceil(text.length / PART_WRITERS) + 2000))
   const dir = `${OUT}/ledger.parts`
+  const name = i => `${dir}/${String(i + 1).padStart(2, '0')}.txt`
+  const written = await parallel(parts.map((p, i) => () => run(
+    `Write the text between the markers to ${name(i)}, verbatim, with one Write call. Keep every character; do not shorten, reformat or summarise. Then run: python3 -c "import sys; t=open('${name(i)}').read().strip(chr(10)); sys.exit(0 if len(t)==${p.length} else 'length %d, expected ${p.length}'%len(t))" and, if it fails, rewrite the file and run it again until it exits 0. Return only "ok" or the error.
+-----BEGIN-----
+${p}
+-----END-----`,
+    { label: `${label} part ${i + 1}/${parts.length}`, phase: 'Report', effort: 'low', model: M.mech }, true,
+  )))
+  const missing = written.map((w, i) => (w ? null : i + 1)).filter(Boolean)
+  if (missing.length) log(`${label}: ledger parts ${missing.join(', ')} not written`)
   const lens = parts.map(p => p.length).join(',')
   return run(
-    `Write two files. Do not add findings, verdicts or opinions of your own; render the data.
-1. ${OUT}/ledger.json, in ${parts.length} parts. Write each part below verbatim, one Write call per part, to ${dir}/NN.txt (NN = 01, 02, ...). Keep every character. Do not shorten, reformat or summarise any part. Then run this command exactly; it checks each part's length, joins them, validates the JSON and removes the parts:
-python3 -c "import json,os,sys; d='${dir}'; L=[${lens}]; P=[open(os.path.join(d,'%02d.txt'%(i+1))).read().strip('\\n') for i in range(len(L))]; bad=[i+1 for i,(p,n) in enumerate(zip(P,L)) if len(p)!=n]; bad and sys.exit('rewrite parts %s: length mismatch'%bad); t=chr(10).join(P); json.loads(t); open('${OUT}/ledger.json','w').write(t); [os.remove(os.path.join(d,f)) for f in os.listdir(d)]; os.rmdir(d); print('ok')"
-If it names parts, rewrite those parts and run it again until it prints ok.
-${parts.map((p, i) => `----- part ${String(i + 1).padStart(2, '0')} (${p.length} chars) -----\n${p}\n`).join('')}----- end of parts -----
-2. ${OUT}/REPORT.md, rendered from ${OUT}/ledger.json (read the file; do not work from memory), in this order:
+    `Join the ledger parts, then render the report. Do not add findings, verdicts or opinions of your own.
+1. Run exactly: python3 -c "import json,os,sys; d='${dir}'; L=[${lens}]; P=[open(os.path.join(d,'%02d.txt'%(i+1))).read().strip(chr(10)) for i in range(len(L))]; bad=[i+1 for i,(p,n) in enumerate(zip(P,L)) if len(p)!=n]; bad and sys.exit('parts %s wrong length'%bad); t=chr(10).join(P); json.loads(t); open('${OUT}/ledger.json','w').write(t); [os.remove(os.path.join(d,f)) for f in os.listdir(d)]; os.rmdir(d); print('ok')"
+   If it fails, write "LEDGER NOT WRITTEN: <error>" as the first line of REPORT.md and continue from the parts that exist.
+2. Write ${OUT}/REPORT.md from ${OUT}/ledger.json (read the file with python or jq; do not work from memory), in this order:
    - Verdict line: status, each condition verbatim, then each note verbatim under 'Known risks'. One sentence on what the status means: PASS = no open blocker and the panel met its calibration threshold; FAIL = a critical/major defect is unfixed, unchecked, unverified or waiting on a decision; UNPROVEN = no open blocker found, but the panel missed too many planted defects (or calibration did not run), so the review, not the artifact, must be redone. Notes (unverifiable claims, residual estimate, budget skips) never change the status.
    - Blockers table: id, severity, location, title, status, evidence type, evidence (short), what changed. Every CONFIRMED/FIXED/VERIFIED/UNRESOLVED/DECISION_NEEDED blocker.
    - Decisions needed: each with its options. These defects are still present in the delivered artifact; say so.
    - Rejected findings: id, title, why refuted (from votes). A reader must see what was considered and dismissed.
    - Claims coverage: count by verdict; list every FAILS, UNVERIFIABLE and NOT_CHECKED claim with what would check it.
    - Noted (not gating): improvements, questions, minor defects, one line each.
-   - Method and limits: tier, agents spawned/cap, steps skipped for budget (verbatim), finders run, verification votes, capture-recapture estimate (a lower-biased estimate, roughly ±30%), calibration result or "not measured", dispute passes and outcomes, report corrections.
+   - Method and limits: tier, agents spawned/cap, steps skipped for budget (verbatim), finders run, verification votes, capture-recapture estimate (a lower-biased estimate, roughly ±30%), calibration result or "not measured", dispute passes and outcomes, report corrections. Say that ledger.json holds evidence and votes cut to short excerpts.
 Write for a reader with no other context: every statement in the report must be traceable to an entry in ledger.json.`,
     { label, phase: 'Report', effort: 'low', model: M.mech }, true,
   )
@@ -400,20 +426,19 @@ Write for a reader with no other context: every statement in the report must be 
 // ---------------------------------------------------------------- Dispute test: cold agents see only the outputs
 const DISPUTE_LENSES = [
   'the artifact as it now stands: find any remaining critical/major defect against the contract',
-  'the report: find a confirmed finding that is wrong, a rejected finding that is real, or a report statement ledger.json does not support',
+  'the ledger: find a confirmed finding that is wrong, a rejected finding that is real, or a status or change the artifact does not support',
   'coverage and fixes: find a requirement or claim nobody checked, or a fix that asserts a fact/value with no support (invented content)',
 ]
 late = true
 for (let pass = 1; pass <= T.disputePasses; pass++) {
-  phase('Report')
-  await writeReport(`report draft #${pass}`)
   phase('Dispute')
+  const reviewData = JSON.stringify(coreData())
   const lensSet = DISPUTE_LENSES.slice(0, T.disputers)
   if (!canSpawn(lensSet.length)) { dropped.push(`dispute pass ${pass}`); log(`budget: dispute pass ${pass} skipped`); break }
   const outs = await parallel(lensSet.map((d, i) => () => run(
     `${COLD}
 A stress-test claims the files below are correct. Dispute them. Focus: ${d}.
-Files: ${current().join(', ')} (artifact as delivered), ${ARTS.join(', ')} (original), ${OUT}/REPORT.md, ${OUT}/ledger.json.
+Files: ${current().join(', ')} (artifact as delivered), ${ARTS.join(', ')} (original).\nThe stress-test's ledger (its findings, verdicts, votes, fixes and claim checks; evidence cut to excerpts) is this JSON, not a file:\n${reviewData}
 Report only disputes you can establish with evidence; critical/major only (minor issues are already listed as known).
 ${EVIDENCE_RULE}`,
     { label: `dispute ${pass}.${i + 1}`, phase: 'Dispute', schema: DISPUTE_SCHEMA, effort: 'high', model: M.read, agentType: RESEARCHER },

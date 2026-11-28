@@ -45,7 +45,7 @@ Why each mechanism exists, with sources: `references/evidence.md`.
 
 2. **Opt-in.** Run the workflow directly when the user typed `/stress-testing` or asked for a stress test, workflow or ultracode. Otherwise, state the tier, the agent cap and the fact that it spawns subagents, then ask before running.
 3. **Run.** Call `Workflow({scriptPath: "<skillDir>/scripts/stress-test.js", args: {...}})`. Pass `args` as a JSON object, not a string.
-4. **Report.** Give the user the verdict exactly as returned, each condition verbatim, and the open blockers and decisions needed. Include the paths to `REPORT.md`, `ledger.json` and the fixed artifact. Also state agents spawned against the cap, and anything the run skipped for budget.
+4. **Report.** Give the user the verdict exactly as returned, each condition verbatim, and the open blockers and decisions needed. Include the paths to `REPORT.md`, `ledger.json` and the fixed artifact. `ledger.json` holds every finding, status, change and claim verdict, with evidence and votes cut to excerpts, because a script cannot write files and an agent cannot re-emit a full 400 KB ledger. If `REPORT.md` starts with `LEDGER NOT WRITTEN`, say so. Also state agents spawned against the cap, and anything the run skipped for budget.
 
 ## Verdict
 
