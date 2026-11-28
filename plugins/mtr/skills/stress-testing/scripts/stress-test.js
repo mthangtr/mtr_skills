@@ -392,12 +392,18 @@ function splitLines(text, size) {
 }
 
 async function writeReport(label) {
-  const text = JSON.stringify(coreData(), null, 1)
+  // One JSON record per line, so indentation carries no meaning: the harness indents prompt lines and a
+  // writer may keep or drop that indent, so every check strips each line and counts UTF-16 units.
+  const { requirements, claims, findings, ...meta } = coreData()
+  const records = [{ k: 'meta', ...meta }, ...requirements.map(r => ({ k: 'requirement', ...r })), ...claims.map(c => ({ k: 'claim', ...c })), ...findings.map(f => ({ k: 'finding', ...f }))]
+  const text = records.map(r => JSON.stringify(r)).join('\n')
   const parts = splitLines(text, Math.max(PART_CHARS, Math.ceil(text.length / PART_WRITERS) + 2000))
+  const size = q => q.split('\n').reduce((n, l) => n + l.trim().length, 0)
   const dir = `${OUT}/ledger.parts`
-  const name = i => `${dir}/${String(i + 1).padStart(2, '0')}.txt`
+  const name = i => `${dir}/${String(i + 1).padStart(2, '0')}.jsonl`
+  const count = "sum(len(l.strip().encode('utf-16-le'))//2 for l in open(F).read().split(chr(10)))"
   const written = await parallel(parts.map((p, i) => () => run(
-    `Write the text between the markers to ${name(i)}, verbatim, with one Write call. Keep every character; do not shorten, reformat or summarise. Then run: python3 -c "import sys; t=open('${name(i)}').read().strip(chr(10)); sys.exit(0 if len(t)==${p.length} else 'length %d, expected ${p.length}'%len(t))" and, if it fails, rewrite the file and run it again until it exits 0. Return only "ok" or the error.
+    `Write the lines between the markers to ${name(i)}, verbatim, with one Write call. Each line is one JSON record; keep every line and every character inside it; do not shorten, reformat or summarise. Then run: python3 -c "import sys; F='${name(i)}'; n=${count}; sys.exit(0 if n==${size(p)} else 'size %d, expected ${size(p)}'%n)" and, if it fails, rewrite the file and run it again until it exits 0. Return only "ok" or the error.
 -----BEGIN-----
 ${p}
 -----END-----`,
@@ -405,10 +411,11 @@ ${p}
   )))
   const missing = written.map((w, i) => (w ? null : i + 1)).filter(Boolean)
   if (missing.length) log(`${label}: ledger parts ${missing.join(', ')} not written`)
-  const lens = parts.map(p => p.length).join(',')
+  const sizes = parts.map(size).join(',')
+  const join = `import json,os,sys; d='${dir}'; S=[${sizes}]; F=[os.path.join(d,'%02d.jsonl'%(i+1)) for i in range(len(S))]; bad=[i+1 for i,f in enumerate(F) if not os.path.exists(f) or sum(len(l.strip().encode('utf-16-le'))//2 for l in open(f).read().split(chr(10)))!=S[i]]; bad and sys.exit('parts %s missing or wrong size'%bad); R=[json.loads(l) for f in F for l in open(f).read().split(chr(10)) if l.strip()]; m=[r for r in R if r['k']=='meta'][0]; rest=[r for r in R if r['k']!='meta']; m.pop('k'); out=dict(m, requirements=[], claims=[], findings=[]); [out[r.pop('k')+'s'].append(r) for r in rest]; json.dump(out, open('${OUT}/ledger.json','w'), ensure_ascii=False, indent=1); [os.remove(f) for f in F]; os.rmdir(d); print('ok')`
   return run(
     `Join the ledger parts, then render the report. Do not add findings, verdicts or opinions of your own.
-1. Run exactly: python3 -c "import json,os,sys; d='${dir}'; L=[${lens}]; P=[open(os.path.join(d,'%02d.txt'%(i+1))).read().strip(chr(10)) for i in range(len(L))]; bad=[i+1 for i,(p,n) in enumerate(zip(P,L)) if len(p)!=n]; bad and sys.exit('parts %s wrong length'%bad); t=chr(10).join(P); json.loads(t); open('${OUT}/ledger.json','w').write(t); [os.remove(os.path.join(d,f)) for f in os.listdir(d)]; os.rmdir(d); print('ok')"
+1. Run exactly: python3 -c "${join}"
    If it fails, write "LEDGER NOT WRITTEN: <error>" as the first line of REPORT.md and continue from the parts that exist.
 2. Write ${OUT}/REPORT.md from ${OUT}/ledger.json (read the file with python or jq; do not work from memory), in this order:
    - Verdict line: status, each condition verbatim, then each note verbatim under 'Known risks'. One sentence on what the status means: PASS = no open blocker and the panel met its calibration threshold; FAIL = a critical/major defect is unfixed, unchecked, unverified or waiting on a decision; UNPROVEN = no open blocker found, but the panel missed too many planted defects (or calibration did not run), so the review, not the artifact, must be redone. Notes (unverifiable claims, residual estimate, budget skips) never change the status.
