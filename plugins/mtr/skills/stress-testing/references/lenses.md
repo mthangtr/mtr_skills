@@ -1,10 +1,10 @@
 # Lens catalog
 
-A lens is a defect class one finder hunts for. Each finder gets one lens, so finders stay independent and their overlap means something (capture-recapture needs independent finders).
+A lens is a defect class one finder hunts for. Each finder gets one lens, so finders stay independent and look for different things.
 
 ## Default lenses by artifact type
 
-The scope agent picks the tier's number of lenses from the top of each list, and must always include `consistency` and `failure-scenarios`.
+The lead picks three lenses from the top of the list for the artifact type, always including `consistency` and `failure-scenarios`.
 
 | Artifact | Lenses, in priority order |
 |---|---|
