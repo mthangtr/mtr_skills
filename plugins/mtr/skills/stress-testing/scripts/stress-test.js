@@ -119,8 +119,7 @@ const history = []
 
 // ---------------------------------------------------------------- Scope
 phase('Scope')
-const scope = await run(
-  `${COLD}
+const SCOPE_PROMPT = `${COLD}
 Build the review contract for: ${ARTS.join(', ')}.
 Stated goal from the user: ${A.goal || '(none given; infer the purpose from the artifact and say so)'}
 Sources of truth to check against: ${[].concat(A.sources || []).join(', ') || '(none given; list any the artifact itself references, e.g. requirements docs, code it describes)'}
@@ -131,10 +130,15 @@ Return:
 - claims: every checkable statement the artifact makes (facts, numbers, guarantees, behaviours, causal "therefore"s, code behaviour). Exhaustive: a claim missing here is a claim nobody checks. Give each an id C1.. and a location.
 - oracles: the mechanical checks available (commands to run, code to execute, arithmetic, files to grep). Say "none" only after looking.
 - lenses: exactly ${T.lenses} lenses chosen from the catalog for this artifact type, each with a one-line focus tailored to this artifact. Always include "consistency" and "failure-scenarios".
-- outOfScope: what this review will not judge (style, preferences, redesigns the contract does not demand).`,
-  { label: 'scope', phase: 'Scope', schema: SCOPE_SCHEMA, effort: 'high', model: M.read, agentType: RESEARCHER },
-)
-if (!scope) throw new Error('scope agent failed; nothing to review')
+- outOfScope: what this review will not judge (style, preferences, redesigns the contract does not demand).`
+const scopeEmpty = x => !x || !x.lenses.length || !x.claims.length || !x.requirements.length
+let scope = await run(SCOPE_PROMPT, { label: 'scope', phase: 'Scope', schema: SCOPE_SCHEMA, effort: 'high', model: M.read, agentType: RESEARCHER })
+// A scope agent once returned a placeholder with no lenses, claims or requirements, and the run skipped discovery.
+if (scope && scopeEmpty(scope)) {
+  log('scope came back empty; asking once more')
+  scope = await run(`${SCOPE_PROMPT}\nYour previous answer had no lenses, claims or requirements. Read the artifact and return the full contract in one StructuredOutput call.`, { ...{ label: 'scope', phase: 'Scope', schema: SCOPE_SCHEMA, effort: 'high', model: M.read, agentType: RESEARCHER }, label: 'scope retry' })
+}
+if (scopeEmpty(scope)) throw new Error('scope returned no lenses, claims or requirements; nothing to review')
 const lenses = scope.lenses.slice(0, T.lenses)
 if (scope.lenses.length > T.lenses) log(`scope proposed ${scope.lenses.length} lenses; tier allows ${T.lenses}, kept: ${lenses.map(l => l.key).join(', ')}`)
 const CONTRACT = `Purpose: ${scope.purpose}
