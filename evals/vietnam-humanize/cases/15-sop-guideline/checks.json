@@ -1,0 +1,9 @@
+{
+  "mode": "humanize",
+  "kind": "doc",
+  "channel": "Internal SOP for pharmacy staff",
+  "tests": "Purpose and scope first; numbered imperative steps; every number and rule kept (2-8°C, 6 tháng, dược sĩ phụ trách, 2 giờ); slop opener and closer gone; no em dash, no được...bởi, no stock connectives.",
+  "must_contain": ["2\\s?[-–]\\s?8", "6 tháng", "dược sĩ phụ trách", "2 giờ", "vắc xin", "insulin", "số lô"],
+  "must_not_contain": ["—", "đóng vai trò", "Bên cạnh đó", "Hơn nữa", "Tóm lại", "nâng tầm", "tiến hành thực hiện", "được [^.]{1,40} bởi", "một cách cẩn thận", "trong bối cảnh"],
+  "judge_focus": "Một nhân viên kho mới có làm đúng từng bước ngay lần đầu đọc không? Mọi con số và trường hợp ngoại lệ còn nguyên, rõ ai làm gì không?"
+}

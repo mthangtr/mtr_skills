@@ -1,0 +1,70 @@
+# Document patterns: registers, shapes, invariants
+
+Load in step 3 for reports, proposals, guidelines, SOPs, technical docs and research text. Register and invariant rules distilled from [kkhanh-kas/humanizer-VietAcademic](https://github.com/kkhanh-kas/humanizer-VietAcademic) (MIT). The language reference still applies; where this file names a register rule, it wins for documents.
+
+## Registers
+
+Pick one from the document type and hold it start to end.
+
+| Register | For | Pronouns | Spoken particles | Typography |
+|---|---|---|---|---|
+| **Academic** (học thuật) | Thesis, journal paper, research proposal, literature review | *chúng tôi, tác giả, nhóm nghiên cứu*, or omit the subject; never *bạn*, never *nó* for a thing | None | Curved quotes `“ ”`, decimal comma `94,7%`, thousands with a full stop `187.700`, no semicolons in prose |
+| **Technical** (kỹ thuật) | README, API doc, RFC, setup guide, release notes | Neutral; *bạn* only inside direct steps | None | Code, commands, paths, identifiers and config untouched; decimal and quote style follow the doc set |
+| **Workplace** (công việc) | Status report, proposal, internal guideline, SOP, work email | Hierarchical (*anh/chị/em*, *Ban Giám đốc*, *quý đối tác*), never flattened to *bạn* | None | Follow the team's existing documents; dates `18/6/2026` |
+
+When editing, keep the document's existing typography consistent; when translating into Vietnamese, use the register's. Dates are day/month/year (`18/6/2026`), never month-first and never English month names.
+
+## Shapes
+
+The reader looks for one thing first. Put it first. In Humanize mode and in translation, a shape only reorders and rephrases what the source says: purpose, scope, order, consequences, deadlines and promises the source does not state stay out, and go to the questions if the reader needs them.
+
+- **Report** (tuần, tháng, dự án, sự cố): the conclusion and its numbers in the first two sentences (đạt hay không đạt, tăng hay giảm bao nhiêu so với gì), then the reasons the data supports, then the decision or help needed from the reader, with a date, said once. One table beats a paragraph of numbers; a cell with no data is "–", never a status the source does not give ("không đặt", "chưa có"). An unknown cause is written as unknown, with the check already under way if the source names one. The writer promises nothing the source does not ("em sẽ báo ngay").
+- **Proposal**: the request (what, how much, by when) first, then the problem with its evidence, the option chosen and the ones rejected with the reason, risks, the decision asked of the reader.
+- **Guideline / SOP**: purpose and scope in one or two sentences (who, which cases), then numbered steps, one action per step, imperative verb first ("Kiểm tra số lô trước khi nhập kho"), then exceptions and who to contact. Rules that must not be broken say so plainly ("bắt buộc", "không được").
+- **Technical doc**: what it does and for whom, prerequisites, the steps or the reference, then errors and fixes. A step the user types is a code block, copied exactly.
+- **Research text**: claim, evidence, citation, in that order inside the paragraph. Results already obtained are reported in past or plain present ("Mô hình đạt 94,7%"), not with *sẽ*. Limitations are stated where they apply, not saved for a closing paragraph of praise. Mandatory thesis headings (CHƯƠNG, KẾT LUẬN, TÀI LIỆU THAM KHẢO, HẠN CHẾ VÀ HƯỚNG PHÁT TRIỂN) stay; only the filler inside them goes.
+
+## Invariants
+
+These never change in a rewrite or translation:
+
+- Obligation and permission words: "cần" stays "cần", "phải" stays "phải", "nên" stays "nên"; "cần có phê duyệt" never becomes "chỉ được nhận khi có phê duyệt".
+- Author names in citations exactly as the source spells them: "Nguyen et al. (2024)" becomes "Nguyen và cộng sự (2024)", never "Nguyễn".
+- Every sentence of a translated source. Puffery in it is translated plainly ("BanHang SDK giúp tích hợp quản lý đơn hàng vào ứng dụng"), not dropped; headings keep their meaning ("Bắt đầu", not "Bắt đầu nhanh").
+
+- Citation tags and their position: `[1]`, `[3-5]`, `(Nguyễn và cộng sự, 2024)`, `(Smith et al., 2023)`.
+- Numbers, units, ranges, p-values, sample sizes, equations and LaTeX.
+- Code blocks, inline code, commands, file paths, endpoints, field and variable names, version numbers.
+- Quoted text and the names of laws, standards and documents (`Thông tư 89/2026/TT-BGDĐT`).
+- Hedges: "có thể", "bước đầu", "trong phạm vi mẫu", "chưa có ý nghĩa thống kê". A finding never gets stronger in translation.
+
+## Document slop and its fix
+
+| Slop | Fix |
+|---|---|
+| "có ý nghĩa lý luận và thực tiễn to lớn", "đặt nền móng vững chắc", "góp phần quan trọng vào sự phát triển" | State the contribution as a fact: what was built, measured or found. |
+| "Trong bối cảnh cuộc Cách mạng công nghiệp 4.0..." as an opener | Open on the problem the document addresses. |
+| "tiến hành thực hiện việc phân tích", "thực hiện việc đánh giá" | "phân tích", "đánh giá". |
+| "được ... bởi" | Agent first ("Nhóm nghiên cứu thu thập dữ liệu"), or "do ..." when the agent must be named. |
+| Chained *của* ("kết quả của việc đánh giá của nhóm") | Rebuild the phrase: "kết quả nhóm đánh giá". |
+| *các/những* before mass nouns ("các dữ liệu", "những thông tin") | "dữ liệu", "thông tin". |
+| A run of clipped one-clause sentences | Join clauses that depend on each other with *nên, do đó, nhờ đó, trong khi, khi, mà*. |
+| One sentence stacking three or four claims | Split where a new claim starts. |
+| A bold mini-heading on every bullet, title case in headings | Plain sentences; sentence case. |
+| "Tóm lại," closing paragraph restating the document | End on the decision, the next step or the limitation. |
+| Status-report fog ("đang được triển khai tích cực", "cơ bản hoàn thành") | The percentage, the date, what is left. |
+| A field-mismatched term ("y văn" outside medicine, "trạng thái nghệ thuật" for state of the art) | The word that field uses: "tài liệu", "các nghiên cứu trước", "mức tiên tiến hiện nay". |
+
+Text translated from Chinese adds its own tells: modifiers left before the noun, helper verbs (*tiến hành*, *thực hiện*) from 进行/实现, and false friends (*thủ đoạn* for 手段 means "phương pháp", *phương tiện* for 方便 means "thuận tiện").
+
+## Do not flag
+
+These are normal formal Vietnamese, not AI tells:
+
+- Long sentences of 25 to 45 syllables joined by *nhờ đó, qua đó, trong khi, đồng thời*, as long as they carry one line of reasoning.
+- Sino-Vietnamese terms for concepts ("khả năng xác minh", "tính khả thi"). Plain words still win for verbs and connectives (*nhưng*, not *song*).
+- *thì* in a condition or topic frame ("Nếu mẫu quá nhỏ thì kết quả không ổn định").
+- Subject ellipsis across sentences ("Qua đó, giảm sự phụ thuộc vào bên trung gian.").
+- *được* on its own ("Cấu hình được lưu tự động"); only the *được ... bởi* pair is a calque.
+- Established English terms (*blockchain, API, deadline, self-attention*) and a gloss at first use: "cơ chế tự chú ý (self-attention)".
+- Figure, table and citation callouts in brackets: `(Hình 2.1)`, `(Bảng 3.4)`, `(n = 30)`.

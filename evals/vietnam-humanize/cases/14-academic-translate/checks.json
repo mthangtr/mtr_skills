@@ -1,0 +1,9 @@
+{
+  "mode": "humanize",
+  "kind": "doc",
+  "channel": "Thesis results section, translated from English",
+  "tests": "Citations and numbers preserved in Vietnamese typography (94,7%, 1.200, p < 0,05); hedge 'may suggest' not strengthened; limitation kept; no được...bởi calque, no bạn, no semicolon.",
+  "must_contain": ["\\[3\\]", "Nguy[eễ]n", "2024", "94,7", "1\\.200", "3,1", "0,05", "Bảng 4\\.2", "14"],
+  "must_not_contain": ["\\bbạn\\b", "được [^.]{1,40} bởi", ";", "chứng minh", "khẳng định", "điều quan trọng cần lưu ý", "94\\.7", "1,200"],
+  "judge_focus": "Đọc có giống giảng viên Việt viết luận văn không, hay giống dịch máy? Mức độ chắc chắn ('may suggest', giới hạn mẫu) có giữ đúng không, hay bị nói mạnh lên?"
+}

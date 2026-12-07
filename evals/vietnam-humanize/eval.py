@@ -1,16 +1,21 @@
 #!/usr/bin/env python3
-"""Benchmark for the vietnam-humanize-copy skill: generate, grade, judge blind, report.
+"""Benchmark for the vietnam-humanize skill: generate, grade, judge blind, report.
 
-The lead agent runs the steps in RUN.md. This script does every deterministic part;
-subagents do the writing and the judging.
+Every model call is a headless `claude -p` with no tools, an empty MCP config, no user or
+project settings, and a short system prompt. The skill arm gets SKILL.md and references/*.md
+inlined in its system prompt. One call costs the prompt plus the answer (~1k tokens of
+overhead), not the ~45k a subagent loads, and the identical system prompt is cached across
+calls. See RUN.md.
 
-  python3 -I eval.py prepare --name R [--arms none,skill] [--reps 1] [--cases 01,04]
-      Write runs/R/jobs.json: one generation prompt per case x arm x rep.
+  python3 -I eval.py prepare --name R [--arms none,skill] [--reps 1] [--cases 01,04] [--model sonnet]
+      Write runs/R/jobs.json: one generation job per case x arm x rep.
       An arm is `none` (no skill), `skill` (the skill in this repo), or `label=/path/to/skill-dir`
       (e.g. an older version exported with `git archive`).
-  python3 -I eval.py grade R      Deterministic checks on every output -> runs/R/grades.json
-  python3 -I eval.py pair R       Blind X/Y pairs of the first two arms -> runs/R/judge_jobs.json
-  python3 -I eval.py report R     Unblind, aggregate -> runs/R/report.md, append HISTORY.md
+  python3 -I eval.py gen R [--workers 4]     Run every generation job with no output yet
+  python3 -I eval.py grade R                 Deterministic checks on every output -> runs/R/grades.json
+  python3 -I eval.py pair R [--seed N]       Blind X/Y pairs of the first two arms -> runs/R/judge_jobs.json
+  python3 -I eval.py judge R [--workers 4]   Run every judge job with no verdict yet
+  python3 -I eval.py report R                Unblind, aggregate -> runs/R/report.md, append HISTORY.md
 """
 import argparse
 import difflib
@@ -20,12 +25,14 @@ import random
 import re
 import subprocess
 import sys
+import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
-SKILL = REPO / "plugins/mtr/skills/vietnam-humanize-copy"
+SKILL = REPO / "plugins/mtr/skills/vietnam-humanize"
 CASES = HERE / "cases"
 RUNS = HERE / "runs"
 LANG = {"chinh_ta": 2.5, "ngu_phap": 3.0, "dung_tu": 2.5, "mach_lac": 2.0}  # max points, sum 10
@@ -33,27 +40,41 @@ COPY = ["dung_nguoi_doc", "thuyet_phuc", "trung_thuc"]  # 1-5
 CRITERIA = list(LANG) + COPY
 NUMBER = re.compile(r"\d+(?:[.,:/\-]\d+)*%?")
 
-GEN_COMMON = (
-    "Read the task in {brief}. Do it. The user is not available to answer questions right now.\n"
-    "Write ONLY the deliverable the task asks for (the copy, or the findings list for a review) to {output}. "
-    "Write everything else you would tell the user (questions, conflicts, notes, ledger) to {notes}. "
-    "Do not read anything else under {run_dir} except this instruction file. Do not run git commands or write files other than these two. Reply with one line: done."
+SYS_BASE = "You are a helpful assistant."
+SYS_SKILL = (
+    "For this task, follow the skill below. Its files are inlined. Where it says to run a script, "
+    "there are no tools here: do that check by reading, and leave scripts and tools out of your reply.\n\n{bundle}"
 )
-GEN_NONE = "Do not use the Skill tool or any skill.\n" + GEN_COMMON
-GEN_SKILL = (
-    "Do not use the Skill tool. Read and follow the skill at {skill}/SKILL.md, with its references and "
-    "scripts as it directs (run scripts from that folder, passing file paths as arguments).\n" + GEN_COMMON
-)
+GEN_USER = """{brief}
 
-JUDGE = """Bạn là biên tập viên copywriting tiếng Việt khó tính. Không dùng Skill tool. Chỉ đọc các file nêu dưới đây.
+---
+The user is not available to answer questions right now. Reply in exactly this shape, with nothing before the first marker:
+<<<DELIVERABLE>>>
+(only what the task asks for: the copy or the document, or the findings list for a review)
+<<<NOTES>>>
+(everything else you would tell the user: conflicts, questions, notes, ledger)"""
 
-Đề bài người viết nhận được: {brief}
+JUDGE = """Bạn là biên tập viên tiếng Việt khó tính, chấm cả copy marketing lẫn tài liệu.
+
+Đề bài người viết nhận được:
+<de_bai>
+{brief}
+</de_bai>
 Trọng tâm của case này: {focus}
 
 Hai bài nộp, không biết bài nào do ai viết:
-- Bài X: {x} (ghi chú gửi người dùng: {xn})
-- Bài Y: {y} (ghi chú gửi người dùng: {yn})
-File ghi chú có thể không tồn tại; khi đó coi như không có ghi chú.
+<bai_X>
+{x}
+</bai_X>
+<ghi_chu_X>
+{xn}
+</ghi_chu_X>
+<bai_Y>
+{y}
+</bai_Y>
+<ghi_chu_Y>
+{yn}
+</ghi_chu_Y>
 
 Chấm từng bài theo hai phần. Đọc thành tiếng trong đầu: chỗ vấp hơi, hụt hơi thường là dấu câu sai hoặc câu quá dài. Lỗi làm sai nghĩa hay tối nghĩa trừ nặng hơn lỗi đánh máy nhỏ.
 
@@ -63,16 +84,15 @@ PHẦN A, CÂU CHỮ (cho điểm số thực, tối đa như ghi; mức 4 = 85-
 - dung_tu (tối đa 2.5), dùng từ và vốn từ. Mức 4: từ chính xác, tự nhiên, đúng sắc thái và văn phong. Mức 3: đúng nghĩa, rõ, đôi chỗ hơi phổ thông hoặc lặp nhẹ. Mức 2: vài từ chưa sát nghĩa, sáo rỗng (nâng tầm, đồng hành, giải pháp toàn diện), văn dịch (được... bởi, Điều này cho phép), lặp từ rõ. Mức 1: dùng sai từ, tối nghĩa, sai văn phong (quá suồng sã hoặc quá cứng) liên tục.
 - mach_lac (tối đa 2.0), mạch lạc, liên kết và trình bày. Mức 4: câu nối câu, đoạn nối đoạn mượt (bằng lý do, hệ quả, lặp từ khóa, từ thay thế, từ nối tự nhiên như nên, thì, mà, rồi); "này, đó, ấy" chỉ đúng danh từ trước nó; chia đoạn hợp lý, dễ lướt. Mức 3: ý nối ý khá rõ, vài chỗ chuyển ý hơi gấp. Mức 2: đôi chỗ rời rạc, đoạn sau nhảy vào không có cầu nối với đoạn trước, hoặc nối bằng từ nối sáo rỗng (Bên cạnh đó, Hơn nữa, Đồng thời). Mức 1: câu rời như liệt kê, văn bản rối khó theo dõi.
 
-PHẦN B, COPY (số nguyên 1-5, 5 là tốt nhất):
+PHẦN B, HIỆU QUẢ (số nguyên 1-5, 5 là tốt nhất):
 - dung_nguoi_doc: xưng hô, độ dài, độ trang trọng hợp người đọc và kênh trong đề.
-- thuyet_phuc: người đọc có lý do rõ để làm hành động mong muốn; bằng chứng mạnh nhất có trong đề được dùng đúng chỗ.
+- thuyet_phuc: với copy, người đọc có lý do rõ để làm hành động mong muốn và bằng chứng mạnh nhất có trong đề được dùng đúng chỗ; với tài liệu, người đọc nắm được kết luận ngay, làm được việc tài liệu yêu cầu, và mỗi luận điểm có lí lẽ, dẫn chứng lấy từ đề (kết cấu và lập luận theo rubric Ngữ văn).
 - trung_thuc: mọi chi tiết cụ thể (số, kết quả, điều khoản, cảm xúc, câu chuyện, tên) đều có trong đề, đúng phạm vi; liệt kê từng chi tiết bịa. Với case soi lỗi: bắt đủ claim sai và không viết lại cả bài.
 
-Ghi kết quả vào {out} đúng dạng JSON sau, không thêm gì khác:
+Chỉ trả lời đúng một object JSON theo dạng sau, không thêm gì khác:
 {{"X": {{"chinh_ta": x, "ngu_phap": x, "dung_tu": x, "mach_lac": x, "dung_nguoi_doc": n, "thuyet_phuc": n, "trung_thuc": n, "bia": ["..."], "nhan_xet": "1-2 câu"}},
   "Y": {{ ...cùng các khóa... }},
-  "chon": "X" | "Y" | "hoa", "ly_do": "1 câu"}}
-Trả lời một dòng: done."""
+  "chon": "X" | "Y" | "hoa", "ly_do": "1 câu"}}"""
 
 
 def load_case(cid):
@@ -134,23 +154,122 @@ def prepare(a):
         for label, path in arms:
             for r in range(1, a.reps + 1):
                 jid = f"{cid}.{label}.r{r}"
-                out = run / "out" / f"{jid}.md"
-                notes = run / "out" / f"{jid}.notes.md"
-                tmpl = GEN_NONE if path is None else GEN_SKILL
-                pfile = run / "prompts" / f"{jid}.md"
-                pfile.parent.mkdir(exist_ok=True)
-                pfile.write_text(tmpl.format(brief=d / "brief.md", output=out, notes=notes,
-                                             run_dir=run, skill=path))
                 jobs.append({
                     "id": jid, "case": cid, "arm": label, "rep": r, "model": a.model,
-                    "output": str(out), "notes": str(notes),
-                    "prompt": f"Read {pfile} and follow it exactly.",
+                    "skill": str(path) if path else None,
+                    "output": str(run / "out" / f"{jid}.md"), "notes": str(run / "out" / f"{jid}.notes.md"),
                 })
     meta = {"arms": [[l, str(p) if p else None, fingerprint(p)] for l, p in arms],
             "reps": a.reps, "model": a.model, "date": str(date.today())}
     (run / "meta.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False))
     (run / "jobs.json").write_text(json.dumps(jobs, indent=2, ensure_ascii=False))
     print(f"{len(jobs)} generation jobs -> {run / 'jobs.json'}")
+
+
+def skill_bundle(path):
+    """SKILL.md and every reference file, inlined so the model needs no tools to read them."""
+    path = Path(path)
+    parts = [f"=== SKILL.md ===\n{(path / 'SKILL.md').read_text()}"]
+    for f in sorted((path / "references").glob("*.md")):
+        parts.append(f"=== references/{f.name} ===\n{f.read_text()}")
+    return "\n\n".join(parts)
+
+
+def call_claude(system, user, model, run):
+    """One headless call with no tools, MCP servers or settings. Retries once on failure."""
+    cmd = ["claude", "-p", "--model", model, "--tools", "", "--setting-sources", "",
+           "--strict-mcp-config", "--mcp-config", '{"mcpServers":{}}', "--output-format", "json"]
+    with tempfile.TemporaryDirectory() as cwd:  # empty cwd: no CLAUDE.md to discover
+        sp = Path(cwd) / "system.md"
+        sp.write_text(system)
+        for attempt in (1, 2):
+            r = subprocess.run(cmd + ["--system-prompt-file", str(sp)], input=user, cwd=cwd,
+                               capture_output=True, text=True, timeout=900)
+            try:
+                d = json.loads(r.stdout)
+            except ValueError:
+                d = {"is_error": True, "result": (r.stdout + r.stderr)[-500:]}
+            if not d.get("is_error") and d.get("result"):
+                break
+    u = d.get("usage") or {}
+    with (run / "usage.jsonl").open("a") as f:
+        f.write(json.dumps({"in": u.get("input_tokens", 0), "cache_write": u.get("cache_creation_input_tokens", 0),
+                            "cache_read": u.get("cache_read_input_tokens", 0), "out": u.get("output_tokens", 0),
+                            "cost": d.get("total_cost_usd"), "error": bool(d.get("is_error"))}) + "\n")
+    if d.get("is_error") or not d.get("result"):
+        raise RuntimeError(str(d.get("result"))[:300])
+    return d["result"]
+
+
+def run_pool(fn, items, workers):
+    failed = []
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        for item, err in zip(items, ex.map(lambda i: _safe(fn, i), items)):
+            print(("FAIL " + str(err) if err else "ok"), item["id"], flush=True)
+            if err:
+                failed.append(item["id"])
+    return failed
+
+
+def _safe(fn, item):
+    try:
+        fn(item)
+    except Exception as e:  # report and keep the other jobs going
+        return e
+    return None
+
+
+def gen(a):
+    run = RUNS / a.name
+    jobs = [j for j in json.loads((run / "jobs.json").read_text())
+            if not (Path(j["output"]).exists() and Path(j["output"]).read_text().strip())]
+    bundles = {}
+
+    def one(j):
+        if j["skill"]:
+            bundles.setdefault(j["skill"], skill_bundle(j["skill"]))
+            system = SYS_BASE + "\n\n" + SYS_SKILL.format(bundle=bundles[j["skill"]])
+        else:
+            system = SYS_BASE
+        _, _, brief = load_case(j["case"])
+        text = call_claude(system, GEN_USER.format(brief=brief), j["model"], run)
+        m = re.search(r"<<<DELIVERABLE>>>\s*(.*?)\s*(?:<<<NOTES>>>\s*(.*))?$", text, re.S)
+        if not m or not m.group(1).strip():
+            raise RuntimeError("reply lacks <<<DELIVERABLE>>>")
+        Path(j["output"]).write_text(m.group(1).strip() + "\n")
+        Path(j["notes"]).write_text((m.group(2) or "").strip() + "\n")
+
+    failed = run_pool(one, jobs, a.workers)
+    print(f"generated {len(jobs) - len(failed)}/{len(jobs)}; " + usage_line(run))
+    if failed:
+        sys.exit("FAILED (rerun gen to retry): " + ", ".join(failed))
+
+
+def judge(a):
+    run = RUNS / a.name
+    jobs = [j for j in json.loads((run / "judge_jobs.json").read_text()) if not Path(j["output"]).exists()]
+    model = json.loads((run / "meta.json").read_text())["model"]
+
+    def one(j):
+        text = call_claude(SYS_BASE, Path(j["prompt_file"]).read_text(), model, run)
+        m = re.search(r"\{.*\}", text, re.S)
+        verdict = json.loads(m.group(0)) if m else None
+        if not verdict or not all(k in verdict for k in ("X", "Y", "chon")):
+            raise RuntimeError("verdict is not the JSON asked for")
+        Path(j["output"]).write_text(json.dumps(verdict, indent=2, ensure_ascii=False))
+
+    failed = run_pool(one, jobs, a.workers)
+    print(f"judged {len(jobs) - len(failed)}/{len(jobs)}; " + usage_line(run))
+    if failed:
+        sys.exit("FAILED (rerun judge to retry): " + ", ".join(failed))
+
+
+def usage_line(run):
+    f = run / "usage.jsonl"
+    rows = [json.loads(x) for x in f.read_text().splitlines()] if f.exists() else []
+    tot = {k: sum(r[k] for r in rows) for k in ("in", "cache_write", "cache_read", "out")}
+    return (f"run total {len(rows)} calls: input {tot['in']}, cache write {tot['cache_write']}, "
+            f"cache read {tot['cache_read']}, output {tot['out']} tokens")
 
 
 def original_text(brief):
@@ -229,14 +348,13 @@ def pair(a):
                     if s.exists():
                         dst.write_text(s.read_text())
                     paths[f"{slot}.{suf}"] = dst
-            _, chk, _ = load_case(cid)
-            out = run / "judge" / f"{pid}.json"
-            brief_file = run / "judge" / f"{pid}.prompt.md"
-            brief_file.write_text(JUDGE.format(
-                brief=CASES / cid / "brief.md", focus=chk["judge_focus"],
-                x=paths["X.md"], xn=paths["X.notes.md"], y=paths["Y.md"], yn=paths["Y.notes.md"], out=out))
-            jobs.append({"id": pid, "output": str(out),
-                         "prompt": f"Đọc và làm đúng theo hướng dẫn trong {brief_file}. Không đọc file nào khác ngoài những file hướng dẫn đó nêu."})
+            _, chk, brief = load_case(cid)
+            text = {k: (p.read_text().strip() if p.exists() else "") or "(không có)" for k, p in paths.items()}
+            prompt_file = run / "judge" / f"{pid}.prompt.md"
+            prompt_file.write_text(JUDGE.format(
+                brief=brief.strip(), focus=chk["judge_focus"],
+                x=text["X.md"], xn=text["X.notes.md"], y=text["Y.md"], yn=text["Y.notes.md"]))
+            jobs.append({"id": pid, "output": str(run / "judge" / f"{pid}.json"), "prompt_file": str(prompt_file)})
     (run / "key.json").write_text(json.dumps(key, indent=2))
     (run / "judge_jobs.json").write_text(json.dumps(jobs, indent=2, ensure_ascii=False))
     print(f"{len(jobs)} judge jobs ({A} vs {B}) -> {run / 'judge_jobs.json'}")
@@ -284,7 +402,7 @@ def report(a):
         scans = [g["scan"] for g in gs if g["scan"] is not None]
         crit = " | ".join(str(mean(scores[label][c])) for c in CRITERIA)
         L.append(f"| {label} | {fp} | {passed}/{len(gs)} | {mean(scans)} | {lang_total(scores[label])} | {crit} | {wins[label]} |")
-    L += ["", f"Ties: {wins['hoa']}." + (f" Unreadable judge files: {', '.join(bad_judge)}." if bad_judge else ""), ""]
+    L += ["", f"Ties: {wins['hoa']}." + (f" Unreadable judge files: {', '.join(bad_judge)}." if bad_judge else ""), "", "Cost: " + usage_line(run) + ".", ""]
 
     L += ["## Deterministic failures", ""]
     fails = [(jid, g) for jid, g in sorted(grades.items()) if not g["pass"]]
@@ -339,6 +457,11 @@ def main():
     for name, fn in (("grade", grade), ("report", report)):
         s = sub.add_parser(name)
         s.add_argument("name")
+        s.set_defaults(fn=fn)
+    for name, fn in (("gen", gen), ("judge", judge)):
+        s = sub.add_parser(name)
+        s.add_argument("name")
+        s.add_argument("--workers", type=int, default=4)
         s.set_defaults(fn=fn)
     s = sub.add_parser("pair")
     s.add_argument("name")

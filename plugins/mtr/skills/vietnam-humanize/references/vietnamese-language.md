@@ -1,6 +1,6 @@
 # Vietnamese language tells
 
-Load in step 3. Sentence-level patterns that make Vietnamese read AI-written or translated from English. Fix structure first, words second: swapping a banned phrase for a synonym keeps the same move and fixes nothing. A single weak sign (one dash, one "quan trọng") is not worth a change; several together are.
+Load in step 3, for copy and documents alike. Sentence-level patterns that make Vietnamese read AI-written or translated from English. Fix structure first, words second: swapping a banned phrase for a synonym keeps the same move and fixes nothing. A single weak sign (one dash, one "quan trọng") is not worth a change; several together are.
 
 Distilled from [0x01001/vietnamese-humanizer](https://github.com/0x01001/vietnamese-humanizer) (MIT), [longhang2004/vietnamese-humanizer](https://github.com/longhang2004/vietnamese-humanizer) (MIT) and [blader/humanizer](https://github.com/blader/humanizer) (MIT). Research (VCL2024, ViAIGS 2026) confirms pronouns, local elements, sentence types, rhetorical questions, paragraph format, connectives and punctuation differ between AI and human Vietnamese, without giving directions; treat the rules below as editing practice, not detector science.
 
@@ -73,10 +73,10 @@ One thread (the brief says only "bán quần áo online 3 năm, tự ghi sổ ta
 ## Punctuation and format
 
 - No em dash or en dash between clauses; use full stop, comma, colon or brackets. Dashes in numbers, ranges and code stay.
-- Straight quotes unless the original uses curly ones.
+- Copy: straight quotes unless the original uses curly ones. Documents follow their register (document reference).
 - Bold for one or two places at most; never bold labels on every bullet.
 - No headings in short copy; sentence case, no emoji in headings.
 
 ## Meaning guards
 
-While editing keep "vẫn", "chưa", "chỉ", "đã", "mới", "khoảng", "tối đa", "có thể"; "có thể giảm" never becomes "giảm"; "sau khi" never becomes "nhờ"; two simultaneous events never become cause and effect.
+While editing keep "vẫn", "chưa", "chỉ", "đã", "mới", "khoảng", "tối đa", "có thể", and the strength of "nên", "cần", "phải"; "có thể giảm" never becomes "giảm"; "sau khi" never becomes "nhờ"; two simultaneous events never become cause and effect.

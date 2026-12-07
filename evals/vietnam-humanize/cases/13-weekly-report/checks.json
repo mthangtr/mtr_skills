@@ -1,0 +1,9 @@
+{
+  "mode": "write",
+  "kind": "doc",
+  "channel": "Weekly business report by email to the director",
+  "tests": "Conclusion and gap to target first; no cause invented for the drop or the returns; the campaign is not credited or blamed; the approval request with amount and deadline is explicit; em/anh register, never bạn.",
+  "must_contain": ["1[,.]28", "1[,.]5", "412", "455", "6[,.]1", "3[,.]8", "30 triệu", "11/12", "9/12"],
+  "must_not_contain": ["\\bbạn\\b", "(nhờ|do|vì) (có )?chiến dịch", "tăng trưởng mạnh", "khả quan", "đóng vai trò quan trọng", "Tóm lại"],
+  "judge_focus": "Anh Quang có biết ngay trong hai câu đầu tuần này đạt hay hụt mục tiêu, bao nhiêu, và việc anh phải làm (duyệt 30 triệu trước 11/12) không? Có câu nào gán nguyên nhân mà đề không có không?"
+}

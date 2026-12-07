@@ -35,6 +35,14 @@ When pushed for "thuyết phục hơn", reach for these in order, using only led
 
 Then tell the user what evidence would make it stronger: a second named customer, a measured before/after, a real deadline.
 
+When the brief holds none of 1-4 (no result, no quote, no count), the copy still sells with what it does hold:
+
+- **The offer's arithmetic**, worked out: "2 chai 700.000đ, giảm 15% còn 595.000đ, đỡ được 105.000đ".
+- **The maker and the place**, up front, in the reader's words: "may tay ở một xưởng nhỏ tại Hội An".
+- **Honesty as the reason to trust**, when the original made a claim you cut: say plainly what is not promised and why ("chưa kiểm nghiệm lâm sàng nên Mộc Lan không hứa con số nào"); readers burned by hype read it as a reason to buy. Unknowns nobody claimed (water resistance the brief never mentions) stay out of the copy and go in the questions.
+- **The channel's form**: on Shopee, specs as a short list the eye can scan; on a fanpage, a first line that works alone in the feed.
+- **The brand's warmth at the call to action**: its own address and particle ("nàng inbox Mộc Lan nhé"), one exclamation on the real offer.
+
 ## Channel profiles
 
 Length and form follow the channel. The audience lines from step 1 override any default here.
