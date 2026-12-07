@@ -51,15 +51,15 @@ Cutting stock connectives ("Bên cạnh đó", "Hơn nữa", "Đồng thời") l
 - **Phép lặp** (repeat the key word): the last paragraph ends on "ghi sổ", the next opens with "Ghi sổ thì...".
 - **Phép thế** (substitute): "app này", "cái đó", "chuyện này", "món này", where "này/đó/ấy" points to the noun right before it.
 - **The real reason as bridge**: between a greeting and the product, the writer's reason as the brief states it.
-- **The shared situation as bridge**: when the brief gives the writer's facts but not their motive, link through what the reader lives today, with the reader as subject: fact about the writer, then "chắc nhiều anh chị cũng đang...", then the feature that meets it. The motive stays unsaid and the thread holds.
+- **The same job as bridge**: when the brief gives the writer's facts but not their motive, link the writer's old way to the product by the job both do, with "giờ", "thì", "phần đó": fact about the writer, then the product doing that same job in the brief's words. The motive stays unsaid, no guess about the reader's habits is added, and the thread holds.
 
 Stacked (greeting, then a scene with no link):
 > Chào cả nhà, mình là founder của Sổ Thu Chi, app ghi thu chi cho chủ shop online nhỏ.
 >
 > Đang đóng hàng mà phải dừng tay ghi đơn thì cũng ngại.
 
-One thread (the brief says only "bán quần áo online 3 năm, tự ghi sổ tay", so the bridge is the reader's shared situation, not a motive):
-> Chào cả nhà, mình là founder của Sổ Thu Chi. Trước khi làm app, mình bán quần áo online 3 năm, hồi đó cũng tự ghi sổ tay. Chắc nhiều anh chị trong nhóm vẫn đang ghi đơn vào sổ như vậy. Với Sổ Thu Chi thì đọc đơn là app ghi, cuối ngày app tự cộng lãi lỗ.
+One thread (the brief says only "bán quần áo online 3 năm, tự ghi sổ tay", so the bridge is the job the notebook and the app share, not a motive):
+> Chào cả nhà, mình là founder của Sổ Thu Chi. Trước khi làm app, mình bán quần áo online 3 năm, hồi đó tự ghi sổ tay. Giờ Sổ Thu Chi làm thay phần ghi sổ đó: đọc đơn là app ghi, cuối ngày app tự cộng lãi lỗ.
 
 **Shuffle test**: if two paragraphs can swap places and the piece still reads the same, they are not linked yet. Lists, specs and price lines may stand alone; prose paragraphs link.
 
