@@ -19,7 +19,7 @@ Reading results: the judge is an LLM and one rep per case is noise. A skill chan
 
 Known judge bias: on cases whose focus is cohesion or voice (01, 04, 11), the judge sometimes picks the more vivid draft even when its own `bia` list shows invented motives, terms or results. Read `bia` next to the winner before acting on a loss; a draft that wins by inventing is not the target.
 
-Reading `thuyet_phuc`: the skill arm scores lower on average (v6: 3.12 vs 3.62), but on pairs where the no-skill draft is also honest (`trung_thuc` ≥ 4) the two arms persuade alike (3.50 vs 3.57 over 14 pairs, v5+v6). Compare persuasion on those pairs; the overall gap is mostly invented detail. Judge noise: re-judging the same v6 outputs with swapped X/Y moved `trung_thuc` by 0.04 and wins by 1.
+Reading `thuyet_phuc`: through v6 the skill arm persuaded less on average (3.12 vs 3.62), almost all of it on pairs where the no-skill draft invented detail; on honest pairs the arms were level. Since v7 the copy reference lists what sells when the brief holds no proof (the offer's arithmetic, the maker, plain honesty, the brand's warmth), and v10 copy cases score level (3.50 vs 3.50). Judge noise: re-judging the same v6 outputs with swapped X/Y moved `trung_thuc` by 0.04 and wins by 1; single document cases (13, 15) flip between runs, so read them across runs.
 
 Adding a case: a folder in `cases/` with `brief.md` (exactly what the writer sees) and `checks.json` (`mode`, `kind` (`copy` by default, or `doc`), `channel`, `tests`, `must_contain` and `must_not_contain` as case-insensitive regexes, optional `min_similarity` against the text after "Bài:"/"Bài cần sửa:", and `judge_focus`). Real copy from real briefs beats invented cases.
 

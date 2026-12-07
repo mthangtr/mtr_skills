@@ -48,6 +48,7 @@ Done when every claim has a status. Scope is where good drafts still fail:
 - One customer's result belongs to that customer: "Xưởng Minh Phát kiểm kho từ cả buổi chiều xuống khoảng 1 tiếng", never the headline promise "Kiểm kho xong trong một tiếng".
 - Beta users are beta users: "khoảng 300 shop đang dùng thử", never "hàng ngàn chủ shop tin dùng".
 - Terms the brief does not state stay unstated: "hết dùng thử không mất gì", "hoàn tiền", "hủy lúc nào cũng được".
+- Times stay as the brief gives them: "thứ Ba hoặc thứ Năm tuần sau" never becomes "thứ Ba 15/12".
 - An effect the original names with no number and no evidence ("làm sáng da") narrows to what the product is for, in the original's words ("serum vitamin C dưỡng sáng da"), never a result; its numbers and crowd claims go.
 - The writer's own pain, history or feelings ("hồi đó mình hay tính sai", "về sớm với gia đình") are facts about a person. They need that person's word.
 - A cause read into data is a claim: "doanh thu tăng 12% nhờ chiến dịch" needs a source for the "nhờ"; without one, report the two facts side by side.

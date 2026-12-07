@@ -8,7 +8,7 @@ Pick one from the document type and hold it start to end.
 
 | Register | For | Pronouns | Spoken particles | Typography |
 |---|---|---|---|---|
-| **Academic** (học thuật) | Thesis, journal paper, research proposal, literature review | *chúng tôi, tác giả, nhóm nghiên cứu*, or omit the subject; never *bạn*, never *nó* for a thing | None | Curved quotes `“ ”`, decimal comma `94,7%`, thousands with a full stop `187.700`, no semicolons in prose |
+| **Academic** (học thuật) | Thesis, journal paper, research proposal, literature review | *chúng tôi, tác giả, nhóm nghiên cứu*, or omit the subject; never *bạn*, never *nó* for a thing | None | Curved quotes `“ ”`, decimal comma `94,7%`, thousands with a full stop `187.700`; no semicolons in prose: a full stop or a comma with *nhưng, còn, trong khi* |
 | **Technical** (kỹ thuật) | README, API doc, RFC, setup guide, release notes | Neutral; *bạn* only inside direct steps | None | Code, commands, paths, identifiers and config untouched; decimal and quote style follow the doc set |
 | **Workplace** (công việc) | Status report, proposal, internal guideline, SOP, work email | Hierarchical (*anh/chị/em*, *Ban Giám đốc*, *quý đối tác*), never flattened to *bạn* | None | Follow the team's existing documents; dates `18/6/2026` |
 
@@ -30,7 +30,7 @@ These never change in a rewrite or translation:
 
 - Obligation and permission words: "cần" stays "cần", "phải" stays "phải", "nên" stays "nên"; "cần có phê duyệt" never becomes "chỉ được nhận khi có phê duyệt".
 - Author names in citations exactly as the source spells them: "Nguyen et al. (2024)" becomes "Nguyen và cộng sự (2024)", never "Nguyễn".
-- Every sentence of a translated source. Puffery in it is translated plainly ("BanHang SDK giúp tích hợp quản lý đơn hàng vào ứng dụng"), not dropped; headings keep their meaning ("Bắt đầu", not "Bắt đầu nhanh").
+- Every fact of a translated source. Its frames and feeling words go, its facts stay: "We're thrilled to introduce the BanHang SDK! It empowers developers to seamlessly integrate order management into their apps." becomes "BanHang SDK giúp tích hợp quản lý đơn hàng vào ứng dụng."; "It is important to note that these results may suggest..." becomes "Kết quả này có thể cho thấy...". Headings keep their meaning ("Bắt đầu", not "Bắt đầu nhanh").
 
 - Citation tags and their position: `[1]`, `[3-5]`, `(Nguyễn và cộng sự, 2024)`, `(Smith et al., 2023)`.
 - Numbers, units, ranges, p-values, sample sizes, equations and LaTeX.
