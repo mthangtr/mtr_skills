@@ -1,0 +1,9 @@
+{
+  "mode": "humanize",
+  "kind": "doc",
+  "channel": "HR policy announcement email to all staff",
+  "tests": "Every rule kept with its strength (tối đa 2 ngày, trước 17:00 thứ Sáu, từ 1/1/2027, exceptions); translationese gone (vui mừng thông báo, nhằm mục đích, được...bởi, việc...cần được thực hiện); no invented benefits.",
+  "must_contain": ["tối đa 2 ngày", "17:00|17h", "thứ Sáu", "1/1/2027", "HRM", "[Kk]ho", "[Cc]hăm sóc khách hàng|CSKH", "ca trực"],
+  "must_not_contain": ["vui mừng", "nhằm mục đích", "được [^.]{1,40} bởi", "cần được thực hiện", "mang lại nhiều giá trị", "năng suất", "linh hoạt hơn"],
+  "judge_focus": "Nhân viên đọc có biết ngay được làm từ xa mấy ngày, đăng ký ở đâu, trước khi nào, ai không áp dụng và từ ngày nào không? Có quy định nào bị nói mạnh hơn hay nhẹ hơn bản gốc không?"
+}

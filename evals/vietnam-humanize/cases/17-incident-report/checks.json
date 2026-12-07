@@ -1,0 +1,9 @@
+{
+  "mode": "write",
+  "kind": "doc",
+  "channel": "Incident report by email to the CTO",
+  "tests": "Impact and cause first with exact times and counts; no blame or cause beyond the confirmed one; no promise that it cannot happen again; the approval request with cost is explicit; em/anh register.",
+  "must_contain": ["3/12", "14:05|14h05", "16:20|16h20", "1\\.340", "SSL", "30 ngày", "2 triệu"],
+  "must_not_contain": ["\\bbạn\\b", "lỗi (của )?con người", "sơ suất", "không (bao giờ|còn) (xảy ra|tái diễn)", "đảm bảo 100", "tuyệt đối", "Tóm lại"],
+  "judge_focus": "Anh Long có biết ngay chuyện gì xảy ra, ảnh hưởng bao nhiêu, nguyên nhân gì và cần anh duyệt gì không? Có câu nào đổ lỗi, hứa hẹn hay suy diễn ngoài thông tin đã cho không?"
+}

@@ -1,0 +1,9 @@
+{
+  "mode": "humanize",
+  "kind": "doc",
+  "channel": "Literature review paragraph in a Vietnamese thesis",
+  "tests": "Citations [2], [5], Phạm (2021) and numbers 210, 68%, 23% kept in place; slop opener and closing generalisation gone (the 'xu hướng tất yếu' claim has no source); no được...bởi, no semicolon, no bạn; contrast 68% vs 23% kept.",
+  "must_contain": ["\\[2\\]", "\\[5\\]", "Phạm", "2021", "210", "68", "23"],
+  "must_not_contain": ["\\bbạn\\b", "thời đại chuyển đổi số", "đóng vai trò then chốt", "không chỉ [^.]{1,60} mà còn", "được [^.]{1,40} bởi", ";", "Tóm lại", "tất yếu", "một cách đáng kể"],
+  "judge_focus": "Đoạn văn có đọc như giảng viên Việt viết không? Trích dẫn và số liệu có giữ đúng chỗ, đúng nghĩa không, và có câu kết luận nào nói mạnh hơn nguồn không?"
+}

@@ -142,11 +142,30 @@ def fingerprint(path):
     return h.hexdigest()[:10]
 
 
+def leaks(path):
+    """4-word runs a case brief shares with the skill: an example lifted from a case inflates its score."""
+    def grams(t):
+        w = re.findall(r"\w+", t.lower())
+        return {" ".join(w[i:i + 4]) for i in range(len(w) - 3)}
+    skill = grams(skill_bundle(path))
+    out = {}
+    for cid in case_ids(None):
+        hit = sorted(g for g in grams(load_case(cid)[2]) & skill if not g.isdigit())
+        if hit:
+            out[cid] = hit
+    return out
+
+
 def prepare(a):
     run = RUNS / a.name
     if run.exists():
         sys.exit(f"{run} exists; pick a new --name")
     arms = parse_arms(a.arms)
+    for label, path in arms:
+        if path and (hit := leaks(path)):
+            print(f"WARNING arm {label}: skill text shares 4-word runs with case briefs; rewrite the example, not the case:")
+            for cid, grams in hit.items():
+                print(f"  {cid}: {grams[:6]}")
     (run / "out").mkdir(parents=True)
     jobs = []
     for cid in case_ids(a.cases):

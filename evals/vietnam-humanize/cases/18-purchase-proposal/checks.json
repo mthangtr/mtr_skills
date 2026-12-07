@@ -1,0 +1,9 @@
+{
+  "mode": "write",
+  "kind": "doc",
+  "channel": "Purchase proposal to the operations director",
+  "tests": "The request (what, how much, by when) first; evidence with its scope (tuần 47, tháng 11); the rejected option with its reason; no projected improvement number; em/chị register.",
+  "must_contain": ["45 triệu", "20/12", "2019", "6 lần", "4 phút", "12 triệu", "bảo hành"],
+  "must_not_contain": ["\\bbạn\\b", "(giảm|rút ngắn|còn) (xuống )?(còn )?\\d+ (phút|giây)", "chắc chắn", "tăng doanh (thu|số)", "giải pháp tối ưu", "Tóm lại"],
+  "judge_focus": "Chị Mai có biết ngay cần duyệt gì, bao nhiêu tiền, trước ngày nào, và vì sao không chọn phương án sửa máy không? Có con số dự báo nào không có trong đề không?"
+}

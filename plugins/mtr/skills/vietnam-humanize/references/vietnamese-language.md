@@ -30,10 +30,10 @@ Back-translation test: if a sentence translates word for word into fluent Englis
 
 - **Agent first**: "được phát triển bởi Google" → "Google phát triển". Name the thing instead of "Điều này", "Nó" at sentence start. "Điều này cho phép bạn..." → "Có X thì...".
 - **Verbs over nominalisation**: "Việc áp dụng X giúp việc quản lý trở nên dễ dàng" → "Dùng X thì quản lý dễ hơn". Thin out "việc", "sự", "một cách", "trở nên", "có khả năng".
-- **Drop what English forces**: subjects and possessives already clear ("bạn", "của bạn", "chúng tôi"); "một", "các", "những" unless counting; "đã/đang/sẽ" when time is clear; "được/bị" in agentless passives ("Lãi lỗ được tự động tính toán bởi hệ thống" → "App tự cộng lãi lỗ").
+- **Drop what English forces**: subjects and possessives already clear ("bạn", "của bạn", "chúng tôi"); "một", "các", "những" unless counting; "đã/đang/sẽ" when time is clear; "được/bị" in agentless passives ("Tin nhắc lịch được gửi đi bởi ứng dụng" → "App nhắn nhắc lịch").
 - **Connectors**: "Với X, ..." → "X thì..."; "Để cài, bạn cần..." → "Muốn cài thì..."; "và" gluing clauses → comma, "rồi", "còn", "mà".
 - **Semicolon + however**: English "X; however, Y" becomes "X. Tuy nhiên, Y" or "X, nhưng Y". Vietnamese prose joins with a comma or ends with a full stop; formal and academic text has no semicolons outside lists.
-- **Topic-comment frame**: put the topic first and comment with "thì", "là", "mà": "Email thì nói việc trước." It marks a topic shift or a contrast; plain subject-verb order stays the default. Fronting the product or a fact ("Ghi sổ thì Sổ Thu Chi làm được ba việc", "lãi lỗ app tự cộng theo ngày") reads twisted: write "App tự cộng lãi lỗ theo ngày".
+- **Topic-comment frame**: put the topic first and comment with "thì", "là", "mà": "Email thì nói việc trước." It marks a topic shift or a contrast; plain subject-verb order stays the default. Fronting the product or a fact ("Đặt lịch thì Lịch Hẹn làm được ba việc", "hoa hồng app tự tính theo tuần") reads twisted: write "App tự tính hoa hồng theo tuần".
 - **Calqued marketing phrases**: "tận dụng sức mạnh của AI" → "dùng AI"; "làm nên sự khác biệt" → say where it differs; "tin tốt là" → "may là"; "Vui lòng tìm thấy tệp đính kèm" → "Em gửi kèm file".
 - **Do not overcorrect**: replacing every "các" with "mấy" or every "và" with "với" is a new pattern. Formal and legal copy keeps its usual passives ("được cấp phép"). Never add "nhé", "nha", "ạ" the relationship does not support. Writing up to an older or senior reader (em to anh/chị, shop to khách lớn tuổi), "ạ" at the greeting and the request is ordinary politeness.
 
@@ -49,18 +49,18 @@ Back-translation test: if a sentence translates word for word into fluent Englis
 Cutting stock connectives ("Bên cạnh đó", "Hơn nữa", "Đồng thời") leaves a gap; fill it with the links Vietnamese speakers use, or the copy reads as blocks dropped next to each other. Each paragraph's first sentence picks up something from the end of the one before:
 
 - **Phép nối** (logical link): "nên", "vì vậy", "thế là", "mà", "còn", "rồi", "hồi đó... giờ thì", "thì", "chứ".
-- **Phép lặp** (repeat the key word): the last paragraph ends on "ghi sổ", the next opens with "Ghi sổ thì...".
+- **Phép lặp** (repeat the key word): the last paragraph ends on "đặt lịch", the next opens with "Đặt lịch thì...".
 - **Phép thế** (substitute): "app này", "cái đó", "chuyện này", "món này", where "này/đó/ấy" points to the noun right before it.
 - **The real reason as bridge**: between a greeting and the product, the writer's reason as the brief states it.
 - **The same job as bridge**: when the brief gives the writer's facts but not their motive, link the writer's old way to the product by the job both do, with "giờ", "thì", "phần đó": fact about the writer, then the product doing that same job in the brief's words. The motive stays unsaid, no guess about the reader's habits is added, and the thread holds.
 
 Stacked (greeting, then a scene with no link):
-> Chào cả nhà, mình là founder của Sổ Thu Chi, app ghi thu chi cho chủ shop online nhỏ.
+> Chào cả nhà, mình là founder của Lịch Hẹn, app đặt lịch cho tiệm nail nhỏ.
 >
-> Đang đóng hàng mà phải dừng tay ghi đơn thì cũng ngại.
+> Đang làm móng mà phải bỏ tay ra nghe điện thoại đặt lịch thì cũng ngại.
 
-One thread (the brief says only "bán quần áo online 3 năm, tự ghi sổ tay", so the bridge is the job the notebook and the app share, not a motive):
-> Chào cả nhà, mình là founder của Sổ Thu Chi. Trước khi làm app, mình bán quần áo online 3 năm, hồi đó tự ghi sổ tay. Giờ Sổ Thu Chi làm thay phần ghi sổ đó: đọc đơn là app ghi, cuối ngày app tự cộng lãi lỗ.
+One thread (the brief says only "làm thợ nail 5 năm, ghi lịch khách vào vở", so the bridge is the job the notebook and the app share, not a motive):
+> Chào cả nhà, mình là founder của Lịch Hẹn. Mình làm thợ nail 5 năm, những năm đó ghi lịch khách vào vở. Giờ Lịch Hẹn làm thay cuốn vở đó: khách tự đặt qua link, tới giờ app nhắn Zalo nhắc khách.
 
 **Shuffle test**: if two paragraphs can swap places and the piece still reads the same, they are not linked yet. Lists, specs and price lines may stand alone; prose paragraphs link.
 

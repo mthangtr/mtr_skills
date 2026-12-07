@@ -13,6 +13,8 @@ Run from the repo root. `eval.py` does everything: each model call is a headless
 
 Fidelity: the skill arm sees every reference at once and cannot run `scan.py` or `check_facts.py` (it is told to do those checks by reading). In real use the agent loads references on demand and runs the scripts, so the benchmark measures the skill's content, not its tool use. `grade` still runs `scan.py` on every output.
 
+Leak check: `prepare` warns when the skill shares a 4-word run with a case brief. An example lifted from a case teaches the benchmark's answer and inflates its score, so rewrite the example with a new product, place and numbers, never the case. Stock clichés the skill names as patterns ("bỏ lỡ cơ hội", "tiến hành thực hiện", "số lượng có hạn") show up too and are expected. Until v10 the skill's examples reused cases 01-05, 14 and 16; v11 is the first run without that, so compare later runs with v11, not earlier ones.
+
 Cost levers, cheapest first: `--cases` for the cases a change targets, `--reps 1` while iterating, a full `--reps 2` run before shipping, `--workers` 2-4 (more only spends the limit faster).
 
 Reading results: the judge is an LLM and one rep per case is noise. A skill change counts as an improvement when it wins on the targeted criterion across reps without losing deterministic passes elsewhere. Run `--reps 3` before trusting a small difference.

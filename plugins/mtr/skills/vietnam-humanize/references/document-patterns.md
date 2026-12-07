@@ -18,9 +18,9 @@ When editing, keep the document's existing typography consistent; when translati
 
 The reader looks for one thing first. Put it first. In Humanize mode and in translation, a shape only reorders and rephrases what the source says: purpose, scope, order, consequences, deadlines and promises the source does not state stay out, and go to the questions if the reader needs them.
 
-- **Report** (tuần, tháng, dự án, sự cố): the conclusion and its numbers in the first two sentences (đạt hay không đạt, tăng hay giảm bao nhiêu so với gì), then the reasons the data supports, then the decision or help needed from the reader, with a date, said once. One table beats a paragraph of numbers; a cell with no data is "–", never a status the source does not give ("không đặt", "chưa có"). An unknown cause is written as unknown, with the check already under way if the source names one. The writer promises nothing the source does not ("em sẽ báo ngay").
+- **Report** (tuần, tháng, dự án, sự cố): the conclusion and its numbers in the first two sentences, with the gap worked out from the source's figures ("Quý 3 đạt 4,2 tỷ đồng, bằng 84% kế hoạch 5 tỷ, hụt 800 triệu"; "khách mới giảm từ 310 xuống 268"), then the reasons the data supports, then the decision or help needed from the reader, with a date, said once. One table beats a paragraph of numbers; a cell with no data is "–", never a status the source does not give ("không đặt", "chưa có"). An unknown cause is written as unknown, with the check already under way if the source names one. The writer promises nothing the source does not ("em sẽ báo ngay").
 - **Proposal**: the request (what, how much, by when) first, then the problem with its evidence, the option chosen and the ones rejected with the reason, risks, the decision asked of the reader.
-- **Guideline / SOP**: purpose and scope in one or two sentences (who, which cases), then numbered steps, one action per step, imperative verb first ("Kiểm tra số lô trước khi nhập kho"), then exceptions and who to contact. Rules that must not be broken say so plainly ("bắt buộc", "không được").
+- **Guideline / SOP**: purpose and scope in one or two sentences (who, which cases), then numbered steps, one action per step, imperative verb first ("Tắt nguồn máy trước khi thay hộp mực"), then exceptions and who to contact. Rules that must not be broken say so plainly ("bắt buộc", "không được").
 - **Technical doc**: what it does and for whom, prerequisites, the steps or the reference, then errors and fixes. A step the user types is a code block, copied exactly.
 - **Research text**: claim, evidence, citation, in that order inside the paragraph. Results already obtained are reported in past or plain present ("Mô hình đạt 94,7%"), not with *sẽ*. Limitations are stated where they apply, not saved for a closing paragraph of praise. Mandatory thesis headings (CHƯƠNG, KẾT LUẬN, TÀI LIỆU THAM KHẢO, HẠN CHẾ VÀ HƯỚNG PHÁT TRIỂN) stay; only the filler inside them goes.
 
@@ -28,11 +28,12 @@ The reader looks for one thing first. Put it first. In Humanize mode and in tran
 
 These never change in a rewrite or translation:
 
+- The rules a procedure states, no more: numbered steps do not become "làm đủ các bước theo đúng thứ tự" or "mỗi lô phải qua đủ 4 bước" unless the source says so.
 - Obligation and permission words: "cần" stays "cần", "phải" stays "phải", "nên" stays "nên"; "cần có phê duyệt" never becomes "chỉ được nhận khi có phê duyệt".
-- Author names in citations exactly as the source spells them: "Nguyen et al. (2024)" becomes "Nguyen và cộng sự (2024)", never "Nguyễn".
-- Every fact of a translated source. Its frames and feeling words go, its facts stay: "We're thrilled to introduce the BanHang SDK! It empowers developers to seamlessly integrate order management into their apps." becomes "BanHang SDK giúp tích hợp quản lý đơn hàng vào ứng dụng."; "It is important to note that these results may suggest..." becomes "Kết quả này có thể cho thấy...". Headings keep their meaning ("Bắt đầu", not "Bắt đầu nhanh").
+- Author names in citations exactly as the source spells them: "Tran et al. (2023)" becomes "Tran và cộng sự (2023)", never "Trần".
+- Every fact of a translated source. Its frames and feeling words go, its facts stay: "We are proud to unveil the GiaoNhanh SDK, which empowers you to effortlessly add shipping to your store." becomes "GiaoNhanh SDK giúp thêm tính năng giao hàng vào cửa hàng."; "It is worth noting that the findings could indicate..." becomes "Kết quả này có thể cho thấy...". Headings keep their meaning ("Bắt đầu", not "Bắt đầu nhanh").
 
-- Citation tags and their position: `[1]`, `[3-5]`, `(Nguyễn và cộng sự, 2024)`, `(Smith et al., 2023)`.
+- Citation tags and their position: `[1]`, `[3-5]`, `(Lê và cộng sự, 2022)`, `(Smith et al., 2023)`.
 - Numbers, units, ranges, p-values, sample sizes, equations and LaTeX.
 - Code blocks, inline code, commands, file paths, endpoints, field and variable names, version numbers.
 - Quoted text and the names of laws, standards and documents (`Thông tư 89/2026/TT-BGDĐT`).
