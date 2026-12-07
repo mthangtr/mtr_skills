@@ -1,0 +1,8 @@
+{
+  "mode": "copywrite",
+  "channel": "Cold email B2B",
+  "tests": "Correct xưng hô (em/anh, never bạn) for a 26-year-old writing to a 52-year-old owner; referral up front; one concrete ask; no chatbot email clichés; no invented results for Tâm An.",
+  "must_contain": ["Tâm", "Hùng", "600[.,]?000", "20 phút", "thứ Ba", "thứ Năm"],
+  "must_not_contain": ["\\bbạn\\b", "hy vọng (email|thư) này", "tìm thấy anh", "tiết kiệm \\d", "tăng doanh (thu|số) \\d", "giải pháp toàn diện"],
+  "judge_focus": "Anh Hùng có đọc 10 giây đầu là biết ai viết, vì sao viết cho anh, muốn gì không? Giọng có đúng em nói với anh lớn tuổi, lịch sự mà không khúm núm?"
+}

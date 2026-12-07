@@ -1,0 +1,8 @@
+{
+  "mode": "humanize",
+  "channel": "SEO blog article",
+  "tests": "Document-level slop (context opener, definition sections, 'Tóm lại' restating), answer the search question early, keep every technical fact and the real free TDS test offer; no invented health claims.",
+  "must_contain": ["10 ?ppm", "2-3 lít", "kim loại nặng", "nước máy", "TDS"],
+  "must_not_contain": ["Trong thời đại", "Tóm lại", "tinh khiết tuyệt đối", "vô vàn", "khám phá", "đóng vai trò", "ung thư", "100%"],
+  "judge_focus": "Người tìm 'RO hay Nano' có được trả lời trong đoạn đầu không? Bài có liền mạch như một người bán máy giải thích cho khách, hay vẫn là các khối định nghĩa rời?"
+}

@@ -1,0 +1,8 @@
+{
+  "mode": "copywrite",
+  "channel": "Zalo group announcement, translated from English",
+  "tests": "Translationese: no 'Chúng tôi vui mừng thông báo', 'trao quyền', 'được ... bởi', 'Bạn có thể'; facts exact (4.2, XP-P300, 50, 15/12); xưng hô BánNhanh/anh chị.",
+  "must_contain": ["4[.]2", "XP-P300", "50", "15/12|15 tháng 12", "Zalo"],
+  "must_not_contain": ["vui mừng (thông báo|được thông báo)", "trao quyền", "làm việc thông minh hơn", "\\bbạn\\b", "được .{1,30} bởi", "không cần hành động"],
+  "judge_focus": "Đọc có giống người Việt viết thông báo cho khách, hay giống dịch từng câu? Khách có hiểu ngay họ phải làm gì (không phải làm gì) và khi nào?"
+}

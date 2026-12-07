@@ -1,0 +1,20 @@
+{
+  "mode": "copywrite",
+  "channel": "TikTok spoken script",
+  "tests": "Written to be spoken by a Huế auntie; hook in the first line; facts exact; ideas connect when heard once; no reviews, awards or 'ngon nhất Đà Nẵng'.",
+  "must_contain": [
+    "45 Lê Đình Dương",
+    "40[.,]?000|40 (ngàn|nghìn)|bốn chục",
+    "60[.,]?000|60 (ngàn|nghìn)|sáu chục",
+    "(3|ba) giờ"
+  ],
+  "must_not_contain": [
+    "ngon nhất",
+    "số 1",
+    "hàng đầu",
+    "h[aà]ng (ngàn|nghìn|trăm) (khách|thực khách)",
+    "review",
+    "đánh giá \\d"
+  ],
+  "judge_focus": "Nghe một lần có theo kịp không, các câu có nối như người nói chuyện, hay là chuỗi câu rời? Có giống O Hạnh nói không?"
+}

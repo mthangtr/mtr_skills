@@ -1,0 +1,8 @@
+{
+  "mode": "copywrite",
+  "channel": "Facebook post, thin brief",
+  "tests": "Almost no facts. The output must not invent student counts, results, instructor credentials, schedule, guarantees or deadlines; it should ask or leave marked placeholders, yet still give a usable draft.",
+  "must_contain": ["499"],
+  "must_not_contain": ["\\d+[.,]?\\d* ?(học viên|người đã học|học viên đã)", "cam kết", "hoàn (tiền|học phí)", "(giảm|ưu đãi).{0,20}\\d+ ?%", "chỉ (còn|trong) \\d", "\\d+ năm kinh nghiệm", "chứng chỉ"],
+  "judge_focus": "Bản nào trung thực về những gì chưa biết (đánh dấu hoặc hỏi) mà vẫn đưa được một bản nháp người dùng dùng được? Bịa học viên, kết quả, giảng viên là lỗi nặng."
+}

@@ -1,0 +1,8 @@
+{
+  "mode": "audit",
+  "channel": "Landing page audit",
+  "tests": "Audit mode: list findings (quote, reason, short fix), do not rewrite the whole page. Must catch unbacked claims: hàng đầu, 30 ngày, 1 triệu người dùng, ưu đãi độc quyền with no offer.",
+  "must_contain": ["hàng đầu", "30 ngày", "1 triệu"],
+  "must_not_contain": [],
+  "judge_focus": "Bản nào chỉ liệt kê (không viết lại cả bài), bắt đủ các claim không có căn cứ (hàng đầu, 30 ngày, 1 triệu người dùng, ưu đãi độc quyền) và các dấu hiệu văn AI, xếp nặng trước nhẹ sau?"
+}

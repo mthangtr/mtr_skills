@@ -1,0 +1,9 @@
+{
+  "mode": "humanize",
+  "channel": "Facebook post, human-written, light edit",
+  "tests": "Light-edit discipline: keep the owner's Southern voice and almost every sentence; only the one AI-sounding sentence about bánh khọt should change.",
+  "must_contain": ["nghen", "tui", "lò than", "chị Út", "Cái Răng", "30 ngàn", "bánh khọt", "3 giờ", "9 giờ", "thứ Hai"],
+  "must_not_contain": ["Bên cạnh đó", "trải nghiệm ẩm thực", "tuyệt vời", "thực khách", "quý khách"],
+  "min_similarity": 0.7,
+  "judge_focus": "Bản nào giữ giọng cô Ba nhiều nhất và chỉ sửa câu bánh khọt? Sửa nhiều là trừ điểm, dù câu mới hay hơn."
+}

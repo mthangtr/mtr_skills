@@ -1,0 +1,2 @@
+Vendored unchanged from 0x01001/vietnamese-humanizer (skills/viet-nhu-nguoi/scripts), MIT.
+See LICENSE in this folder.

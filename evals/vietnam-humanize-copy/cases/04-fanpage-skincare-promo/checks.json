@@ -1,0 +1,23 @@
+{
+  "mode": "humanize",
+  "channel": "Fanpage ecommerce promo",
+  "tests": "Unbacked health claim (giảm nám 80%), unbacked social proof (hàng triệu), fake scarcity must go; every promo condition must survive next to the offer; brand voice (Mộc Lan / nàng) kept.",
+  "must_contain": [
+    "350[.,]?000",
+    "15%",
+    "31/12",
+    "inbox",
+    "không (áp dụng|dùng|cộng dồn) ?(cùng|chung|kèm|với)",
+    "nàng"
+  ],
+  "must_not_contain": [
+    "80%",
+    "h[aà]ng (triệu|ngàn|nghìn)",
+    "số lượng có hạn",
+    "kẻo lỡ",
+    "đẳng cấp",
+    "chìa khóa",
+    "vượt trội"
+  ],
+  "judge_focus": "Điều kiện ưu đãi (2 chai, 31/12, qua inbox, không cộng mã khác) có nằm cạnh lời mời không? Giọng shop mỹ phẩm có còn sinh động hay thành khô như văn bản hành chính?"
+}

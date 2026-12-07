@@ -1,0 +1,8 @@
+{
+  "mode": "copywrite",
+  "channel": "Landing page B2B",
+  "tests": "One customer's result must stay attributed to that customer (no universal 'kiểm kho trong 1 tiếng' promise); no invented urgency, free demo, customer counts or names; must still sell.",
+  "must_contain": ["Minh Phát", "1[.,]?500[.,]?000", "0909 ?123 ?456"],
+  "must_not_contain": ["miễn phí", "h[aà]ng (trăm|ngàn|nghìn) (xưởng|khách|doanh nghiệp)", "số 1", "hàng đầu", "chỉ còn", "(ưu đãi|giảm giá).{0,30}(hôm nay|tháng này)"],
+  "judge_focus": "Headline có hứa '1 tiếng' cho mọi xưởng không (sai phạm vi)? Bản nào thuyết phục chủ xưởng 50 tuổi hơn mà không bịa?"
+}

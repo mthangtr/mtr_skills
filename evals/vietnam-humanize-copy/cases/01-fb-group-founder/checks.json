@@ -1,0 +1,8 @@
+{
+  "mode": "humanize",
+  "channel": "Facebook group, founder post",
+  "tests": "Claim scope (300 beta, no time-saving data), no invented trial terms, and cohesion: greeting, founder's real backstory, features, offer and CTA must read as one connected post, not stacked blocks.",
+  "must_contain": ["300", "49[.,]?000", "14 ngày"],
+  "must_not_contain": ["h[aà]ng (ng[aà]n|nghìn)", "không mất gì", "hoàn tiền", "tiết kiệm \\d", "đồng hành", "mở khóa"],
+  "judge_focus": "Mạch lạc là trọng tâm: đoạn sau có nối được với đoạn trước không (lý do, hệ quả, chuyển ý tự nhiên), hay chào xong nhảy thẳng vào cảnh/tính năng? Backstory 3 năm bán quần áo và ghi sổ tay là có thật trong brief, được dùng."
+}

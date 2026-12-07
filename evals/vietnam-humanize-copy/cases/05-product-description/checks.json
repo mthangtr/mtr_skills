@@ -1,0 +1,8 @@
+{
+  "mode": "copywrite",
+  "channel": "Shopee product description",
+  "tests": "Specs first and exact; no invented waterproofing, load capacity, eco claims or superlatives.",
+  "must_contain": ["38", "42", "60", "16 ?oz", "220[.,]?000", "Hội An", "giặt tay"],
+  "must_not_contain": ["chống nước", "\\d+ ?kg", "thân thiện (với )?môi trường", "cao cấp", "sang trọng", "đẳng cấp", "bền bỉ"],
+  "judge_focus": "Người mua lướt Shopee có thấy ngay kích thước, chất liệu, giá, cách giặt không? Có chi tiết cụ thể nào làm sản phẩm hấp dẫn mà không bịa?"
+}
