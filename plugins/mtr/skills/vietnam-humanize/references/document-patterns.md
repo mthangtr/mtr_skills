@@ -20,9 +20,10 @@ The reader looks for one thing first. Put it first. In Humanize mode and in tran
 
 - **Report** (tuần, tháng, dự án, sự cố): the conclusion and its numbers in the first two sentences, with the gap worked out from the source's figures ("Quý 3 đạt 4,2 tỷ đồng, bằng 84% kế hoạch 5 tỷ, hụt 800 triệu"; "khách mới giảm từ 310 xuống 268"), then the reasons the data supports, then the decision or help needed from the reader, with a date, said once. One table beats a paragraph of numbers; a cell with no data is "–", never a status the source does not give ("không đặt", "chưa có"). An unknown cause is written as unknown, with the check already under way if the source names one. The writer promises nothing the source does not ("em sẽ báo ngay").
 - **Proposal**: the request (what, how much, by when) first, then the problem with its evidence, the option chosen and the ones rejected with the reason, risks, the decision asked of the reader.
-- **Guideline / SOP**: the title, then who it is for and when it applies, in the words of the source or the brief (when both are silent, the steps start right after the title), then numbered steps, each opening with a short bold name the eye can find ("**Kiểm tra nhiệt độ.**"), one action per step, imperative verb first ("Tắt nguồn máy trước khi thay hộp mực"), then exceptions and who to contact. Each step carries exactly the rule the source gives it, with the source's own "phải", "cần" or "không được". A policy announcement is a guideline too: one sentence on what changes and from when, then the rules as a short list (how much, how to register, by when, who is excepted), then who to ask.
+- **Guideline / SOP**: the title, then who it is for and when it applies, in the words of the source or the brief (when both are silent, the steps start right after the title), then numbered steps, each opening with a short bold name the eye can find ("**Kiểm tra nhiệt độ.**"), one action per step, imperative verb first ("Tắt nguồn máy trước khi thay hộp mực"), then exceptions and who to contact. Each step carries exactly the rule the source gives it, with the source's own "phải", "cần" or "không được".
+- **Policy announcement** (email to staff about a rule), in Humanize mode too: one sentence on what changes and from when, then the rules as a short bulleted list, one rule per bullet with its number, deadline or exception, then who to ask.
 - **Technical doc**: what it does and for whom, prerequisites, the steps or the reference, then errors and fixes. A step the user types is a code block, copied exactly.
-- **Research text**: claim, evidence, citation, in that order inside the paragraph. Results already obtained are reported in past or plain present ("Mô hình đạt 94,7%"), not with *sẽ*. Limitations are stated where they apply, not saved for a closing paragraph of praise. Mandatory thesis headings (CHƯƠNG, KẾT LUẬN, TÀI LIỆU THAM KHẢO, HẠN CHẾ VÀ HƯỚNG PHÁT TRIỂN) stay; only the filler inside them goes.
+- **Research text**: claim, evidence, citation, in that order inside the paragraph. Results already obtained are reported in past or plain present ("Mô hình đạt 94,7%"), not with *sẽ*. Limitations are stated where they apply, not saved for a closing paragraph of praise. A literature review paragraph ends on what the cited findings show together, no wider than they are: an unsupported closing ("là xu hướng tất yếu") becomes the synthesis of the paragraph's own figures ("Như vậy, phần lớn doanh nghiệp đã thử phần mềm kế toán đám mây, nhưng số dùng lâu dài còn ít"). Mandatory thesis headings (CHƯƠNG, KẾT LUẬN, TÀI LIỆU THAM KHẢO, HẠN CHẾ VÀ HƯỚNG PHÁT TRIỂN) stay; only the filler inside them goes.
 
 ## Invariants
 
@@ -36,14 +37,14 @@ These never change in a rewrite or translation:
 - Numbers, units, ranges, p-values, sample sizes, equations and LaTeX.
 - Code blocks, inline code, commands, file paths, endpoints, field and variable names, version numbers.
 - Quoted text and the names of laws, standards and documents (`Thông tư 89/2026/TT-BGDĐT`).
-- Hedges: "có thể", "bước đầu", "trong phạm vi mẫu", "chưa có ý nghĩa thống kê". A finding never gets stronger in translation.
+- The strength of every cited claim, both ways: a source's "có thể", "bước đầu", "trong phạm vi mẫu" stay, and a source's firm finding gains no "có thể". A finding never gets stronger or weaker in a rewrite or translation.
 
 ## Document slop and its fix
 
 | Slop | Fix |
 |---|---|
 | "có ý nghĩa lý luận và thực tiễn to lớn", "đặt nền móng vững chắc", "góp phần quan trọng vào sự phát triển" | State the contribution as a fact: what was built, measured or found. |
-| "Trong bối cảnh cuộc Cách mạng công nghiệp 4.0..." as an opener | Open on the problem the document addresses. |
+| "Trong bối cảnh cuộc Cách mạng công nghiệp 4.0..." as an opener | Open on the topic the opener introduced, stated plainly ("Phần mềm kế toán đám mây đang được các doanh nghiệp nhỏ thử nghiệm" only with a citation; otherwise just name the topic: "Bài này xét việc doanh nghiệp nhỏ dùng phần mềm kế toán đám mây"). The opener's era and trend talk goes; its topic stays. |
 | "tiến hành thực hiện việc phân tích", "thực hiện việc đánh giá" | "phân tích", "đánh giá". |
 | "được ... bởi" | Agent first ("Nhóm nghiên cứu thu thập dữ liệu"), or "do ..." when the agent must be named. |
 | Chained *của* ("kết quả của việc đánh giá của nhóm") | Rebuild the phrase: "kết quả nhóm đánh giá". |

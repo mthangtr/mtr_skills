@@ -36,7 +36,7 @@ List every claim in the input or brief: numbers, results, customer counts, testi
 
 | Status | Meaning |
 |---|---|
-| **backed** | The brief or user states it. Keep wording, number, unit, hedge ("có thể", "khoảng", "dự kiến") and conditions. |
+| **backed** | The brief or user states it, or, in a document, a citation stands behind it. Keep wording, number, unit, hedge ("có thể", "khoảng", "dự kiến") and conditions, and add no hedge the source lacks: only filler around the claim goes ("một cách đáng kể"). |
 | **narrow** | Backed for a smaller scope than written. Rewrite to the source's scope. |
 | **cut** | No source. Remove it, or turn it into a question for the user. |
 | **illustrative** | Copy in Write mode only: one scene of the reader's situation, built from the brief's own words for the problem a listed feature solves ("đang làm móng cho khách mà phải bỏ tay ra nghe điện thoại đặt lịch" for "khách tự đặt lịch qua link"). Never phrased as a result or as something that happened. Humanize and translation add no scenes. |

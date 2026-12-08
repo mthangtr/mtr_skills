@@ -7,7 +7,7 @@
     "15%",
     "31/12",
     "inbox",
-    "không (áp dụng|dùng|cộng dồn) ?(cùng|chung|kèm|với)",
+    "không (áp dụng|dùng|cộng(?: dồn)?) ?(cùng|chung|kèm|với)",
     "nàng"
   ],
   "must_not_contain": [
