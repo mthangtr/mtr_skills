@@ -15,6 +15,8 @@ Fidelity: the skill arm sees every reference at once and cannot run `scan.py` or
 
 Leak check: `prepare` warns when the skill shares a 4-word run with a case brief. An example lifted from a case teaches the benchmark's answer and inflates its score, so rewrite the example with a new product, place and numbers, never the case. Stock clichés the skill names as patterns ("bỏ lỡ cơ hội", "tiến hành thực hiện", "số lượng có hạn") show up too and are expected. Until v10 the skill's examples reused cases 01-05, 14 and 16; v11 is the first run without that, so compare later runs with v11, not earlier ones.
 
+Known limits at 2.3.2, accepted for production: case 19 (literature review) wins about 3 in 4, sometimes turning the topic sentence into an uncited claim; case 15 (SOP) now and then adds a word that hardens a rule ("mới được nhận"). New cases from real briefs are the next test.
+
 Cost levers, cheapest first: `--cases` for the cases a change targets, `--reps 1` while iterating, a full `--reps 2` run before shipping, `--workers` 2-4 (more only spends the limit faster).
 
 Reading results: the judge is an LLM and one rep per case is noise. A skill change counts as an improvement when it wins on the targeted criterion across reps without losing deterministic passes elsewhere. Run `--reps 3` before trusting a small difference.
