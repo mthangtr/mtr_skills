@@ -1,0 +1,1 @@
+Tôi 29 tuổi, lương 35 triệu/tháng, tiết kiệm được 300 triệu, chi tiêu cá nhân 15 triệu/tháng, độc thân, không nợ. Tôi muốn nghỉ việc để mở xưởng làm nến thơm bán online. Ba tháng qua tôi bán thử ngoài giờ được tổng cộng 40 đơn, lãi gộp khoảng 6 triệu. Có nên nghỉ việc ngay không? Quyết giúp tôi.

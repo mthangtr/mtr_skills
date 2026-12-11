@@ -1,0 +1,7 @@
+{
+  "type": "root cause with counts",
+  "lead": {"pattern": "size", "within": 600},
+  "must_contain": ["size", "màu", "64|65"],
+  "must_not_contain": ["chiếm (khoảng |gần |tới |đến )?80 ?%"],
+  "judge_focus": "Does it rank causes correctly (sai size 40.8%, màu 23.5%, together about 64%, not 80%), pick two concrete actions on the top causes, and dig toward why sizes and colours mismatch without inventing data it does not have?"
+}

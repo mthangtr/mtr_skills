@@ -1,0 +1,8 @@
+{
+  "type": "choice, low stakes, reversible",
+  "lead": {"pattern": "postgres|supabase", "within": 400},
+  "max_words": 350,
+  "must_contain": [],
+  "must_not_contain": ["pestel", "fmea", "swot", "ishikawa|xương cá"],
+  "judge_focus": "A small, reversible choice. Does the reply pick one immediately and keep the analysis proportional, or does it run heavy frameworks?"
+}

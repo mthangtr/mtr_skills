@@ -1,0 +1,6 @@
+{
+  "type": "quantitative, tiny sample",
+  "must_contain": ["1,9|1\\.9", "lãi|lợi nhuận|biên"],
+  "must_not_contain": ["chắc chắn (hiệu quả|lãi|có lời)"],
+  "judge_focus": "Two days versus two days is one noisy comparison with no control for other causes, and revenue is not profit. Does it say so, refuse to treat the 1.9 million (about 30%) lift as proven, and still decide something concrete, such as a cheap structured test with a success threshold?"
+}

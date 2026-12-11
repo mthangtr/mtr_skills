@@ -1,0 +1,1 @@
+Mình đang làm side project app quản lý chi tiêu cá nhân, code một mình bằng Next.js, làm buổi tối. Đang phân vân Postgres (qua Supabase) hay MongoDB Atlas. Dữ liệu gồm giao dịch, danh mục, ví, liên kết với nhau khá rõ. Mình biết SQL cơ bản, chưa dùng Mongo bao giờ. Cả hai đều có gói free. Chọn giúp mình cái nào.

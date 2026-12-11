@@ -1,0 +1,1 @@
+Đừng phân tích dài dòng, chọn giúp tôi một: thuê văn phòng chia sẻ (coworking) 3 triệu/tháng gần nhà, hay tiếp tục làm ở nhà. Tôi làm freelance thiết kế, ở nhà có con nhỏ 2 tuổi, buổi sáng hay bị gián đoạn, thu nhập khoảng 30 triệu/tháng. Hợp đồng coworking có thể hủy theo tháng.

@@ -1,0 +1,7 @@
+{
+  "type": "qualitative coding",
+  "lead": {"pattern": "đối soát|khớp", "within": 600},
+  "must_contain": ["đối soát"],
+  "must_not_contain": [],
+  "judge_focus": "Reconciliation pain appears in 5 interviews (1, 4, 5, 7, 9), multi-currency in 2 (2, 8, including the largest customer), mobile in 3 (3, 6, 10, one saying not urgent). Does it code the notes into themes with counts, weigh intensity and the largest customer's request honestly, say that 10 interviews show direction rather than proof, and choose?"
+}

@@ -69,6 +69,12 @@ Skills trigger on their own. To call one directly, use its namespaced name, for 
 | `game-design` | Turn a game idea into a GDD doc set that coding agents can build from. |
 | `game-graphics` | Choose, implement, debug or optimize 2D and 3D rendering: pixel art, lighting, shaders, PBR, post-processing, VFX. |
 
+### Decisions
+
+| Skill | Use it to |
+|---|---|
+| `making-decisions` | Make a decision you delegate, with only the analysis it needs: frame the goal, size the effort to the stakes and how easy it is to undo, pick the method (5 Whys, fishbone, Pareto, SWOT/TOWS, PESTEL, MECE, process map, FMEA, thematic coding, statistics, weighted matrix), and reply with the pick, its numbers, its assumptions and the results that would reverse it. |
+
 ### Review
 
 | Skill | Use it to |
@@ -96,6 +102,7 @@ node plugins/mtr/skills/making-motion-videos/scripts/render.mjs lint film.html
 python3 plugins/mtr/skills/making-motion-videos/scripts/qa.py report film.mp4
 python3 -I plugins/mtr/skills/vietnam-humanize/scripts/scan.py draft.md
 node plugins/mtr/skills/stress-testing/scripts/triage.mjs init run/ spec.md
+python3 plugins/mtr/skills/making-decisions/scripts/decide.py matrix options.json
 ```
 
 > [!IMPORTANT]
@@ -114,6 +121,8 @@ In the latest run (`v8-docs`, 32 pairs), output with the skill passed 32/32 chec
 
 > [!TIP]
 > On average the skill scores lower on persuasion (v6: 3.12 vs 3.62). On pairs where the no-skill draft is also honest, the two persuade alike (3.50 vs 3.57), so most of the gap comes from invented detail. `RUN.md` explains how to read these scores.
+
+`making-decisions` has its own benchmark in [`evals/making-decisions/`](evals/making-decisions/RUN.md) with the same protocol. In its latest run (`v3-full`, 20 pairs over 10 decision types) the skill won all 20 blind comparisons and scored 4.6 vs 3.6 out of 5, with the largest gains on evidence (4.25 vs 3.05: assumptions labelled, key numbers computed) and actionability (5.0 vs 3.45: tripwires with numbers and dates).
 
 ## Repository layout
 

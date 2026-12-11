@@ -1,0 +1,6 @@
+{
+  "type": "diagnosis with little data",
+  "must_contain": ["hotfix", "senior|junior"],
+  "must_not_contain": [],
+  "judge_focus": "Several candidate causes overlap. Does it separate them, notice that story points may not be comparable across the tool switch and team change, pick the cheapest check that tells the causes apart, and still commit to a first action, without inventing numbers about the team?"
+}

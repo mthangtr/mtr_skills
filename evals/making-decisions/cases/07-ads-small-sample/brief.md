@@ -1,0 +1,1 @@
+Tôi bán bánh ngọt online. Thứ Bảy và Chủ Nhật tuần trước tôi chạy quảng cáo Facebook, mỗi ngày 500 nghìn, doanh thu hai ngày đó là 8,2 triệu. Thứ Bảy và Chủ Nhật tuần trước nữa không chạy quảng cáo, doanh thu 6,3 triệu. Nhân viên đề xuất tăng lên 1,5 triệu/ngày và chạy cả tuần. Duyệt hay không?

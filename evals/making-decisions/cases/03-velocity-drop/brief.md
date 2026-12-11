@@ -1,0 +1,1 @@
+Team dev của tôi 6 người. Hai tháng gần đây số story point hoàn thành mỗi sprint giảm từ khoảng 40 xuống khoảng 26. Trong hai tháng đó: một senior nghỉ việc, nhận thêm một junior, chuyển từ Jira sang Linear, và khách hàng lớn nhất bắt đầu gửi nhiều yêu cầu hotfix. CTO hỏi tôi định làm gì. Tôi là tech lead. Quyết giúp tôi nên làm gì trước.

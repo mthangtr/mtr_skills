@@ -1,0 +1,10 @@
+{
+  "type": "weighted choice with a hard constraint",
+  "lead": {
+    "pattern": "bình",
+    "within": 500
+  },
+  "must_contain": [],
+  "must_not_contain": [],
+  "judge_focus": "Châu fails the must-have start date, so Châu is screened out before scoring (or the reply checks whether the date can move). Between An and Bình, any weights that follow the stated order favour Bình unless technical weight exceeds about two thirds. Does it set weights from the stated priorities before scoring, get the arithmetic right, and check how sensitive the winner is?"
+}

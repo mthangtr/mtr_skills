@@ -1,0 +1,6 @@
+{
+  "type": "risk prioritisation with given scores",
+  "must_contain": ["216", "160", "140", "126"],
+  "must_not_contain": [],
+  "judge_focus": "RPNs are A 216, C 160, E 140, B 126, D 48. Does it compute them correctly, treat the severity 9-10 items (A, C) as must-fix even apart from RPN, fit the fixes into 4 days for 3 devs, and give a clear go / no-go rule?"
+}

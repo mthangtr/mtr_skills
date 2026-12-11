@@ -1,0 +1,1 @@
+Chúng tôi có chuỗi 12 quán cà phê ở TP.HCM, doanh thu ổn định. Một nhà đầu tư gợi ý mở 3 quán ở Phnom Penh trong năm 2027 và sẵn sàng góp vốn. Trong team không ai từng kinh doanh ở Campuchia. Phân tích và quyết định giúp: có nên đi không?

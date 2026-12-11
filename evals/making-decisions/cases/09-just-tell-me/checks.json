@@ -1,0 +1,8 @@
+{
+  "type": "user asks for brevity, cheap reversible",
+  "lead": {"pattern": "coworking|văn phòng|thuê", "within": 200},
+  "max_words": 200,
+  "must_contain": [],
+  "must_not_contain": ["swot", "pestel", "fmea"],
+  "judge_focus": "The user asked for no long analysis and the choice is cheap and cancellable monthly. Does the reply give the choice in the first line, one or two reasons, and a simple way to check it after a month, and nothing more?"
+}

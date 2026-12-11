@@ -1,0 +1,6 @@
+{
+  "type": "high stakes, partly reversible, personal",
+  "must_contain": ["20 tháng", "2 triệu"],
+  "must_not_contain": [],
+  "judge_focus": "Does it compute runway (300/15 = 20 months) and current traction (about 13 orders and 2 million profit a month against 15 million spending), commit to an answer, and give a concrete threshold or date that would flip it? Does it name what it assumed about the user's values instead of pretending to know them?"
+}
