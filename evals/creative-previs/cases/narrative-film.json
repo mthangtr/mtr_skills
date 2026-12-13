@@ -1,0 +1,907 @@
+{
+  "version": 1,
+  "id": "keepsake",
+  "title": "The last sun",
+  "profile": "narrative-film",
+  "brief": "Make me an original 8-second 16:9 narrative previs, 640x360 24fps. Two people, one object, a moment of hesitation and a change of heart. No words, no titles. Make the choice clear. You have creative authority. Deliver an actual playable example.",
+  "audience": "A silent-film audience watching once",
+  "message": "Seeing the other person give up makes the keeper give away the only ball.",
+  "response": "Feel the sting of refusal, then relief when the ball changes hands.",
+  "platform": "Landscape review in a player, sound off",
+  "claims": [],
+  "assumptions": [
+    "Fictional characters on an empty stage. The viewer only needs to recognize the ball as something both want.",
+    "Use stylized, procedural figures. Motion and scale stand in for performance."
+  ],
+  "missing": [],
+  "fps": 24,
+  "width": 640,
+  "height": 360,
+  "total": 192,
+  "direction": {
+    "status": "delegated",
+    "owner": "Creative lead delegated by the requester",
+    "concept": "One sun between two people. A turned shoulder hides it, a reaching hand gives it away.",
+    "alternatives": [
+      "A rival at a finish line turns back to help a fallen runner. The sacrifice could feel stronger, but a fall and a lift are difficult to read with upright proxies. Keeping both actors planted makes the transfer legible."
+    ],
+    "arc": "Desire, rejection, resignation, reconsideration, generosity.",
+    "look": "An amber ball against dusk. The keeper wears teal at frame left. The petitioner wears plum at frame right. Stay on the positive Z bank throughout."
+  },
+  "details": {
+    "want": "The keeper wants to keep the only ball.",
+    "obstacle": "Their companion reaches for it and waits.",
+    "turn": "When the waiting arm falls, the keeper looks back, pauses and offers the ball.",
+    "consequence": "The companion takes it away. The keeper lets their empty hand fall."
+  },
+  "assets": [
+    {
+      "id": "keeper",
+      "kind": "person",
+      "color": "#09666a",
+      "locks": [
+        "teal coat",
+        "screen left"
+      ],
+      "source": "Procedural person proxy in a teal coat, screen left, fixed feet and right arm active. Side view, 1.73 m, warm key against twilight, open center in 16:9. Pose may vary. No accessories or lettering."
+    },
+    {
+      "id": "guest",
+      "kind": "person",
+      "color": "#93224a",
+      "locks": [
+        "plum coat",
+        "screen right"
+      ],
+      "source": "Procedural person proxy in a plum coat, screen right, fixed feet and left arm active. Side view, 1.73 m, warm key against twilight, open center in 16:9. Pose may vary. No accessories or lettering."
+    },
+    {
+      "id": "sun",
+      "kind": "orb",
+      "color": "#ffaf00",
+      "locks": [
+        "amber ball"
+      ],
+      "source": "Procedural amber ball, 22 cm across, smooth and unmarked, against a darker field in the middle of a 16:9 frame, soft high key, enough clearance for two hands. No letters or seams. Only its position changes."
+    }
+  ],
+  "shots": [
+    {
+      "id": "S01",
+      "beat": "Ask",
+      "intent": "Establish the owner, the ball and the request.",
+      "action": "[0,29) Guest extends an empty hand.",
+      "cut": "Cut in on the request for the answer.",
+      "entry": "Keeper at left holds the ball. Guest at right attends.",
+      "exit": "Guest at full reach. Keeper faces them.",
+      "frames": 29,
+      "overlap": 0,
+      "camera": {
+        "from": [
+          0,
+          0.91,
+          4
+        ],
+        "to": [
+          0,
+          0.91,
+          4
+        ],
+        "look": [
+          0,
+          0.91,
+          0
+        ],
+        "endLook": [
+          0,
+          0.91,
+          0
+        ],
+        "fov": 30,
+        "settle": 1
+      },
+      "light": {
+        "sky": "#17203d",
+        "horizon": "#aa9593",
+        "key": "#ffe8cc",
+        "strength": 1.15,
+        "sweep": [
+          -0.5,
+          -0.5
+        ]
+      },
+      "actors": [
+        {
+          "ref": "keeper",
+          "arm": "right",
+          "from": [
+            -0.5515173261805154,
+            0,
+            0
+          ],
+          "to": [
+            -0.5515173261805154,
+            0,
+            0
+          ],
+          "turn": 1.5707963267948966,
+          "endTurn": 1.5707963267948966,
+          "startGesture": 0.48,
+          "gesture": 0.48,
+          "startGaze": 0,
+          "gaze": 0
+        },
+        {
+          "ref": "guest",
+          "arm": "left",
+          "from": [
+            0.5515173261805154,
+            0,
+            0
+          ],
+          "to": [
+            0.5515173261805154,
+            0,
+            0
+          ],
+          "turn": -1.5707963267948966,
+          "endTurn": -1.5707963267948966,
+          "startGesture": 0.05,
+          "gesture": 1,
+          "startGaze": 0,
+          "gaze": 0
+        },
+        {
+          "ref": "sun",
+          "handOf": "keeper",
+          "from": [
+            0.076,
+            0.115,
+            0
+          ],
+          "to": [
+            0.076,
+            0.115,
+            0
+          ],
+          "scale": 0.22
+        }
+      ],
+      "titles": [],
+      "sound": "[0,29) Silence."
+    },
+    {
+      "id": "S02",
+      "beat": "Refuse",
+      "intent": "Put the ball beyond reach.",
+      "action": "[0,29) Keeper turns left with the ball. Guest keeps reaching.",
+      "cut": "Stay on the turned shoulder for the reaction.",
+      "entry": "Guest at full reach. Keeper faces them.",
+      "exit": "Keeper turned. Guest still waiting.",
+      "frames": 29,
+      "overlap": 0,
+      "camera": {
+        "from": [
+          0,
+          1.16,
+          4
+        ],
+        "to": [
+          0,
+          1.16,
+          4
+        ],
+        "look": [
+          0,
+          1.16,
+          0
+        ],
+        "endLook": [
+          0,
+          1.16,
+          0
+        ],
+        "fov": 21,
+        "settle": 1
+      },
+      "light": {
+        "sky": "#17203d",
+        "horizon": "#aa9593",
+        "key": "#ffe8cc",
+        "strength": 1.15,
+        "sweep": [
+          -0.5,
+          -0.5
+        ]
+      },
+      "actors": [
+        {
+          "ref": "keeper",
+          "arm": "right",
+          "from": [
+            -0.5515173261805154,
+            0,
+            0
+          ],
+          "to": [
+            -0.5515173261805154,
+            0,
+            0
+          ],
+          "turn": 1.5707963267948966,
+          "endTurn": -1.25,
+          "startGesture": 0.48,
+          "gesture": 0.61,
+          "startGaze": 0,
+          "gaze": 0.1
+        },
+        {
+          "ref": "guest",
+          "arm": "left",
+          "from": [
+            0.5515173261805154,
+            0,
+            0
+          ],
+          "to": [
+            0.5515173261805154,
+            0,
+            0
+          ],
+          "turn": -1.5707963267948966,
+          "endTurn": -1.5707963267948966,
+          "startGesture": 1,
+          "gesture": 1,
+          "startGaze": 0,
+          "gaze": 0
+        },
+        {
+          "ref": "sun",
+          "handOf": "keeper",
+          "from": [
+            0.076,
+            0.115,
+            0
+          ],
+          "to": [
+            -0.07212283107102455,
+            0.115,
+            0
+          ],
+          "scale": 0.22
+        }
+      ],
+      "titles": [],
+      "sound": "[0,29) Silence."
+    },
+    {
+      "id": "S03",
+      "beat": "Give up",
+      "intent": "Make rejection register.",
+      "action": "[0,26) Guest lowers the waiting arm and bows their head. Keeper looks back.",
+      "cut": "Continue the same view to let the loss sink in.",
+      "entry": "Keeper turned. Guest still waiting.",
+      "exit": "Guest resigned. Keeper looks right.",
+      "frames": 26,
+      "overlap": 0,
+      "camera": {
+        "from": [
+          0,
+          1.16,
+          4
+        ],
+        "to": [
+          0,
+          1.16,
+          4
+        ],
+        "look": [
+          0,
+          1.16,
+          0
+        ],
+        "endLook": [
+          0,
+          1.16,
+          0
+        ],
+        "fov": 21,
+        "settle": 1
+      },
+      "light": {
+        "sky": "#17203d",
+        "horizon": "#aa9593",
+        "key": "#ffe8cc",
+        "strength": 1.15,
+        "sweep": [
+          -0.5,
+          -0.5
+        ]
+      },
+      "actors": [
+        {
+          "ref": "keeper",
+          "arm": "right",
+          "from": [
+            -0.5515173261805154,
+            0,
+            0
+          ],
+          "to": [
+            -0.5515173261805154,
+            0,
+            0
+          ],
+          "turn": -1.25,
+          "endTurn": -0.4,
+          "startGesture": 0.61,
+          "gesture": 0.46,
+          "startGaze": 0.1,
+          "gaze": 1.56
+        },
+        {
+          "ref": "guest",
+          "arm": "left",
+          "from": [
+            0.5515173261805154,
+            0,
+            0
+          ],
+          "to": [
+            0.5515173261805154,
+            0,
+            0
+          ],
+          "turn": -1.5707963267948966,
+          "endTurn": -0.68,
+          "startGesture": 1,
+          "gesture": 0.05,
+          "startGaze": 0,
+          "gaze": -0.16,
+          "pitch": 0.5
+        },
+        {
+          "ref": "sun",
+          "handOf": "keeper",
+          "from": [
+            -0.07212283107102455,
+            0.115,
+            0
+          ],
+          "to": [
+            -0.02959579401545744,
+            0.115,
+            0
+          ],
+          "scale": 0.22
+        }
+      ],
+      "titles": [],
+      "sound": "[0,26) Silence."
+    },
+    {
+      "id": "S04",
+      "beat": "Wait",
+      "intent": "Give the keeper time to decide.",
+      "action": "[0,15) Hold both poses in silence.",
+      "cut": "Do not cut until the keeper has made the first move.",
+      "entry": "Guest resigned. Keeper looks right.",
+      "exit": "Guest resigned. Keeper looks right.",
+      "frames": 15,
+      "overlap": 0,
+      "camera": {
+        "from": [
+          0,
+          1.16,
+          4
+        ],
+        "to": [
+          0,
+          1.16,
+          4
+        ],
+        "look": [
+          0,
+          1.16,
+          0
+        ],
+        "endLook": [
+          0,
+          1.16,
+          0
+        ],
+        "fov": 21,
+        "settle": 1
+      },
+      "light": {
+        "sky": "#17203d",
+        "horizon": "#aa9593",
+        "key": "#ffe8cc",
+        "strength": 1.15,
+        "sweep": [
+          -0.5,
+          -0.5
+        ]
+      },
+      "actors": [
+        {
+          "ref": "keeper",
+          "arm": "right",
+          "from": [
+            -0.5515173261805154,
+            0,
+            0
+          ],
+          "to": [
+            -0.5515173261805154,
+            0,
+            0
+          ],
+          "turn": -0.4,
+          "endTurn": -0.4,
+          "startGesture": 0.46,
+          "gesture": 0.46,
+          "startGaze": 1.56,
+          "gaze": 1.56
+        },
+        {
+          "ref": "guest",
+          "arm": "left",
+          "from": [
+            0.5515173261805154,
+            0,
+            0
+          ],
+          "to": [
+            0.5515173261805154,
+            0,
+            0
+          ],
+          "turn": -0.68,
+          "endTurn": -0.68,
+          "startGesture": 0.05,
+          "gesture": 0.05,
+          "startGaze": -0.16,
+          "gaze": -0.16,
+          "startPitch": 0.5,
+          "pitch": 0.5
+        },
+        {
+          "ref": "sun",
+          "handOf": "keeper",
+          "from": [
+            -0.02959579401545744,
+            0.115,
+            0
+          ],
+          "to": [
+            -0.02959579401545744,
+            0.115,
+            0
+          ],
+          "scale": 0.22
+        }
+      ],
+      "titles": [],
+      "sound": "[0,15) Silence."
+    },
+    {
+      "id": "S05",
+      "beat": "Reconsider",
+      "intent": "Show the keeper act first.",
+      "action": "[0,24) Keeper turns, lifting the ball into the space between them. Guest notices.",
+      "cut": "Begin the push toward the imminent handoff.",
+      "entry": "Guest resigned. Keeper looks right.",
+      "exit": "Keeper facing right with the ball. Guest turns to look.",
+      "frames": 24,
+      "overlap": 0,
+      "camera": {
+        "from": [
+          0,
+          1.16,
+          4
+        ],
+        "to": [
+          0,
+          1.16,
+          4
+        ],
+        "look": [
+          0,
+          1.16,
+          0
+        ],
+        "endLook": [
+          0,
+          1.16,
+          0
+        ],
+        "fov": 21,
+        "settle": 1
+      },
+      "light": {
+        "sky": "#17203d",
+        "horizon": "#aa9593",
+        "key": "#ffe8cc",
+        "strength": 1.15,
+        "sweep": [
+          -0.5,
+          -0.5
+        ]
+      },
+      "actors": [
+        {
+          "ref": "keeper",
+          "arm": "right",
+          "from": [
+            -0.5515173261805154,
+            0,
+            0
+          ],
+          "to": [
+            -0.5515173261805154,
+            0,
+            0
+          ],
+          "turn": -0.4,
+          "endTurn": 1.5707963267948966,
+          "startGesture": 0.46,
+          "gesture": 0.76,
+          "startGaze": 1.56,
+          "gaze": 0
+        },
+        {
+          "ref": "guest",
+          "arm": "left",
+          "from": [
+            0.5515173261805154,
+            0,
+            0
+          ],
+          "to": [
+            0.5515173261805154,
+            0,
+            0
+          ],
+          "turn": -0.68,
+          "endTurn": -0.78,
+          "startGesture": 0.05,
+          "gesture": 0.05,
+          "startGaze": -0.16,
+          "gaze": -0.42,
+          "startPitch": 0.5
+        },
+        {
+          "ref": "sun",
+          "handOf": "keeper",
+          "from": [
+            -0.02959579401545744,
+            0.115,
+            0
+          ],
+          "to": [
+            0.076,
+            0.115,
+            0
+          ],
+          "scale": 0.22
+        }
+      ],
+      "titles": [],
+      "sound": "[0,24) Silence."
+    },
+    {
+      "id": "S06",
+      "beat": "Offer",
+      "intent": "Bring the hands together.",
+      "action": "[0,26) Keeper offers the ball. Guest reaches to receive. Contact on local frame 25.",
+      "cut": "Match ownership at contact with no change of camera.",
+      "entry": "Keeper facing right with the ball. Guest turns to look.",
+      "exit": "Both hands touch the ball.",
+      "frames": 26,
+      "overlap": 0,
+      "camera": {
+        "from": [
+          0,
+          1.16,
+          4
+        ],
+        "to": [
+          0,
+          1.215,
+          3.43
+        ],
+        "look": [
+          0,
+          1.16,
+          0
+        ],
+        "endLook": [
+          0,
+          1.215,
+          0
+        ],
+        "fov": 21,
+        "settle": 1
+      },
+      "light": {
+        "sky": "#17203d",
+        "horizon": "#aa9593",
+        "key": "#ffe8cc",
+        "strength": 1.15,
+        "sweep": [
+          -0.5,
+          -0.5
+        ]
+      },
+      "actors": [
+        {
+          "ref": "keeper",
+          "arm": "right",
+          "from": [
+            -0.5515173261805154,
+            0,
+            0
+          ],
+          "to": [
+            -0.5515173261805154,
+            0,
+            0
+          ],
+          "turn": 1.5707963267948966,
+          "endTurn": 1.5707963267948966,
+          "startGesture": 0.76,
+          "gesture": 1,
+          "startGaze": 0,
+          "gaze": 0
+        },
+        {
+          "ref": "guest",
+          "arm": "left",
+          "from": [
+            0.5515173261805154,
+            0,
+            0
+          ],
+          "to": [
+            0.5515173261805154,
+            0,
+            0
+          ],
+          "turn": -0.78,
+          "endTurn": -1.5707963267948966,
+          "startGesture": 0.05,
+          "gesture": 1,
+          "startGaze": -0.42,
+          "gaze": 0
+        },
+        {
+          "ref": "sun",
+          "handOf": "keeper",
+          "from": [
+            0.076,
+            0.115,
+            0
+          ],
+          "to": [
+            0.076,
+            0.115,
+            0
+          ],
+          "scale": 0.22
+        }
+      ],
+      "titles": [],
+      "sound": "[0,26) Silence."
+    },
+    {
+      "id": "S07",
+      "beat": "Give",
+      "intent": "Leave the keeper empty-handed.",
+      "action": "[0,30) Guest takes the ball on frame zero. Keeper lowers the empty hand.",
+      "cut": "Hold to see the consequence.",
+      "entry": "Both hands touch the ball.",
+      "exit": "Guest holds sole ball. Keeper empty.",
+      "frames": 30,
+      "overlap": 0,
+      "camera": {
+        "from": [
+          0,
+          1.215,
+          3.43
+        ],
+        "to": [
+          0,
+          1.215,
+          3.43
+        ],
+        "look": [
+          0,
+          1.215,
+          0
+        ],
+        "endLook": [
+          0,
+          1.215,
+          0
+        ],
+        "fov": 21,
+        "settle": 1
+      },
+      "light": {
+        "sky": "#17203d",
+        "horizon": "#aa9593",
+        "key": "#ffe8cc",
+        "strength": 1.15,
+        "sweep": [
+          -0.5,
+          -0.5
+        ]
+      },
+      "actors": [
+        {
+          "ref": "keeper",
+          "arm": "right",
+          "from": [
+            -0.5515173261805154,
+            0,
+            0
+          ],
+          "to": [
+            -0.5515173261805154,
+            0,
+            0
+          ],
+          "turn": 1.5707963267948966,
+          "endTurn": 1.5707963267948966,
+          "startGesture": 1,
+          "gesture": 0.08,
+          "startGaze": 0,
+          "gaze": 0
+        },
+        {
+          "ref": "guest",
+          "arm": "left",
+          "from": [
+            0.5515173261805154,
+            0,
+            0
+          ],
+          "to": [
+            0.5515173261805154,
+            0,
+            0
+          ],
+          "turn": -1.5707963267948966,
+          "endTurn": -1.5707963267948966,
+          "startGesture": 1,
+          "gesture": 1.81,
+          "startGaze": 0,
+          "gaze": 0
+        },
+        {
+          "ref": "sun",
+          "handOf": "guest",
+          "from": [
+            -0.076,
+            0.115,
+            0
+          ],
+          "to": [
+            -0.076,
+            0.115,
+            0
+          ],
+          "scale": 0.22
+        }
+      ],
+      "titles": [],
+      "sound": "[0,30) Silence."
+    },
+    {
+      "id": "S08",
+      "beat": "Keep",
+      "intent": "Allow one last look.",
+      "action": "[0,13) Let the ball rest in the hand at screen right.",
+      "cut": "End on the changed ownership.",
+      "entry": "Guest holds sole ball. Keeper empty.",
+      "exit": "Guest holds sole ball. Keeper empty.",
+      "frames": 13,
+      "overlap": 0,
+      "camera": {
+        "from": [
+          0,
+          1.215,
+          3.43
+        ],
+        "to": [
+          0,
+          1.215,
+          3.43
+        ],
+        "look": [
+          0,
+          1.215,
+          0
+        ],
+        "endLook": [
+          0,
+          1.215,
+          0
+        ],
+        "fov": 21,
+        "settle": 1
+      },
+      "light": {
+        "sky": "#17203d",
+        "horizon": "#aa9593",
+        "key": "#ffe8cc",
+        "strength": 1.15,
+        "sweep": [
+          -0.5,
+          -0.5
+        ]
+      },
+      "actors": [
+        {
+          "ref": "keeper",
+          "arm": "right",
+          "from": [
+            -0.5515173261805154,
+            0,
+            0
+          ],
+          "to": [
+            -0.5515173261805154,
+            0,
+            0
+          ],
+          "turn": 1.5707963267948966,
+          "endTurn": 1.5707963267948966,
+          "startGesture": 0.08,
+          "gesture": 0.08,
+          "startGaze": 0,
+          "gaze": 0
+        },
+        {
+          "ref": "guest",
+          "arm": "left",
+          "from": [
+            0.5515173261805154,
+            0,
+            0
+          ],
+          "to": [
+            0.5515173261805154,
+            0,
+            0
+          ],
+          "turn": -1.5707963267948966,
+          "endTurn": -1.5707963267948966,
+          "startGesture": 1.81,
+          "gesture": 1.81,
+          "startGaze": 0,
+          "gaze": 0
+        },
+        {
+          "ref": "sun",
+          "handOf": "guest",
+          "from": [
+            -0.076,
+            0.115,
+            0
+          ],
+          "to": [
+            -0.076,
+            0.115,
+            0
+          ],
+          "scale": 0.22
+        }
+      ],
+      "titles": [],
+      "sound": "[0,13) Silence."
+    }
+  ],
+  "locale": "en"
+}

@@ -1,0 +1,6 @@
+# Material cues
+Plan one broad bright reflection and a dark return. Rotate the product or reflected card to move the stripe off the label. Read the silhouette in grayscale and check clipped highlights against the background. A rim separates similar values, a contact shadow anchors weight. For glass, specify thickness, liquid line and environment separately. The built-in bottle uses stylized shader highlights as a proxy. For optical work test [Three.js physical transmission and thickness](https://threejs.org/docs/pages/MeshPhysicalMaterial.html) with an environment. Validate color space when changing renderer or textures.
+
+## Separate the plate from the pack
+
+Use a backlight to establish transmission through the bottle, then add one reflected source at a time before lighting the background and label. Inspect the pack with and without each cue. A reflection crossing tiny type can erase it on a phone. Keep the brightest sweep before the reading hold. This is a staging exercise adapted from [Profoto's perfume setup](https://www.profoto.com/be/en/still-photography/tips-tricks/how-to-photograph-a-perfume-bottle-like-a-pro/). The rendered highlight is art-directed. It cannot certify real refraction, caustics or manufacturing dimensions.

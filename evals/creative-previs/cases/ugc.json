@@ -1,0 +1,379 @@
+{
+  "version": 1,
+  "id": "goc",
+  "title": "Xoay nhẹ một góc",
+  "profile": "ugc",
+  "brief": "Give me an original vertical UGC previs, in Vietnamese, 8 seconds 360x640 24 fps, a creator showing a small cube and showing a simple tip for positioning the cube on camera. No testimonials. You pick direction. I need an actual rendered example.",
+  "audience": "Người tự quay video bằng điện thoại",
+  "message": "Xoay khối lập phương để máy thấy hai mặt bên.",
+  "response": "Thử xoay khối trước camera.",
+  "platform": "Màn hình điện thoại dọc 9:16",
+  "claims": [],
+  "assumptions": [
+    "Không có mẫu giao diện. Dùng biên tạm.",
+    "Dùng hình khối dựng sẵn và ánh sáng mô phỏng, không cần ảnh ngoài. Video im lặng, có chữ và chỉ dẫn thoại."
+  ],
+  "missing": [],
+  "fps": 24,
+  "width": 360,
+  "height": 640,
+  "total": 192,
+  "direction": {
+    "status": "delegated",
+    "owner": "Người đặt đề giao quyền chọn hướng dựng",
+    "concept": "Từ hình vuông thành khối. Để người xem đoán hình rồi xoay khối ngay trước ống kính. Cú xoay nhỏ tạo bất ngờ trong một khung hình.",
+    "alternatives": [
+      "Đưa khối từ sát ngực ra phông trống giúp tách màu nhưng phụ thuộc trang phục và khó thấy rõ chiều sâu trong tám giây."
+    ],
+    "arc": "Tò mò → nhận ra cạnh mới → muốn tự thử",
+    "look": "Máy ở chính diện, nhích vào một chút khi kết. Khối màu cam nổi trên áo xanh lam. Chữ ngắn, nhịp nói thân mật."
+  },
+  "details": {
+    "hook": "Hình vuông à?",
+    "demonstration": "Giữ tay đứng yên và xoay khối quanh trục dọc.",
+    "close": "Bạn thử xoay xem!",
+    "safeArea": "Biên tạm trên 10%, dưới 20%, trái 8%, phải 16%."
+  },
+  "assets": [
+    {
+      "id": "minh",
+      "kind": "person",
+      "color": "#144163",
+      "locks": [
+        "áo xanh lam"
+      ],
+      "source": "Người mẫu 3D dựng sẵn mặc áo xanh lam, cao khoảng 1,73 m. Nhìn máy phía trước, ánh sáng mềm, nền trơn khung dọc 9:16. Chỉ thay hướng nhìn. Giữ khoảng trống trên đầu. Không logo."
+    },
+    {
+      "id": "khoi",
+      "kind": "box",
+      "color": "#ff681d",
+      "locks": [
+        "khối lập phương cam"
+      ],
+      "source": "Mô hình khối lập phương cam bằng nhựa mờ, cạnh 12 cm, ánh sáng mềm từ bên trái, khung dọc 9:16. Trên tay người mẫu, chừa trống quanh khối. Chỉ xoay ngang. Không chữ hay logo."
+    }
+  ],
+  "shots": [
+    {
+      "id": "G01",
+      "frames": 48,
+      "overlap": 0,
+      "entry": "Mắt hướng máy, khối trên tay.",
+      "exit": "Tay trái khung hình đỡ khối, mặt cam hướng máy, đầu quay về phía khối.",
+      "beat": "Đố hình",
+      "intent": "Cho thấy một mặt",
+      "action": "F0 chân đứng yên, thân chính diện. Tay bên trái màn hình đỡ khối từ F0. Chuyển mắt từ máy sang khối.",
+      "cut": "Nối liền lúc người xem bắt đầu đoán.",
+      "sound": "[4,34) Hình vuông à? Lên giọng. [34,48) Chờ đoán.",
+      "camera": {
+        "from": [
+          -0.22,
+          1.28,
+          2.14
+        ],
+        "to": [
+          -0.22,
+          1.28,
+          2.14
+        ],
+        "look": [
+          -0.126,
+          1.412,
+          0
+        ],
+        "endLook": [
+          -0.126,
+          1.412,
+          0
+        ],
+        "fov": 29,
+        "settle": 0.7
+      },
+      "light": {
+        "sky": "#123544",
+        "horizon": "#558699",
+        "key": "#fff0e2",
+        "strength": 1.05,
+        "sweep": [
+          -1.45,
+          -1.45
+        ]
+      },
+      "actors": [
+        {
+          "ref": "minh",
+          "from": [
+            0,
+            0,
+            0
+          ],
+          "to": [
+            0,
+            0,
+            0
+          ],
+          "arm": "left",
+          "turn": 0,
+          "endTurn": 0,
+          "startGesture": 1,
+          "gesture": 1,
+          "startGaze": -0.104,
+          "gaze": -0.42,
+          "pitch": 0.39
+        },
+        {
+          "ref": "khoi",
+          "from": [
+            0,
+            0.096,
+            0
+          ],
+          "to": [
+            0,
+            0.096,
+            0
+          ],
+          "handOf": "minh",
+          "scale": 0.12,
+          "turn": 0,
+          "endTurn": 0
+        }
+      ],
+      "titles": [
+        {
+          "copy": "Hình vuông à?",
+          "start": 0,
+          "stop": 48,
+          "at": [
+            0.46,
+            0.139
+          ],
+          "size": 0.038,
+          "ink": "#fffcf3",
+          "font": "sans-serif",
+          "tracking": 0,
+          "fade": 3
+        }
+      ]
+    },
+    {
+      "id": "G02",
+      "frames": 60,
+      "overlap": 0,
+      "entry": "Tay trái khung hình đỡ khối, mặt cam hướng máy, đầu quay về phía khối.",
+      "exit": "Khối xoay sang phải 35 độ, người nhìn ống kính.",
+      "beat": "Lộ cạnh",
+      "intent": "Dạy cách xoay",
+      "action": "Giữ nguyên chân và thân. Xoay khối trên tay theo trục dọc. Mắt theo khối rồi về máy.",
+      "cut": "Khi khối dừng, chừa nhịp để nhìn hai mặt bên.",
+      "sound": "[3,36) Xoay nhẹ một góc. Nhấn nhẹ. [36,60) Nghỉ.",
+      "camera": {
+        "from": [
+          -0.22,
+          1.28,
+          2.14
+        ],
+        "to": [
+          -0.22,
+          1.28,
+          2.14
+        ],
+        "look": [
+          -0.126,
+          1.412,
+          0
+        ],
+        "endLook": [
+          -0.126,
+          1.412,
+          0
+        ],
+        "fov": 29,
+        "settle": 0.7
+      },
+      "light": {
+        "sky": "#123544",
+        "horizon": "#558699",
+        "key": "#fff0e2",
+        "strength": 1.05,
+        "sweep": [
+          -1.45,
+          -1.45
+        ]
+      },
+      "actors": [
+        {
+          "ref": "minh",
+          "from": [
+            0,
+            0,
+            0
+          ],
+          "to": [
+            0,
+            0,
+            0
+          ],
+          "arm": "left",
+          "turn": 0,
+          "endTurn": 0,
+          "startGesture": 1,
+          "gesture": 1,
+          "startGaze": -0.42,
+          "gaze": -0.104,
+          "startPitch": 0.39
+        },
+        {
+          "ref": "khoi",
+          "from": [
+            0,
+            0.096,
+            0
+          ],
+          "to": [
+            0,
+            0.096,
+            0
+          ],
+          "handOf": "minh",
+          "scale": 0.12,
+          "turn": 0,
+          "endTurn": 0.61
+        }
+      ],
+      "titles": [
+        {
+          "copy": "Xoay nhẹ một góc.",
+          "start": 0,
+          "stop": 58,
+          "at": [
+            0.46,
+            0.139
+          ],
+          "size": 0.038,
+          "ink": "#fffcf3",
+          "font": "sans-serif",
+          "tracking": 0,
+          "fade": 3
+        }
+      ]
+    },
+    {
+      "id": "G03",
+      "frames": 84,
+      "overlap": 0,
+      "entry": "Khối xoay sang phải 35 độ, người nhìn ống kính.",
+      "exit": "Hết phim trên hai mặt bên.",
+      "beat": "Mời thử",
+      "intent": "Khuyến khích làm theo",
+      "action": "Chân đứng yên, mặt hướng máy. Giữ khối trên tay.",
+      "cut": "Kết khi vừa đủ đọc lời mời.",
+      "sound": "[1,37) Thấy hai mặt rồi! [40,79) Bạn thử xoay xem! [79,84) Nghỉ.",
+      "camera": {
+        "from": [
+          -0.22,
+          1.28,
+          2.14
+        ],
+        "to": [
+          -0.22,
+          1.28,
+          2.045
+        ],
+        "look": [
+          -0.126,
+          1.412,
+          0
+        ],
+        "endLook": [
+          -0.13,
+          1.412,
+          0
+        ],
+        "fov": 29,
+        "settle": 0.55
+      },
+      "light": {
+        "sky": "#123544",
+        "horizon": "#558699",
+        "key": "#fff0e2",
+        "strength": 1.05,
+        "sweep": [
+          -1.45,
+          -1.45
+        ]
+      },
+      "actors": [
+        {
+          "ref": "minh",
+          "from": [
+            0,
+            0,
+            0
+          ],
+          "to": [
+            0,
+            0,
+            0
+          ],
+          "arm": "left",
+          "turn": 0,
+          "endTurn": 0,
+          "startGesture": 1,
+          "gesture": 1,
+          "startGaze": -0.104,
+          "gaze": -0.104
+        },
+        {
+          "ref": "khoi",
+          "from": [
+            0,
+            0.096,
+            0
+          ],
+          "to": [
+            0,
+            0.096,
+            0
+          ],
+          "handOf": "minh",
+          "scale": 0.12,
+          "turn": 0.61,
+          "endTurn": 0.61
+        }
+      ],
+      "titles": [
+        {
+          "copy": "Thấy hai mặt rồi!",
+          "start": 0,
+          "stop": 38,
+          "at": [
+            0.46,
+            0.139
+          ],
+          "size": 0.038,
+          "ink": "#fffcf3",
+          "font": "sans-serif",
+          "tracking": 0,
+          "fade": 3
+        },
+        {
+          "copy": "Bạn thử xoay xem!",
+          "start": 39,
+          "stop": 84,
+          "at": [
+            0.46,
+            0.139
+          ],
+          "size": 0.038,
+          "ink": "#fffcf3",
+          "font": "sans-serif",
+          "tracking": 0,
+          "fade": 3
+        }
+      ]
+    }
+  ],
+  "locale": "vi"
+}

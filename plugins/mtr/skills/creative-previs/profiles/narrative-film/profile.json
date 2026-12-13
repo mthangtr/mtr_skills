@@ -1,0 +1,42 @@
+{
+  "id": "narrative-film",
+  "version": "1.0.0",
+  "api": 1,
+  "trigger": "A character makes a consequential choice.",
+  "requires": [
+    "geometry",
+    "pose"
+  ],
+  "modules": [
+    "continuity",
+    "performance"
+  ],
+  "details": {
+    "type": "object",
+    "required": [
+      "want",
+      "obstacle",
+      "turn",
+      "consequence"
+    ],
+    "properties": {
+      "want": {
+        "type": "string",
+        "minLength": 3
+      },
+      "obstacle": {
+        "type": "string",
+        "minLength": 3
+      },
+      "turn": {
+        "type": "string",
+        "minLength": 3
+      },
+      "consequence": {
+        "type": "string",
+        "minLength": 3
+      }
+    },
+    "additionalProperties": false
+  }
+}

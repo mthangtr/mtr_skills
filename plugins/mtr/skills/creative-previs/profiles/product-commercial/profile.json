@@ -1,0 +1,36 @@
+{
+  "id": "product-commercial",
+  "version": "1.0.0",
+  "api": 1,
+  "trigger": "The product, its form, materials or use is the hero.",
+  "requires": [
+    "geometry"
+  ],
+  "modules": [
+    "continuity",
+    "light"
+  ],
+  "details": {
+    "type": "object",
+    "required": [
+      "silhouette",
+      "reveal",
+      "hold"
+    ],
+    "properties": {
+      "silhouette": {
+        "type": "string",
+        "minLength": 3
+      },
+      "reveal": {
+        "type": "string",
+        "minLength": 3
+      },
+      "hold": {
+        "type": "string",
+        "minLength": 3
+      }
+    },
+    "additionalProperties": false
+  }
+}

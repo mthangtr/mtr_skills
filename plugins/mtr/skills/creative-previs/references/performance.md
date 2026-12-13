@@ -1,0 +1,6 @@
+# Blocking
+Mark feet, torso heading, gaze target, prop hand and contact frame. Give the actor a playable action such as conceal, invite or interrupt. Let the listening pose change when information lands. Block in a wide view and check for hidden hands before coverage. For dialogue, keep a scratch timing track as local frame ranges in sound. Compare spoken duration to holds. Proxy heads communicate orientation. Rate articulation, lip sync and subtle expression unknown until performed. A front-facing speaker looking at the lens addresses the viewer. A look past it implies a partner.
+
+## Prop contact in the bundled rig
+
+Try two unit-scale people facing inward at X ±0.55151, Y and Z zero. For the person on screen left set turn π/2 and arm right. For screen right set turn −π/2 and arm left. At the exchange both gestures reach 1. Place a 0.22 diameter ball at the giver's hand plus [0.076, 0.115, 0], then parent it to the receiver with [−0.076, 0.115, 0]. Keep the incoming startGesture equal to the outgoing gesture for each person. Compare wrist positions and prop center at the join. Different proportions, object sizes or yaws require a new fit. These are illustrative rig coordinates, not anatomical measurements.
