@@ -81,3 +81,40 @@ for (const i of [1, 2]) {
     [b.camera.from, b.camera.look, b.camera.fov, b.light.sweep[0]],
   )
 }
+
+const guided = structuredClone(p)
+guided.assets[0].role = 'silhouette only'
+guided.shots[0].cues = [
+  { ref: 'flacon', start: 0, stop: 72, task: 'delay recognition', visible: 'a rim traces the cap' },
+]
+validate(guided)
+assert.equal(key(guided, 0), key(p, 0), 'direction notes must not invalidate unchanged pixels')
+for (const patch of [{ ref: 'unseen' }, { start: 72 }, { stop: 73 }, { visible: ' ' }]) {
+  const bad = structuredClone(guided)
+  Object.assign(bad.shots[0].cues[0], patch)
+  assert.throws(() => validate(bad), /cue|visible/)
+}
+const { shotCards } = await import('../../plugins/mtr/skills/creative-previs/scripts/cards.mjs')
+const cards = shotCards(guided).split('\n---\n')
+assert.equal(cards.length, 4)
+assert.match(cards[0], /silhouette only/)
+assert.match(cards[0], /a rim traces the cap/)
+assert.doesNotMatch(cards[1], /a rim traces the cap/)
+assert.match(cards[1], /S02-95.jpg/)
+const dissolve = structuredClone(guided)
+dissolve.shots[0].overlap = 12
+dissolve.total -= 12
+validate(dissolve)
+assert.match(shotCards(dissolve), /\[60, 156\) @ 24 fps/)
+const creator = read('evals/creative-previs/cases/ugc.json')
+validate(creator)
+const second = shotCards(creator).split('\n---\n')[1]
+assert.ok(second.indexOf('[0, 60) **khoi**') >= 0)
+assert.ok(second.indexOf('[3, 36) **minh**') > second.indexOf('[0, 60) **khoi**'))
+console.log('OK shot references, performance cues, local timing, master overlaps and clip reuse')
+const { reviewPage } = await import('../../plugins/mtr/skills/creative-previs/scripts/review.mjs')
+const page = reviewPage(creator, schedule(creator).starts)
+assert.deepEqual(Array.from(page.matchAll(/data-seek="(\d+)"/g), m => +m[1]), [4, 34, 48, 51, 109, 148])
+assert.match(page, /href="shots.md"/)
+guided.shots[0].cues[0].task = '<unsafe>'
+assert.doesNotMatch(reviewPage(guided, schedule(guided).starts), /<unsafe>/)

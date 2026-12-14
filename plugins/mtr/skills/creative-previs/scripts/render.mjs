@@ -1,3 +1,4 @@
+import { shotCards } from './cards.mjs'
 import { reviewPage } from './review.mjs'
 import { build } from 'esbuild'
 import { chromium } from 'playwright-core'
@@ -216,6 +217,7 @@ export async function render(p, out, prior, profiles = catalog()) {
         )
         .join('\n\n'),
   )
+  write(tmp + '/shots.md', shotCards(p, starts))
   write(tmp + '/index.html', reviewPage(p, starts))
   const vi = p.locale === 'vi'
   const review = [
@@ -225,8 +227,8 @@ export async function render(p, out, prior, profiles = catalog()) {
     p.direction.arc,
     p.direction.look,
     vi
-      ? '[Xem và duyệt](index.html) · [Animatic](animatic.mp4) · [Three.js](preview.html) · [Nguồn](project.json) · [Prompt](prompts.md) · [Kiểm tra](manifest.json)'
-      : '[Review](index.html) · [Animatic](animatic.mp4) · [Three.js](preview.html) · [Edit JSON](project.json) · [Prompts](prompts.md) · [Checks](manifest.json)',
+      ? '[Xem và duyệt](index.html) · [Animatic](animatic.mp4) · [Three.js](preview.html) · [Nguồn](project.json) · [Phiếu từng shot](shots.md) · [Prompt](prompts.md) · [Kiểm tra](manifest.json)'
+      : '[Review](index.html) · [Animatic](animatic.mp4) · [Three.js](preview.html) · [Edit JSON](project.json) · [Shot cards](shots.md) · [Prompts](prompts.md) · [Checks](manifest.json)',
     vi
       ? 'Đạt kiểm tra kỹ thuật. Cần duyệt chuyển động, điểm cắt, giới hạn mô phỏng và nội dung trước khi chấp nhận.'
       : 'Technical checks passed. Review motion, cuts, proxy limits and claims separately before approval.',

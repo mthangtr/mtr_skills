@@ -25,6 +25,13 @@ export function reviewPage(p, starts) {
  <a href="${s.id}.mp4" download aria-label="MP4 ${s.id}">↓</a></div>`,
     )
     .join('')
+  const cues = p.shots.flatMap((s, i) =>
+    [...(s.cues || [])].sort((a, b) => a.start - b.start).map(c =>
+      `<button class="cue" data-seek="${starts[i] + c.start}">
+      <small>${s.id} · F${c.start}–${c.stop - 1} · ${e(c.ref)}</small>
+      <strong>${e(c.task)}</strong> ${e(c.visible)}</button>`,
+    ),
+  ).join('')
   const prompts = p.assets
     .filter((a) => a.prompt)
     .map(
@@ -49,6 +56,7 @@ export function reviewPage(p, starts) {
  button{color:inherit;background:none;font:inherit;border:none;padding:0;cursor:pointer;text-align:left}
  .shot button{display:flex;align-items:center;gap:18px;flex:1;color:#bab3ac;font-size:14px}
  .shot button:hover strong,.shot.active strong,.copy{color:#f2bc7e}
+ .cue{display:block;width:100%;padding:10px 0;border-top:1px solid #393434}.cue:hover{color:#f2bc7e}.cue small{display:block}
  .shot img{width:58px;height:84px;object-fit:cover;border-radius:3px}
  .shot a{text-decoration:none;padding:9px;font-size:20px}
  strong{display:block;color:#f4eee9;font-size:17px;font-weight:550;margin:3px 0}
@@ -57,13 +65,15 @@ export function reviewPage(p, starts) {
  </style><main><aside><video src="animatic.mp4" controls playsinline preload="auto" poster="${poster.id}-${Math.floor(poster.frames / 2)}.jpg"></video></aside>
  <article><header>PREVIS　 /　 ${p.width} × ${p.height}　 ${p.fps} FPS　 ${Number((p.total / p.fps).toFixed(3))} S</header>
  <h1>${e(p.title)}</h1><p>${e(p.direction.concept)}</p>
- <nav><a href="animatic.mp4" download>↓ MP4</a><a href="preview.html">Three.js ↗</a><a href="project.json" download>${tr('Source', 'Nguồn')} JSON</a><a href="manifest.json">${tr('Checks', 'Kiểm tra')}</a></nav>
+ <nav><a href="animatic.mp4" download>↓ MP4</a><a href="preview.html">Three.js ↗</a><a href="project.json" download>${tr('Source', 'Nguồn')} JSON</a><a href="shots.md" download>${tr("Shot cards", "Phiếu từng shot")}</a><a href="manifest.json">${tr('Checks', 'Kiểm tra')}</a></nav>
  <h2>${tr('Shot list', 'Danh sách shot')}</h2>${shotRows}
+ ${cues ? '<h2>' + tr('Direction notes · click to seek', 'Chỉ dẫn dự kiến · bấm để xem mốc dựng') + '</h2>' + cues : ''}
  ${prompts ? '<h2>' + tr('Image prompts', 'Prompt ảnh tham chiếu') + '</h2>' + prompts : ''}
  <p>${p.assumptions.map(e).join('<br>')}</p></article></main>
  <script>
  const video=document.querySelector('video'),buttons=[...document.querySelectorAll('[data-frame]')]
  for(const b of buttons)b.onclick=()=>{video.pause();video.currentTime=+b.dataset.frame/${p.fps}}
+ for(const b of document.querySelectorAll('[data-seek]'))b.onclick=()=>{video.pause();video.currentTime=+b.dataset.seek/${p.fps}}
  video.ontimeupdate=()=>{
  const selected=buttons.filter(b=>+b.dataset.frame<=video.currentTime*${p.fps}+.01).pop()
  for(const b of buttons)b.closest('.shot').classList.toggle('active',b===selected)}

@@ -71,12 +71,17 @@ const shot = object({
   titles: list(cue),
   sound: text,
 })
+// Optional annotations guide the performance review without changing proxy geometry.
+shot.properties.cues = list(object({
+  ref: id, start: int(0, 99998), stop: int(1, 99999), task: text, visible: text,
+}))
 const asset = object(
   {
     id,
     kind: { enum: ['bottle', 'slab', 'person', 'box', 'orb', 'column', 'ring', 'disc'] },
     color: rgb,
     locks: list(text),
+    role: text,
     prompt: text,
     source: text,
     mark: text,
@@ -185,6 +190,10 @@ export function validate(p, profiles = catalog(), planning = false) {
           'invalid hand anchor ' + s.id,
         )
       }
+    for (const c of s.cues || []) {
+      requireThat(s.actors.some((o) => o.ref === c.ref), 'cue target absent in ' + s.id)
+      requireThat(c.start < c.stop && c.stop <= s.frames, 'cue timing in ' + s.id)
+    }
     for (const c of s.titles)
       for (const [, y] of [c.at, c.from || c.at])
         requireThat(Math.min(y, 1 - y) >= 0.6 * c.size, 'vertical crop ' + s.id)
@@ -223,10 +232,10 @@ export function validate(p, profiles = catalog(), planning = false) {
   return time
 }
 export function key(p, i) {
-  const s = p.shots[i],
+  const { cues, ...s } = p.shots[i],
     assets = p.assets
       .filter((a) => s.actors.some((o) => o.ref === a.id))
-      .map(({ prompt, source, locks, ...look }) => look)
+      .map(({ prompt, source, locks, role, ...look }) => look)
   return hash([
     p.width,
     p.height,

@@ -38,3 +38,5 @@ Record each review finding with shot IDs, frames, expected and observed behavior
 ## Add a profile
 
 Copy one profile folder, change the manifest ID to its directory name, increment version and supply trigger, supported capabilities, module names, a JSON Schema for details and a direction guide with a calibrated rubric and failure case. Run list, contract tests and a rendered fixture. Keep shared contracts stable. If an effect exceeds the existing primitives, extend the renderer and test its seeks before advertising the capability.
+
+The optional asset field `role` and shot array `cues` follow [rehearsal](rehearsal.md). The renderer exports shots.md with master intervals, local cue ranges and frame links. Changing role or cues alone refreshes the handoff and preserves clip cache keys. For visual revisions edit the staged action as well.

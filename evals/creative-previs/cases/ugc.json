@@ -42,7 +42,8 @@
       "locks": [
         "áo xanh lam"
       ],
-      "source": "Người mẫu 3D dựng sẵn mặc áo xanh lam, cao khoảng 1,73 m. Nhìn máy phía trước, ánh sáng mềm, nền trơn khung dọc 9:16. Chỉ thay hướng nhìn. Giữ khoảng trống trên đầu. Không logo."
+      "source": "Người mẫu 3D dựng sẵn mặc áo xanh lam, cao khoảng 1,73 m. Nhìn máy phía trước, ánh sáng mềm, nền trơn khung dọc 9:16. Chỉ thay hướng nhìn. Giữ khoảng trống trên đầu. Không logo.",
+      "role": "Nhận diện người dẫn và trang phục"
     },
     {
       "id": "khoi",
@@ -51,7 +52,8 @@
       "locks": [
         "khối lập phương cam"
       ],
-      "source": "Mô hình khối lập phương cam bằng nhựa mờ, cạnh 12 cm, ánh sáng mềm từ bên trái, khung dọc 9:16. Trên tay người mẫu, chừa trống quanh khối. Chỉ xoay ngang. Không chữ hay logo."
+      "source": "Mô hình khối lập phương cam bằng nhựa mờ, cạnh 12 cm, ánh sáng mềm từ bên trái, khung dọc 9:16. Trên tay người mẫu, chừa trống quanh khối. Chỉ xoay ngang. Không chữ hay logo.",
+      "role": "Hình khối, màu và kích thước"
     }
   ],
   "shots": [
@@ -155,6 +157,22 @@
           "tracking": 0,
           "fade": 3
         }
+      ],
+      "cues": [
+        {
+          "ref": "minh",
+          "start": 4,
+          "stop": 34,
+          "task": "Mời người xem đoán",
+          "visible": "Nhìn vào máy khi hỏi, nhấn “vuông”"
+        },
+        {
+          "ref": "minh",
+          "start": 34,
+          "stop": 48,
+          "task": "Nhường lượt trả lời",
+          "visible": "Ngừng nói, hạ mắt về khối, tay giữ nguyên"
+        }
       ]
     },
     {
@@ -256,6 +274,22 @@
           "font": "sans-serif",
           "tracking": 0,
           "fade": 3
+        }
+      ],
+      "cues": [
+        {
+          "ref": "minh",
+          "start": 3,
+          "stop": 36,
+          "task": "Gợi cách tự kiểm tra",
+          "visible": "Nhấn “nhẹ”, mắt theo góc xoay"
+        },
+        {
+          "ref": "khoi",
+          "start": 0,
+          "stop": 60,
+          "task": "Cho thấy chiều sâu",
+          "visible": "Từ một mặt sang hai mặt, tâm khối vẫn ở trên bàn tay"
         }
       ]
     },
@@ -371,6 +405,22 @@
           "font": "sans-serif",
           "tracking": 0,
           "fade": 3
+        }
+      ],
+      "cues": [
+        {
+          "ref": "minh",
+          "start": 1,
+          "stop": 37,
+          "task": "Xác nhận kết quả",
+          "visible": "Nhìn lại ống kính, giữ khối đứng yên"
+        },
+        {
+          "ref": "minh",
+          "start": 40,
+          "stop": 79,
+          "task": "Mời làm thử",
+          "visible": "Nhấn “bạn”, hạ giọng cuối câu"
         }
       ]
     }
