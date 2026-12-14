@@ -45,7 +45,8 @@
         "white label"
       ],
       "prompt": "Isolated hero pack reference, rectangular clear glass eau de parfum bottle, softly bevelled thick base, pale amber liquid, short black fluted cap above a brushed champagne collar, centered matte white label with blank face for SOIR and EAU DE PARFUM lettering in post. Frontal view, portrait 9:16, tall white strip reflection on camera left, fine amber rim on right, quiet plum sweep. Preserve proportions and a clean silhouette. Exclude props, text, watermarks and extra bottles.",
-      "descriptor": "EAU DE PARFUM"
+      "descriptor": "EAU DE PARFUM",
+      "role": "Dáng chai, nắp và vùng nhãn. Ghép chữ riêng"
     },
     {
       "id": "basalt",
@@ -54,7 +55,8 @@
       "locks": [
         "black basalt"
       ],
-      "prompt": "Empty vertical 9:16 studio plate for a luxury fragrance. Broad rough black basalt plinth with a level top at the lower quarter, charcoal surface, fine mineral flecks. Deep plum shadow at upper left opens to a soft apricot pool at camera right. Soft light from upper left. Keep the middle clear for compositing, shadow space beneath the pack and headroom for the title. No product, text, plants or people."
+      "prompt": "Empty vertical 9:16 studio plate for a luxury fragrance. Broad rough black basalt plinth with a level top at the lower quarter, charcoal surface, fine mineral flecks. Deep plum shadow at upper left opens to a soft apricot pool at camera right. Soft light from upper left. Keep the middle clear for compositing, shadow space beneath the pack and headroom for the title. No product, text, plants or people.",
+      "role": "Chất liệu mặt đỡ. Giữ nguyên dáng chai"
     }
   ],
   "shots": [
