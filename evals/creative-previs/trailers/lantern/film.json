@@ -1,0 +1,2005 @@
+{
+  "version": 2,
+  "project": {
+    "version": 1,
+    "id": "lantern",
+    "locale": "vi",
+    "profile": "narrative-film",
+    "title": "Đèn gọi người",
+    "brief": "Trailer bí ẩn dân gian 90 giây, hai người tại hội đèn, một động tác đổi nghĩa.",
+    "audience": "Khán giả thích chuyện ma làng quê",
+    "message": "Cái vẫy tay tiễn đèn cũng có thể tiễn người.",
+    "response": "Liệu hạ tay có đưa em trở lại?",
+    "platform": "Màn ảnh rộng 2:1",
+    "assumptions": [
+      "Lễ hội hư cấu, hai chị em, không thoại."
+    ],
+    "claims": [],
+    "missing": [],
+    "width": 768,
+    "height": 384,
+    "fps": 18,
+    "total": 1620,
+    "direction": {
+      "owner": "Đạo diễn được giao toàn quyền",
+      "status": "delegated",
+      "concept": "Cho thấy tay gọi đèn trước khi nó gọi người để khán giả tự phát hiện cái giá.",
+      "alternatives": [
+        "Mở bằng đôi giày bay gây sốc nhưng mất niềm vui ban đầu.",
+        "Đèn soi bóng người chết cần thêm hình phản chiếu khó phân biệt."
+      ],
+      "arc": "Vui hội, thử phép, hoảng hốt, muộn màng.",
+      "look": "Ống kính vừa từ bờ nam, chị bên trái, đèn hổ phách từ trái trên nền chàm, trăng bạc viền tóc. Tên phim trên trời trống."
+    },
+    "details": {
+      "want": "Chị muốn thả thêm đèn",
+      "obstacle": "Đèn đỏ không nhúc nhích",
+      "turn": "Chị thử lại khi em đứng cạnh",
+      "consequence": "Em bay thay đèn"
+    },
+    "assets": [
+      {
+        "id": "chi",
+        "kind": "person",
+        "role": "Giữ màu áo và vóc người, bỏ qua nét mặt giản lược",
+        "locks": [
+          "áo son"
+        ],
+        "color": "#f53726",
+        "source": "Mô hình standing tại chỗ"
+      },
+      {
+        "id": "em",
+        "kind": "person",
+        "role": "Giữ màu áo và vóc người, bỏ qua nét mặt giản lược",
+        "locks": [
+          "áo ngọc"
+        ],
+        "color": "#43dccc",
+        "source": "Mô hình standing tại chỗ"
+      }
+    ],
+    "shots": [
+      {
+        "id": "bridge",
+        "frames": 144,
+        "beat": "Định vị",
+        "intent": "Định vị",
+        "action": "Hai chị em nhìn xuống đèn",
+        "entry": "Đêm trên cầu",
+        "exit": "Hai chị em nhìn xuống đèn",
+        "cut": "Cắt khi thấy Hai chị em nhìn xuống đèn",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            -3,
+            4,
+            10
+          ],
+          "to": [
+            1,
+            2,
+            5
+          ],
+          "look": [
+            0,
+            1.4,
+            0
+          ],
+          "endLook": [
+            0,
+            1,
+            0
+          ],
+          "fov": 35,
+          "settle": 1
+        },
+        "actors": [
+          {
+            "ref": "chi",
+            "from": [
+              -0.93,
+              0,
+              0
+            ],
+            "to": [
+              -0.93,
+              0,
+              0
+            ],
+            "turn": 1.23,
+            "endTurn": 1.23,
+            "startGesture": 0,
+            "gesture": 0,
+            "arm": "left",
+            "startPitch": 0.38,
+            "pitch": 0.38,
+            "scale": 1
+          },
+          {
+            "ref": "em",
+            "from": [
+              0.93,
+              0,
+              0
+            ],
+            "to": [
+              0.93,
+              0,
+              0
+            ],
+            "turn": -1.23,
+            "endTurn": -1.23,
+            "startGesture": 0,
+            "gesture": 0,
+            "arm": "right",
+            "startPitch": 0.38,
+            "pitch": 0.38,
+            "scale": 0.9
+          }
+        ],
+        "light": {
+          "sky": "#112746",
+          "horizon": "#413860",
+          "key": "#ffcf91",
+          "strength": 2.4,
+          "sweep": [
+            -2,
+            -1
+          ]
+        },
+        "titles": [],
+        "sound": "Chuông mở hội",
+        "cues": [
+          {
+            "ref": "chi",
+            "task": "Định vị",
+            "visible": "Hai chị em nhìn xuống đèn",
+            "start": 0,
+            "stop": 144
+          }
+        ]
+      },
+      {
+        "id": "invite",
+        "frames": 108,
+        "beat": "Thả đèn",
+        "intent": "Thả đèn",
+        "action": "Chị ngửa tay bên đèn vàng",
+        "entry": "Hai chị em nhìn xuống đèn",
+        "exit": "Chị ngửa tay bên đèn vàng",
+        "cut": "Cắt khi thấy Chị ngửa tay bên đèn vàng",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            0.4,
+            0.5,
+            2.3
+          ],
+          "to": [
+            0,
+            1.2,
+            2
+          ],
+          "look": [
+            -0.42,
+            0.8,
+            0
+          ],
+          "endLook": [
+            -0.4,
+            1.17,
+            0
+          ],
+          "fov": 35,
+          "settle": 1
+        },
+        "actors": [
+          {
+            "ref": "chi",
+            "from": [
+              -0.93,
+              0,
+              0
+            ],
+            "to": [
+              -0.93,
+              0,
+              0
+            ],
+            "turn": 1.23,
+            "endTurn": 1.23,
+            "startGesture": 0,
+            "gesture": 1,
+            "arm": "left",
+            "startPitch": 0.38,
+            "pitch": 0.16,
+            "scale": 1
+          },
+          {
+            "ref": "em",
+            "from": [
+              0.93,
+              0,
+              0
+            ],
+            "to": [
+              0.93,
+              0,
+              0
+            ],
+            "turn": -1.23,
+            "endTurn": -1.23,
+            "startGesture": 0,
+            "gesture": 0,
+            "arm": "right",
+            "startPitch": 0.38,
+            "pitch": 0.38,
+            "scale": 0.9
+          }
+        ],
+        "light": {
+          "sky": "#112746",
+          "horizon": "#413860",
+          "key": "#ffcf91",
+          "strength": 2.4,
+          "sweep": [
+            -2,
+            -1
+          ]
+        },
+        "titles": [],
+        "sound": "Chuông đôi",
+        "cues": [
+          {
+            "ref": "chi",
+            "task": "Thả đèn",
+            "visible": "Chị ngửa tay bên đèn vàng",
+            "start": 0,
+            "stop": 108
+          }
+        ]
+      },
+      {
+        "id": "gold",
+        "frames": 90,
+        "beat": "Dõi theo",
+        "intent": "Dõi theo",
+        "action": "Đèn vàng lên qua hai mặt",
+        "entry": "Chị ngửa tay bên đèn vàng",
+        "exit": "Đèn vàng lên qua hai mặt",
+        "cut": "Cắt khi thấy Đèn vàng lên qua hai mặt",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            -0.4,
+            1.4,
+            4
+          ],
+          "to": [
+            0.5,
+            1.1,
+            3.4
+          ],
+          "look": [
+            0,
+            1,
+            0
+          ],
+          "endLook": [
+            0,
+            1,
+            0
+          ],
+          "fov": 35,
+          "settle": 1
+        },
+        "actors": [
+          {
+            "ref": "chi",
+            "from": [
+              -0.93,
+              0,
+              0
+            ],
+            "to": [
+              -0.93,
+              0,
+              0
+            ],
+            "turn": 1.23,
+            "endTurn": 1.23,
+            "startGesture": 1,
+            "gesture": 1,
+            "arm": "left",
+            "startPitch": 0.16,
+            "pitch": -0.7,
+            "scale": 1
+          },
+          {
+            "ref": "em",
+            "from": [
+              0.93,
+              0,
+              0
+            ],
+            "to": [
+              0.93,
+              0,
+              0
+            ],
+            "turn": -1.23,
+            "endTurn": -1.23,
+            "startGesture": 0,
+            "gesture": 0,
+            "arm": "right",
+            "startPitch": 0.38,
+            "pitch": -0.7,
+            "scale": 0.9
+          }
+        ],
+        "light": {
+          "sky": "#112746",
+          "horizon": "#413860",
+          "key": "#ffcf91",
+          "strength": 2.4,
+          "sweep": [
+            -2,
+            -1
+          ]
+        },
+        "titles": [],
+        "sound": "Âm cao",
+        "cues": [
+          {
+            "ref": "chi",
+            "task": "Dõi theo",
+            "visible": "Đèn vàng lên qua hai mặt",
+            "start": 0,
+            "stop": 90
+          }
+        ]
+      },
+      {
+        "id": "sky",
+        "frames": 90,
+        "beat": "Lạc vào hội",
+        "intent": "Lạc vào hội",
+        "action": "Đèn bay giữa trời",
+        "entry": "Đèn vàng lên qua hai mặt",
+        "exit": "Đèn bay giữa trời",
+        "cut": "Cắt khi thấy Đèn bay giữa trời",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            0,
+            1.2,
+            2.6
+          ],
+          "to": [
+            1,
+            4,
+            4
+          ],
+          "look": [
+            0,
+            2.7,
+            0
+          ],
+          "endLook": [
+            0,
+            4.7,
+            0
+          ],
+          "fov": 35,
+          "settle": 1
+        },
+        "actors": [
+          {
+            "ref": "chi",
+            "from": [
+              -0.93,
+              0,
+              0
+            ],
+            "to": [
+              -0.93,
+              0,
+              0
+            ],
+            "turn": 1.23,
+            "endTurn": 1.23,
+            "startGesture": 1,
+            "gesture": 0,
+            "arm": "left",
+            "startPitch": -0.7,
+            "pitch": -0.7,
+            "scale": 1
+          },
+          {
+            "ref": "em",
+            "from": [
+              0.93,
+              0,
+              0
+            ],
+            "to": [
+              0.93,
+              0,
+              0
+            ],
+            "turn": -1.23,
+            "endTurn": -1.23,
+            "startGesture": 0,
+            "gesture": 0,
+            "arm": "right",
+            "startPitch": -0.7,
+            "pitch": -0.7,
+            "scale": 0.9
+          }
+        ],
+        "light": {
+          "sky": "#112746",
+          "horizon": "#413860",
+          "key": "#ffcf91",
+          "strength": 2.4,
+          "sweep": [
+            -2,
+            -1
+          ]
+        },
+        "titles": [],
+        "sound": "Tiếng ngân trầm",
+        "cues": [
+          {
+            "ref": "chi",
+            "task": "Lạc vào hội",
+            "visible": "Đèn bay giữa trời",
+            "start": 0,
+            "stop": 90
+          }
+        ]
+      },
+      {
+        "id": "reset",
+        "frames": 126,
+        "beat": "Tìm đèn kế",
+        "intent": "Tìm đèn kế",
+        "action": "Chị cúi nhìn đèn đỏ",
+        "entry": "Đèn bay giữa trời",
+        "exit": "Chị cúi nhìn đèn đỏ",
+        "cut": "Cắt khi thấy Chị cúi nhìn đèn đỏ",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            0.2,
+            1.3,
+            1.8
+          ],
+          "to": [
+            -0.34,
+            1.65,
+            1.12
+          ],
+          "look": [
+            -0.91,
+            1.51,
+            0
+          ],
+          "endLook": [
+            -0.91,
+            1.51,
+            0
+          ],
+          "fov": 35,
+          "settle": 1
+        },
+        "actors": [
+          {
+            "ref": "chi",
+            "from": [
+              -0.93,
+              0,
+              0
+            ],
+            "to": [
+              -0.93,
+              0,
+              0
+            ],
+            "turn": 1.23,
+            "endTurn": 1.23,
+            "startGesture": 0,
+            "gesture": 0,
+            "arm": "left",
+            "startPitch": -0.7,
+            "pitch": 0.44,
+            "scale": 1
+          },
+          {
+            "ref": "em",
+            "from": [
+              0.93,
+              0,
+              0
+            ],
+            "to": [
+              0.93,
+              0,
+              0
+            ],
+            "turn": -1.23,
+            "endTurn": -1.23,
+            "startGesture": 0,
+            "gesture": 0,
+            "arm": "right",
+            "startPitch": -0.7,
+            "pitch": 0.4,
+            "scale": 0.9
+          }
+        ],
+        "light": {
+          "sky": "#112746",
+          "horizon": "#413860",
+          "key": "#ffcf91",
+          "strength": 2.4,
+          "sweep": [
+            -2,
+            -1
+          ]
+        },
+        "titles": [],
+        "sound": "Tiếng ngân trầm",
+        "cues": [
+          {
+            "ref": "chi",
+            "task": "Tìm đèn kế",
+            "visible": "Chị cúi nhìn đèn đỏ",
+            "start": 0,
+            "stop": 126
+          }
+        ]
+      },
+      {
+        "id": "red",
+        "frames": 72,
+        "beat": "Đợi",
+        "intent": "Đợi",
+        "action": "Đèn đỏ nằm im giữa cầu",
+        "entry": "Chị cúi nhìn đèn đỏ",
+        "exit": "Đèn đỏ nằm im giữa cầu",
+        "cut": "Cắt khi thấy Đèn đỏ nằm im giữa cầu",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            0.3,
+            0.15,
+            1.3
+          ],
+          "to": [
+            -0.25,
+            0.43,
+            1
+          ],
+          "look": [
+            0,
+            0.32,
+            0
+          ],
+          "endLook": [
+            0,
+            0.32,
+            0
+          ],
+          "fov": 35,
+          "settle": 1
+        },
+        "actors": [
+          {
+            "ref": "chi",
+            "from": [
+              -0.93,
+              0,
+              0
+            ],
+            "to": [
+              -0.93,
+              0,
+              0
+            ],
+            "turn": 1.23,
+            "endTurn": 1.23,
+            "startGesture": 0,
+            "gesture": 0,
+            "arm": "left",
+            "startPitch": 0.44,
+            "pitch": 0.44,
+            "scale": 1
+          },
+          {
+            "ref": "em",
+            "from": [
+              0.93,
+              0,
+              0
+            ],
+            "to": [
+              0.93,
+              0,
+              0
+            ],
+            "turn": -1.23,
+            "endTurn": -1.23,
+            "startGesture": 0,
+            "gesture": 0,
+            "arm": "right",
+            "startPitch": 0.4,
+            "pitch": 0.4,
+            "scale": 0.9
+          }
+        ],
+        "light": {
+          "sky": "#112746",
+          "horizon": "#413860",
+          "key": "#ffcf91",
+          "strength": 2.4,
+          "sweep": [
+            -2,
+            -1
+          ]
+        },
+        "titles": [],
+        "sound": "Tiếng ngân trầm",
+        "cues": [
+          {
+            "ref": "chi",
+            "task": "Đợi",
+            "visible": "Đèn đỏ nằm im giữa cầu",
+            "start": 0,
+            "stop": 72
+          }
+        ]
+      },
+      {
+        "id": "turn",
+        "frames": 126,
+        "beat": "Thử lại",
+        "intent": "Thử lại",
+        "action": "Tay chị nâng lên lần nữa",
+        "entry": "Đèn đỏ nằm im giữa cầu",
+        "exit": "Tay chị nâng lên lần nữa",
+        "cut": "Cắt khi thấy Tay chị nâng lên lần nữa",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            0.4,
+            0.5,
+            2.3
+          ],
+          "to": [
+            0,
+            1.2,
+            2
+          ],
+          "look": [
+            -0.42,
+            0.8,
+            0
+          ],
+          "endLook": [
+            -0.4,
+            1.17,
+            0
+          ],
+          "fov": 35,
+          "settle": 1
+        },
+        "actors": [
+          {
+            "ref": "chi",
+            "from": [
+              -0.93,
+              0,
+              0
+            ],
+            "to": [
+              -0.93,
+              0,
+              0
+            ],
+            "turn": 1.23,
+            "endTurn": 1.23,
+            "startGesture": 0,
+            "gesture": 1,
+            "arm": "left",
+            "startPitch": 0.44,
+            "pitch": 0.2,
+            "scale": 1
+          },
+          {
+            "ref": "em",
+            "from": [
+              0.93,
+              0,
+              0
+            ],
+            "to": [
+              0.93,
+              0,
+              0
+            ],
+            "turn": -1.23,
+            "endTurn": -1.23,
+            "startGesture": 0,
+            "gesture": 0,
+            "arm": "right",
+            "startPitch": 0.4,
+            "pitch": 0.4,
+            "scale": 0.9
+          }
+        ],
+        "light": {
+          "sky": "#112746",
+          "horizon": "#413860",
+          "key": "#ffcf91",
+          "strength": 2.4,
+          "sweep": [
+            -2,
+            -1
+          ]
+        },
+        "titles": [],
+        "sound": "Lặp chuông đôi",
+        "cues": [
+          {
+            "ref": "chi",
+            "task": "Thử lại",
+            "visible": "Tay chị nâng lên lần nữa",
+            "start": 0,
+            "stop": 126
+          }
+        ]
+      },
+      {
+        "id": "feet",
+        "frames": 108,
+        "beat": "Phát hiện",
+        "intent": "Phát hiện",
+        "action": "Đế giày em rời sàn",
+        "entry": "Tay chị nâng lên lần nữa",
+        "exit": "Đế giày em rời sàn",
+        "cut": "Cắt khi thấy Đế giày em rời sàn",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            -0.2,
+            0.17,
+            1.8
+          ],
+          "to": [
+            0.5,
+            0.23,
+            1.4
+          ],
+          "look": [
+            0.66,
+            0.31,
+            0
+          ],
+          "endLook": [
+            0.84,
+            0.5,
+            0
+          ],
+          "fov": 35,
+          "settle": 1
+        },
+        "actors": [
+          {
+            "ref": "chi",
+            "from": [
+              -0.93,
+              0,
+              0
+            ],
+            "to": [
+              -0.93,
+              0,
+              0
+            ],
+            "turn": 1.23,
+            "endTurn": 1.23,
+            "startGesture": 1,
+            "gesture": 1,
+            "arm": "left",
+            "startPitch": 0.2,
+            "pitch": 0.2,
+            "scale": 1
+          },
+          {
+            "ref": "em",
+            "from": [
+              0.93,
+              0,
+              0
+            ],
+            "to": [
+              0.93,
+              0.54,
+              0
+            ],
+            "turn": -1.23,
+            "endTurn": -1.23,
+            "startGesture": 0,
+            "gesture": 0,
+            "arm": "right",
+            "startPitch": 0.4,
+            "pitch": 0.4,
+            "scale": 0.9
+          }
+        ],
+        "light": {
+          "sky": "#112746",
+          "horizon": "#413860",
+          "key": "#ffcf91",
+          "strength": 2.4,
+          "sweep": [
+            -2,
+            -1
+          ]
+        },
+        "titles": [],
+        "sound": "Trầm dâng",
+        "cues": [
+          {
+            "ref": "em",
+            "task": "Phát hiện",
+            "visible": "Đế giày em rời sàn",
+            "start": 0,
+            "stop": 108
+          }
+        ]
+      },
+      {
+        "id": "answer",
+        "frames": 90,
+        "beat": "Cầu cứu",
+        "intent": "Cầu cứu",
+        "action": "Em nhìn xuống rồi đưa tay",
+        "entry": "Đế giày em rời sàn",
+        "exit": "Em nhìn xuống rồi đưa tay",
+        "cut": "Cắt khi thấy Em nhìn xuống rồi đưa tay",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            0,
+            2.5,
+            2.3
+          ],
+          "to": [
+            0.3,
+            2,
+            1.6
+          ],
+          "look": [
+            0.83,
+            1.68,
+            0
+          ],
+          "endLook": [
+            0.75,
+            1.98,
+            0
+          ],
+          "fov": 35,
+          "settle": 1
+        },
+        "actors": [
+          {
+            "ref": "chi",
+            "from": [
+              -0.93,
+              0,
+              0
+            ],
+            "to": [
+              -0.93,
+              0,
+              0
+            ],
+            "turn": 1.23,
+            "endTurn": 1.23,
+            "startGesture": 1,
+            "gesture": 1,
+            "arm": "left",
+            "startPitch": 0.2,
+            "pitch": 0.2,
+            "scale": 1
+          },
+          {
+            "ref": "em",
+            "from": [
+              0.93,
+              0.54,
+              0
+            ],
+            "to": [
+              0.93,
+              0.81,
+              0
+            ],
+            "turn": -1.23,
+            "endTurn": -1.23,
+            "startGesture": 0,
+            "gesture": 1,
+            "arm": "right",
+            "startPitch": 0.4,
+            "pitch": 0.22,
+            "scale": 0.9
+          }
+        ],
+        "light": {
+          "sky": "#112746",
+          "horizon": "#413860",
+          "key": "#ffcf91",
+          "strength": 2.4,
+          "sweep": [
+            -2,
+            -1
+          ]
+        },
+        "titles": [],
+        "sound": "Tiếng ngân trầm",
+        "cues": [
+          {
+            "ref": "em",
+            "task": "Cầu cứu",
+            "visible": "Em nhìn xuống rồi đưa tay",
+            "start": 0,
+            "stop": 90
+          }
+        ]
+      },
+      {
+        "id": "look",
+        "frames": 54,
+        "beat": "Nhận ra",
+        "intent": "Nhận ra",
+        "action": "Chị ngẩng phắt lên",
+        "entry": "Em nhìn xuống rồi đưa tay",
+        "exit": "Chị ngẩng phắt lên",
+        "cut": "Cắt khi thấy Chị ngẩng phắt lên",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            0,
+            1.7,
+            1.3
+          ],
+          "to": [
+            -0.38,
+            1.48,
+            0.9
+          ],
+          "look": [
+            -0.86,
+            1.54,
+            0
+          ],
+          "endLook": [
+            -0.86,
+            1.54,
+            0
+          ],
+          "fov": 35,
+          "settle": 1
+        },
+        "actors": [
+          {
+            "ref": "chi",
+            "from": [
+              -0.93,
+              0,
+              0
+            ],
+            "to": [
+              -0.93,
+              0,
+              0
+            ],
+            "turn": 1.23,
+            "endTurn": 1.23,
+            "startGesture": 1,
+            "gesture": 1,
+            "arm": "left",
+            "startPitch": 0.2,
+            "pitch": -0.35,
+            "scale": 1
+          },
+          {
+            "ref": "em",
+            "from": [
+              0.93,
+              0.81,
+              0
+            ],
+            "to": [
+              0.93,
+              0.81,
+              0
+            ],
+            "turn": -1.23,
+            "endTurn": -1.23,
+            "startGesture": 1,
+            "gesture": 1,
+            "arm": "right",
+            "startPitch": 0.22,
+            "pitch": 0.22,
+            "scale": 0.9
+          }
+        ],
+        "light": {
+          "sky": "#112746",
+          "horizon": "#413860",
+          "key": "#ffcf91",
+          "strength": 2.4,
+          "sweep": [
+            -2,
+            -1
+          ]
+        },
+        "titles": [],
+        "sound": "Tiếng ngân trầm",
+        "cues": [
+          {
+            "ref": "chi",
+            "task": "Nhận ra",
+            "visible": "Chị ngẩng phắt lên",
+            "start": 0,
+            "stop": 54
+          }
+        ]
+      },
+      {
+        "id": "rise",
+        "frames": 72,
+        "beat": "Đo khoảng cách",
+        "intent": "Đo khoảng cách",
+        "action": "Em lên cao hơn đầu chị",
+        "entry": "Chị ngẩng phắt lên",
+        "exit": "Em lên cao hơn đầu chị",
+        "cut": "Cắt khi thấy Em lên cao hơn đầu chị",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            1,
+            1.7,
+            5
+          ],
+          "to": [
+            -1,
+            1,
+            5
+          ],
+          "look": [
+            0,
+            1.46,
+            0
+          ],
+          "endLook": [
+            0,
+            1.46,
+            0
+          ],
+          "fov": 35,
+          "settle": 1
+        },
+        "actors": [
+          {
+            "ref": "chi",
+            "from": [
+              -0.93,
+              0,
+              0
+            ],
+            "to": [
+              -0.93,
+              0,
+              0
+            ],
+            "turn": 1.23,
+            "endTurn": 1.23,
+            "startGesture": 1,
+            "gesture": 1,
+            "arm": "left",
+            "startPitch": -0.35,
+            "pitch": -0.66,
+            "scale": 1
+          },
+          {
+            "ref": "em",
+            "from": [
+              0.93,
+              0.81,
+              0
+            ],
+            "to": [
+              0.93,
+              1.43,
+              0
+            ],
+            "turn": -1.23,
+            "endTurn": -1.23,
+            "startGesture": 1,
+            "gesture": 1,
+            "arm": "right",
+            "startPitch": 0.22,
+            "pitch": 0.22,
+            "scale": 0.9
+          }
+        ],
+        "light": {
+          "sky": "#112746",
+          "horizon": "#413860",
+          "key": "#ffcf91",
+          "strength": 2.4,
+          "sweep": [
+            -2,
+            -1
+          ]
+        },
+        "titles": [],
+        "sound": "Tiếng ngân trầm",
+        "cues": [
+          {
+            "ref": "em",
+            "task": "Đo khoảng cách",
+            "visible": "Em lên cao hơn đầu chị",
+            "start": 0,
+            "stop": 72
+          }
+        ]
+      },
+      {
+        "id": "stop",
+        "frames": 36,
+        "beat": "Thu phép",
+        "intent": "Thu phép",
+        "action": "Chị hạ tay",
+        "entry": "Em lên cao hơn đầu chị",
+        "exit": "Chị hạ tay",
+        "cut": "Cắt khi thấy Chị hạ tay",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            0,
+            1.35,
+            1.5
+          ],
+          "to": [
+            -0.5,
+            0.86,
+            1.2
+          ],
+          "look": [
+            -0.63,
+            1.23,
+            0
+          ],
+          "endLook": [
+            -0.77,
+            0.9,
+            0
+          ],
+          "fov": 35,
+          "settle": 1
+        },
+        "actors": [
+          {
+            "ref": "chi",
+            "from": [
+              -0.93,
+              0,
+              0
+            ],
+            "to": [
+              -0.93,
+              0,
+              0
+            ],
+            "turn": 1.23,
+            "endTurn": 1.23,
+            "startGesture": 1,
+            "gesture": 0,
+            "arm": "left",
+            "startPitch": -0.66,
+            "pitch": -0.66,
+            "scale": 1
+          },
+          {
+            "ref": "em",
+            "from": [
+              0.93,
+              1.43,
+              0
+            ],
+            "to": [
+              0.93,
+              1.54,
+              0
+            ],
+            "turn": -1.23,
+            "endTurn": -1.23,
+            "startGesture": 1,
+            "gesture": 1,
+            "arm": "right",
+            "startPitch": 0.22,
+            "pitch": 0.22,
+            "scale": 0.9
+          }
+        ],
+        "light": {
+          "sky": "#112746",
+          "horizon": "#413860",
+          "key": "#ffcf91",
+          "strength": 2.4,
+          "sweep": [
+            -2,
+            -1
+          ]
+        },
+        "titles": [],
+        "sound": "Trống dồn",
+        "cues": [
+          {
+            "ref": "chi",
+            "task": "Thu phép",
+            "visible": "Chị hạ tay",
+            "start": 0,
+            "stop": 36
+          }
+        ]
+      },
+      {
+        "id": "refuse",
+        "frames": 54,
+        "beat": "Chờ đáp",
+        "intent": "Chờ đáp",
+        "action": "Đèn đỏ vẫn nằm yên",
+        "entry": "Chị hạ tay",
+        "exit": "Đèn đỏ vẫn nằm yên",
+        "cut": "Cắt khi thấy Đèn đỏ vẫn nằm yên",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            -0.25,
+            0.43,
+            1
+          ],
+          "to": [
+            0.55,
+            0.16,
+            1.6
+          ],
+          "look": [
+            0,
+            0.32,
+            0
+          ],
+          "endLook": [
+            0,
+            0.32,
+            0
+          ],
+          "fov": 35,
+          "settle": 1
+        },
+        "actors": [
+          {
+            "ref": "chi",
+            "from": [
+              -0.93,
+              0,
+              0
+            ],
+            "to": [
+              -0.93,
+              0,
+              0
+            ],
+            "turn": 1.23,
+            "endTurn": 1.23,
+            "startGesture": 0,
+            "gesture": 0,
+            "arm": "left",
+            "startPitch": -0.66,
+            "pitch": -0.66,
+            "scale": 1
+          },
+          {
+            "ref": "em",
+            "from": [
+              0.93,
+              1.54,
+              0
+            ],
+            "to": [
+              0.93,
+              1.72,
+              0
+            ],
+            "turn": -1.23,
+            "endTurn": -1.23,
+            "startGesture": 1,
+            "gesture": 1,
+            "arm": "right",
+            "startPitch": 0.22,
+            "pitch": 0.22,
+            "scale": 0.9
+          }
+        ],
+        "light": {
+          "sky": "#112746",
+          "horizon": "#413860",
+          "key": "#ffcf91",
+          "strength": 2.4,
+          "sweep": [
+            -2,
+            -1
+          ]
+        },
+        "titles": [],
+        "sound": "Cao trào",
+        "cues": [
+          {
+            "ref": "chi",
+            "task": "Chờ đáp",
+            "visible": "Đèn đỏ vẫn nằm yên",
+            "start": 0,
+            "stop": 54
+          }
+        ]
+      },
+      {
+        "id": "reach",
+        "frames": 72,
+        "beat": "Cố với",
+        "intent": "Cố với",
+        "action": "Hai tay cách xa nhau",
+        "entry": "Đèn đỏ vẫn nằm yên",
+        "exit": "Hai tay cách xa nhau",
+        "cut": "Cắt khi thấy Hai tay cách xa nhau",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            0.4,
+            0.6,
+            5.5
+          ],
+          "to": [
+            -0.5,
+            1.3,
+            6.6
+          ],
+          "look": [
+            0,
+            1.95,
+            0
+          ],
+          "endLook": [
+            0,
+            2.33,
+            0
+          ],
+          "fov": 35,
+          "settle": 1
+        },
+        "actors": [
+          {
+            "ref": "chi",
+            "from": [
+              -0.93,
+              0,
+              0
+            ],
+            "to": [
+              -0.93,
+              0,
+              0
+            ],
+            "turn": 1.23,
+            "endTurn": 1.23,
+            "startGesture": 0,
+            "gesture": 1,
+            "arm": "left",
+            "startPitch": -0.66,
+            "pitch": -0.66,
+            "scale": 1
+          },
+          {
+            "ref": "em",
+            "from": [
+              0.93,
+              1.72,
+              0
+            ],
+            "to": [
+              0.93,
+              2.34,
+              0
+            ],
+            "turn": -1.23,
+            "endTurn": -1.23,
+            "startGesture": 1,
+            "gesture": 1,
+            "arm": "right",
+            "startPitch": 0.22,
+            "pitch": 0.85,
+            "scale": 0.9
+          }
+        ],
+        "light": {
+          "sky": "#112746",
+          "horizon": "#413860",
+          "key": "#ffcf91",
+          "strength": 2.4,
+          "sweep": [
+            -2,
+            -1
+          ]
+        },
+        "titles": [],
+        "sound": "Âm vút cao",
+        "cues": [
+          {
+            "ref": "chi",
+            "task": "Cố với",
+            "visible": "Hai tay cách xa nhau",
+            "start": 0,
+            "stop": 72
+          }
+        ]
+      },
+      {
+        "id": "break",
+        "frames": 144,
+        "beat": "Mất em",
+        "intent": "Mất em",
+        "action": "Em bay theo dòng đèn",
+        "entry": "Hai tay cách xa nhau",
+        "exit": "Em bay theo dòng đèn",
+        "cut": "Cắt khi thấy Em bay theo dòng đèn",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            0,
+            2,
+            7
+          ],
+          "to": [
+            -3,
+            3,
+            17
+          ],
+          "look": [
+            0,
+            2,
+            0
+          ],
+          "endLook": [
+            0,
+            4.5,
+            0
+          ],
+          "fov": 35,
+          "settle": 1
+        },
+        "actors": [
+          {
+            "ref": "chi",
+            "from": [
+              -0.93,
+              0,
+              0
+            ],
+            "to": [
+              -0.93,
+              0,
+              0
+            ],
+            "turn": 1.23,
+            "endTurn": 1.23,
+            "startGesture": 1,
+            "gesture": 1,
+            "arm": "left",
+            "startPitch": -0.66,
+            "pitch": -1,
+            "scale": 1
+          },
+          {
+            "ref": "em",
+            "from": [
+              0.93,
+              2.34,
+              0
+            ],
+            "to": [
+              0.93,
+              7.3,
+              0
+            ],
+            "turn": -1.23,
+            "endTurn": -1.23,
+            "startGesture": 1,
+            "gesture": 1,
+            "arm": "right",
+            "startPitch": 0.85,
+            "pitch": 0.85,
+            "scale": 0.9
+          }
+        ],
+        "light": {
+          "sky": "#112746",
+          "horizon": "#413860",
+          "key": "#ffcf91",
+          "strength": 2.4,
+          "sweep": [
+            -2,
+            -1
+          ]
+        },
+        "titles": [],
+        "sound": "Ngắt toàn bộ",
+        "cues": [
+          {
+            "ref": "em",
+            "task": "Mất em",
+            "visible": "Em bay theo dòng đèn",
+            "start": 0,
+            "stop": 144
+          }
+        ]
+      },
+      {
+        "id": "title",
+        "frames": 126,
+        "beat": "Tên phim",
+        "intent": "Tên phim",
+        "action": "Đèn gọi người",
+        "entry": "Em bay theo dòng đèn",
+        "exit": "Đèn gọi người",
+        "cut": "Cắt khi thấy Đèn gọi người",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            0,
+            40,
+            6
+          ],
+          "to": [
+            0,
+            41,
+            6
+          ],
+          "look": [
+            0,
+            40,
+            0
+          ],
+          "endLook": [
+            0,
+            41,
+            0
+          ],
+          "fov": 35,
+          "settle": 1
+        },
+        "actors": [
+          {
+            "ref": "chi",
+            "from": [
+              -0.93,
+              0,
+              0
+            ],
+            "to": [
+              -0.93,
+              0,
+              0
+            ],
+            "turn": 1.23,
+            "endTurn": 1.23,
+            "startGesture": 1,
+            "gesture": 1,
+            "arm": "left",
+            "startPitch": -1,
+            "pitch": -1,
+            "scale": 1
+          },
+          {
+            "ref": "em",
+            "from": [
+              0.93,
+              7.3,
+              0
+            ],
+            "to": [
+              0.93,
+              7.3,
+              0
+            ],
+            "turn": -1.23,
+            "endTurn": -1.23,
+            "startGesture": 1,
+            "gesture": 1,
+            "arm": "right",
+            "startPitch": 0.85,
+            "pitch": 0.85,
+            "scale": 0.9
+          }
+        ],
+        "light": {
+          "sky": "#112746",
+          "horizon": "#413860",
+          "key": "#ffcf91",
+          "strength": 2.4,
+          "sweep": [
+            -2,
+            -1
+          ]
+        },
+        "titles": [
+          {
+            "copy": "ĐÈN GỌI NGƯỜI",
+            "start": 0,
+            "stop": 126,
+            "at": [
+              0.5,
+              0.5
+            ],
+            "size": 0.125,
+            "ink": "#ffdf99",
+            "fade": 15,
+            "font": "serif",
+            "tracking": 0.09
+          }
+        ],
+        "sound": "Chuông đơn",
+        "cues": [
+          {
+            "ref": "chi",
+            "task": "Tên phim",
+            "visible": "Đèn gọi người",
+            "start": 0,
+            "stop": 126
+          }
+        ]
+      },
+      {
+        "id": "sting",
+        "frames": 108,
+        "beat": "Ai gọi ai",
+        "intent": "Ai gọi ai",
+        "action": "Giày chị cũng rời đất",
+        "entry": "Đèn gọi người",
+        "exit": "Giày chị cũng rời đất",
+        "cut": "Cắt khi thấy Giày chị cũng rời đất",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            0.2,
+            0.25,
+            1.95
+          ],
+          "to": [
+            -0.4,
+            0.26,
+            1.4
+          ],
+          "look": [
+            -0.56,
+            0.31,
+            0
+          ],
+          "endLook": [
+            -0.86,
+            0.56,
+            0
+          ],
+          "fov": 35,
+          "settle": 1
+        },
+        "actors": [
+          {
+            "ref": "chi",
+            "from": [
+              -0.93,
+              0,
+              0
+            ],
+            "to": [
+              -0.93,
+              0.69,
+              0
+            ],
+            "turn": 1.23,
+            "endTurn": 1.23,
+            "startGesture": 1,
+            "gesture": 1,
+            "arm": "left",
+            "startPitch": -1,
+            "pitch": -1,
+            "scale": 1
+          },
+          {
+            "ref": "em",
+            "from": [
+              0.93,
+              7.3,
+              0
+            ],
+            "to": [
+              0.93,
+              7.3,
+              0
+            ],
+            "turn": -1.23,
+            "endTurn": -1.23,
+            "startGesture": 1,
+            "gesture": 1,
+            "arm": "right",
+            "startPitch": 0.85,
+            "pitch": 0.85,
+            "scale": 0.9
+          }
+        ],
+        "light": {
+          "sky": "#112746",
+          "horizon": "#413860",
+          "key": "#ffcf91",
+          "strength": 2.4,
+          "sweep": [
+            -2,
+            -1
+          ]
+        },
+        "titles": [],
+        "sound": "Chuông đôi trở lại",
+        "cues": [
+          {
+            "ref": "chi",
+            "task": "Ai gọi ai",
+            "visible": "Giày chị cũng rời đất",
+            "start": 0,
+            "stop": 108
+          }
+        ]
+      }
+    ]
+  },
+  "events": {
+    "bridge": {
+      "shot": "bridge"
+    },
+    "invite": {
+      "shot": "invite"
+    },
+    "gold": {
+      "shot": "gold"
+    },
+    "sky": {
+      "shot": "sky"
+    },
+    "reset": {
+      "shot": "reset"
+    },
+    "red": {
+      "shot": "red"
+    },
+    "turn": {
+      "shot": "turn"
+    },
+    "feet": {
+      "shot": "feet"
+    },
+    "answer": {
+      "shot": "answer"
+    },
+    "look": {
+      "shot": "look"
+    },
+    "rise": {
+      "shot": "rise"
+    },
+    "stop": {
+      "shot": "stop"
+    },
+    "refuse": {
+      "shot": "refuse"
+    },
+    "reach": {
+      "shot": "reach"
+    },
+    "break": {
+      "shot": "break"
+    },
+    "title": {
+      "shot": "title"
+    },
+    "sting": {
+      "shot": "sting"
+    }
+  },
+  "markers": {
+    "bridge": "Định vị",
+    "invite": "Thả đèn",
+    "gold": "Dõi theo",
+    "sky": "Lạc vào hội",
+    "reset": "Tìm đèn kế",
+    "red": "Đợi",
+    "turn": "Thử lại",
+    "feet": "Phát hiện",
+    "answer": "Cầu cứu",
+    "look": "Nhận ra",
+    "rise": "Đo khoảng cách",
+    "stop": "Thu phép",
+    "refuse": "Chờ đáp",
+    "reach": "Cố với",
+    "break": "Mất em",
+    "title": "Tên phim",
+    "sting": "Ai gọi ai"
+  },
+  "lines": [],
+  "audio": [
+    {
+      "at": "bridge",
+      "type": "drone",
+      "end": "break",
+      "hz": 98,
+      "gain": 0.18
+    },
+    {
+      "at": "feet",
+      "type": "riser",
+      "end": "break",
+      "hz": 58,
+      "gain": 0.13
+    },
+    {
+      "at": "bridge",
+      "type": "note",
+      "seconds": 3,
+      "hz": 294,
+      "gain": 0.34
+    },
+    {
+      "at": "invite",
+      "type": "note",
+      "seconds": 3,
+      "hz": 440,
+      "gain": 0.34
+    },
+    {
+      "at": "gold",
+      "type": "note",
+      "seconds": 3,
+      "hz": 880,
+      "gain": 0.34
+    },
+    {
+      "at": "sky",
+      "type": "note",
+      "seconds": 3,
+      "hz": 659,
+      "gain": 0.34
+    },
+    {
+      "at": "reset",
+      "type": "note",
+      "seconds": 3,
+      "hz": 392,
+      "gain": 0.34
+    },
+    {
+      "at": "red",
+      "type": "note",
+      "seconds": 3,
+      "hz": 196,
+      "gain": 0.34
+    },
+    {
+      "at": "turn",
+      "type": "note",
+      "seconds": 3,
+      "hz": 440,
+      "gain": 0.34
+    },
+    {
+      "at": "answer",
+      "type": "note",
+      "seconds": 3,
+      "hz": 220,
+      "gain": 0.34
+    },
+    {
+      "at": "look",
+      "type": "kick",
+      "seconds": 3,
+      "hz": 82,
+      "gain": 0.34
+    },
+    {
+      "at": "rise",
+      "type": "kick",
+      "seconds": 3,
+      "hz": 77,
+      "gain": 0.34
+    },
+    {
+      "at": "stop",
+      "type": "kick",
+      "seconds": 3,
+      "hz": 74,
+      "gain": 0.34
+    },
+    {
+      "at": "refuse",
+      "type": "kick",
+      "seconds": 3,
+      "hz": 70,
+      "gain": 0.34
+    },
+    {
+      "at": "reach",
+      "type": "kick",
+      "seconds": 3,
+      "hz": 62,
+      "gain": 0.34
+    },
+    {
+      "at": "title",
+      "type": "note",
+      "seconds": 3,
+      "hz": 147,
+      "gain": 0.34
+    },
+    {
+      "at": "sting",
+      "type": "note",
+      "seconds": 3,
+      "hz": 440,
+      "gain": 0.34
+    },
+    {
+      "at": "invite",
+      "type": "note",
+      "hz": 587,
+      "offset": 26,
+      "seconds": 3,
+      "gain": 0.31
+    },
+    {
+      "at": "turn",
+      "type": "note",
+      "hz": 587,
+      "offset": 26,
+      "seconds": 3,
+      "gain": 0.31
+    },
+    {
+      "at": "sting",
+      "type": "note",
+      "hz": 587,
+      "offset": 26,
+      "seconds": 3,
+      "gain": 0.31
+    }
+  ],
+  "overlays": [],
+  "scene": {
+    "id": "custom",
+    "module": "scene.mjs",
+    "api": 1,
+    "params": {}
+  }
+}

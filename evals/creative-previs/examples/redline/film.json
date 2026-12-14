@@ -1,0 +1,4942 @@
+{
+  "version": 2,
+  "project": {
+    "id": "redline",
+    "version": 1,
+    "profile": "product-commercial",
+    "title": "Red Bull  /  Một tiếng bật",
+    "locale": "vi",
+    "brief": "Quảng cáo Red Bull trên đường đua F1, nhịp nhanh, thay đổi góc liên tục.",
+    "audience": "Người mê thể thao tốc độ",
+    "message": "Tiếng mở lon trở thành tín hiệu xuất phát.",
+    "response": "Nhận ra âm thanh và nhận diện lon.",
+    "platform": "2:1 · 24 fps",
+    "claims": [],
+    "assumptions": [
+      "Dựng thử Three.js. Xe và đường đua giả tưởng. Phối âm tổng hợp. Hình lon tham chiếu Red Bull."
+    ],
+    "missing": [],
+    "width": 1200,
+    "height": 600,
+    "fps": 24,
+    "total": 1440,
+    "direction": {
+      "status": "delegated",
+      "owner": "Đề bài giao phát triển concept",
+      "concept": "Một tiếng bật. Vòng khoen nối sang lốp, tiếng khí chuyển thành tiếng máy.",
+      "alternatives": [
+        "Bám một vòng đua liên tục làm giảm số điểm nối với lon."
+      ],
+      "arc": "Nén trước xuất phát → Phóng đi → Tăng tốc → Bẻ cua → Nối kim loại và lốp → Bắt kịp → Vượt lên → Về đích → Khóa thương hiệu",
+      "look": "Xanh đêm, đỏ, vàng nắng. Xe mũi vàng, đối thủ trắng ngọc."
+    },
+    "details": {
+      "silhouette": "Lon cao, nhôm bạc, xanh dương",
+      "reveal": "S06 mở toàn nhãn",
+      "hold": "S59 120 frame"
+    },
+    "assets": [
+      {
+        "id": "rb",
+        "kind": "column",
+        "color": "#1235ae",
+        "role": "Lon Red Bull 250 ml",
+        "locks": [
+          "Bạc và xanh, chữ đỏ nguyên bản"
+        ],
+        "prompt": "Mẫu bao bì Red Bull 250 ml, nhãn chính diện, nắp nhôm, nền trung tính, có hơi nước. Bạc và xanh, chữ đỏ nguyên bản. Ánh sáng cạnh ấm, bóng xanh lạnh, bố cục 2:1."
+      },
+      {
+        "id": "car",
+        "kind": "box",
+        "color": "#102046",
+        "role": "Xe chính",
+        "locks": [
+          "Xanh đêm, mũi vàng, viền đỏ"
+        ],
+        "prompt": "Xe đua một chỗ ngồi bánh hở, cánh kép, halo tối, mũ vàng, góc 3/4 thấp. Xanh đêm, mũi vàng, viền đỏ. Ánh sáng cạnh ấm, bóng xanh lạnh, bố cục 2:1."
+      },
+      {
+        "id": "rival",
+        "kind": "box",
+        "color": "#e5ecea",
+        "role": "Xe cạnh tranh",
+        "locks": [
+          "Trắng ngà, xanh ngọc"
+        ],
+        "prompt": "Xe đua bánh hở màu ngà, không nhãn, vệt xanh ngọc, góc cao. Trắng ngà, xanh ngọc. Ánh sáng cạnh ấm, bóng xanh lạnh, bố cục 2:1."
+      },
+      {
+        "id": "track",
+        "kind": "slab",
+        "color": "#383843",
+        "role": "Đường đua giả tưởng",
+        "locks": [
+          "Gờ đỏ trắng, trời hoàng hôn"
+        ],
+        "prompt": "Đường đua ven thành phố, hàng rào tối, khán đài, hoàng hôn vàng san hô. Nền sạch, không xe. Gờ đỏ trắng, trời hoàng hôn. Ánh sáng cạnh ấm, bóng xanh lạnh, bố cục 2:1."
+      }
+    ],
+    "shots": [
+      {
+        "id": "S01",
+        "beat": "Dàn xuất phát",
+        "intent": "Nén trước xuất phát",
+        "action": "Dàn xuất phát · nén trước xuất phát",
+        "entry": "Đường đua im",
+        "exit": "Dàn xuất phát · F40",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            4,
+            1,
+            9
+          ],
+          "to": [
+            -2,
+            1,
+            7
+          ],
+          "look": [
+            0,
+            0.68,
+            0
+          ],
+          "endLook": [
+            0,
+            0.68,
+            0
+          ],
+          "fov": 31,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "car",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "track",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Nhịp 144 BPM · Chờ đề pa"
+      },
+      {
+        "id": "S02",
+        "beat": "Khoen bạc",
+        "intent": "Nén trước xuất phát",
+        "action": "Bám hình elip của nắp lon.",
+        "entry": "Dàn xuất phát · F40",
+        "exit": "Khoen bạc · F60",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            0.2,
+            3,
+            0.9
+          ],
+          "to": [
+            0,
+            2.7,
+            0.55
+          ],
+          "look": [
+            0,
+            1.23,
+            0
+          ],
+          "endLook": [
+            0,
+            1.23,
+            0
+          ],
+          "fov": 26,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "rb",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Kim loại, tiếng khí"
+      },
+      {
+        "id": "S03",
+        "beat": "Vạch lốp",
+        "intent": "Nén trước xuất phát",
+        "action": "Vạch lốp · nén trước xuất phát",
+        "entry": "Khoen bạc · F60",
+        "exit": "Vạch lốp · F80",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            2,
+            0.52,
+            2.1
+          ],
+          "to": [
+            1.7,
+            0.44,
+            1.45
+          ],
+          "look": [
+            0.85,
+            0.36,
+            1.62
+          ],
+          "endLook": [
+            0.85,
+            0.36,
+            1.62
+          ],
+          "fov": 47,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "car",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "track",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Nhịp 144 BPM · Chờ đề pa"
+      },
+      {
+        "id": "S04",
+        "beat": "Kính mũ",
+        "intent": "Nén trước xuất phát",
+        "action": "Kính mũ · nén trước xuất phát",
+        "entry": "Vạch lốp · F80",
+        "exit": "Kính mũ · F100",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            0.57,
+            1.12,
+            1.5
+          ],
+          "to": [
+            0.32,
+            1.09,
+            1.32
+          ],
+          "look": [
+            0,
+            1.01,
+            -0.17
+          ],
+          "endLook": [
+            0,
+            1.01,
+            -0.17
+          ],
+          "fov": 19,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "car",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "track",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Nhịp 144 BPM · Chờ đề pa"
+      },
+      {
+        "id": "S05",
+        "beat": "Đèn xuất phát",
+        "intent": "Nén trước xuất phát",
+        "action": "Năm cụm đèn đỏ báo xuất phát.",
+        "entry": "Kính mũ · F100",
+        "exit": "Đèn xuất phát · F120",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            0,
+            1,
+            3
+          ],
+          "to": [
+            0,
+            1.6,
+            4
+          ],
+          "look": [
+            0,
+            5,
+            11
+          ],
+          "endLook": [
+            0,
+            5,
+            11
+          ],
+          "fov": 23,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "car",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "track",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Nhịp 144 BPM · Chờ đề pa"
+      },
+      {
+        "id": "S06",
+        "beat": "Nhận diện",
+        "intent": "Nén trước xuất phát",
+        "action": "Nhận diện · nén trước xuất phát",
+        "entry": "Đèn xuất phát · F120",
+        "exit": "Nhận diện · F140",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            0.35,
+            0.3,
+            5
+          ],
+          "to": [
+            0,
+            0.16,
+            5.6
+          ],
+          "look": [
+            0,
+            0,
+            0
+          ],
+          "endLook": [
+            0,
+            0,
+            0
+          ],
+          "fov": 32,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "rb",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Kim loại, tiếng khí"
+      },
+      {
+        "id": "S07",
+        "beat": "Bật nắp",
+        "intent": "Nén trước xuất phát",
+        "action": "Khoen nhấc, tiếng xì nối sang động cơ.",
+        "entry": "Nhận diện · F140",
+        "exit": "Bật nắp · F160",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            0,
+            2.44,
+            1.35
+          ],
+          "to": [
+            0.12,
+            2.28,
+            0.92
+          ],
+          "look": [
+            0,
+            1.27,
+            0
+          ],
+          "endLook": [
+            0,
+            1.27,
+            0
+          ],
+          "fov": 27,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "rb",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "F4 bật lon, xì ga"
+      },
+      {
+        "id": "S08",
+        "beat": "Đề pa",
+        "intent": "Phóng đi",
+        "action": "Đề pa · phóng đi",
+        "entry": "Bật nắp · F160",
+        "exit": "Đề pa · F190",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            1.5,
+            0.24,
+            -3.9
+          ],
+          "to": [
+            0.18,
+            0.45,
+            -7
+          ],
+          "look": [
+            0,
+            0.36,
+            -1
+          ],
+          "endLook": [
+            0,
+            0.36,
+            -1
+          ],
+          "fov": 37,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "car",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "track",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Nhịp 144 BPM · Động cơ và gió"
+      },
+      {
+        "id": "S09",
+        "beat": "Vạch lốp",
+        "intent": "Phóng đi",
+        "action": "Vạch lốp · phóng đi",
+        "entry": "Đề pa · F190",
+        "exit": "Vạch lốp · F200",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            2,
+            0.52,
+            2.1
+          ],
+          "to": [
+            1.7,
+            0.44,
+            1.45
+          ],
+          "look": [
+            0.85,
+            0.36,
+            1.62
+          ],
+          "endLook": [
+            0.85,
+            0.36,
+            1.62
+          ],
+          "fov": 47,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "car",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "track",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Nhịp 144 BPM · Động cơ và gió"
+      },
+      {
+        "id": "S10",
+        "beat": "Song hành",
+        "intent": "Phóng đi",
+        "action": "Song hành · phóng đi",
+        "entry": "Vạch lốp · F200",
+        "exit": "Song hành · F220",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            6,
+            0.64,
+            -1
+          ],
+          "to": [
+            6,
+            0.48,
+            2
+          ],
+          "look": [
+            0,
+            0.5,
+            0
+          ],
+          "endLook": [
+            0,
+            0.5,
+            0
+          ],
+          "fov": 30,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "car",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "track",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Nhịp 144 BPM · Động cơ và gió"
+      },
+      {
+        "id": "S11",
+        "beat": "Sát cánh trước",
+        "intent": "Phóng đi",
+        "action": "Sát cánh trước · phóng đi",
+        "entry": "Song hành · F220",
+        "exit": "Sát cánh trước · F240",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            0.08,
+            0.24,
+            3.9
+          ],
+          "to": [
+            0.2,
+            0.42,
+            5
+          ],
+          "look": [
+            0,
+            0.41,
+            0.8
+          ],
+          "endLook": [
+            0,
+            0.41,
+            0.8
+          ],
+          "fov": 48,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "car",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "track",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Nhịp 144 BPM · Động cơ và gió"
+      },
+      {
+        "id": "S12",
+        "beat": "Bám đuôi",
+        "intent": "Phóng đi",
+        "action": "Bám đuôi · phóng đi",
+        "entry": "Sát cánh trước · F240",
+        "exit": "Bám đuôi · F270",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            0.3,
+            2.2,
+            -7.5
+          ],
+          "to": [
+            -0.25,
+            1.65,
+            -6.4
+          ],
+          "look": [
+            0,
+            0.7,
+            2
+          ],
+          "endLook": [
+            0,
+            0.7,
+            2
+          ],
+          "fov": 38,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "car",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "track",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Nhịp 144 BPM · Động cơ và gió"
+      },
+      {
+        "id": "S13",
+        "beat": "Từ trên cao",
+        "intent": "Phóng đi",
+        "action": "Từ trên cao · phóng đi",
+        "entry": "Bám đuôi · F270",
+        "exit": "Từ trên cao · F290",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            0.01,
+            14,
+            -0.8
+          ],
+          "to": [
+            0.01,
+            9,
+            -0.5
+          ],
+          "look": [
+            0,
+            0,
+            0.65
+          ],
+          "endLook": [
+            0,
+            0,
+            0.65
+          ],
+          "fov": 42,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "car",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "track",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Nhịp 144 BPM · Động cơ và gió"
+      },
+      {
+        "id": "S14",
+        "beat": "Trên buồng lái",
+        "intent": "Phóng đi",
+        "action": "Trên buồng lái · phóng đi",
+        "entry": "Từ trên cao · F290",
+        "exit": "Trên buồng lái · F320",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            0,
+            1.39,
+            0.11
+          ],
+          "to": [
+            0,
+            1.35,
+            0.14
+          ],
+          "look": [
+            0,
+            0.73,
+            12
+          ],
+          "endLook": [
+            0,
+            0.73,
+            12
+          ],
+          "fov": 72,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "car",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "track",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Nhịp 144 BPM · Động cơ và gió"
+      },
+      {
+        "id": "S15",
+        "beat": "Quét ngang",
+        "intent": "Tăng tốc",
+        "action": "Quét ngang · tăng tốc",
+        "entry": "Trên buồng lái · F320",
+        "exit": "Quét ngang · F350",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            4,
+            0.55,
+            17
+          ],
+          "to": [
+            4,
+            0.55,
+            -15
+          ],
+          "look": [
+            0,
+            0.48,
+            0
+          ],
+          "endLook": [
+            0,
+            0.48,
+            0
+          ],
+          "fov": 44,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "car",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "track",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Nhịp 144 BPM · Động cơ và gió"
+      },
+      {
+        "id": "S16",
+        "beat": "Sát mặt đường",
+        "intent": "Tăng tốc",
+        "action": "Sát mặt đường · tăng tốc",
+        "entry": "Quét ngang · F350",
+        "exit": "Sát mặt đường · F370",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            1.24,
+            0.17,
+            -0.05
+          ],
+          "to": [
+            1.21,
+            0.14,
+            0.27
+          ],
+          "look": [
+            0.87,
+            0.34,
+            1.85
+          ],
+          "endLook": [
+            0.87,
+            0.34,
+            1.85
+          ],
+          "fov": 59,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "car",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "track",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Nhịp 144 BPM · Động cơ và gió"
+      },
+      {
+        "id": "S17",
+        "beat": "Vòng qua mũi",
+        "intent": "Tăng tốc",
+        "action": "Vòng qua mũi · tăng tốc",
+        "entry": "Sát mặt đường · F370",
+        "exit": "Vòng qua mũi · F400",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            -4,
+            1.35,
+            5
+          ],
+          "to": [
+            4,
+            0.56,
+            5.4
+          ],
+          "look": [
+            0,
+            0.5,
+            0
+          ],
+          "endLook": [
+            0,
+            0.5,
+            0
+          ],
+          "fov": 36,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "car",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "track",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Nhịp 144 BPM · Động cơ và gió"
+      },
+      {
+        "id": "S18",
+        "beat": "Đuôi xe",
+        "intent": "Tăng tốc",
+        "action": "Đuôi xe · tăng tốc",
+        "entry": "Vòng qua mũi · F400",
+        "exit": "Đuôi xe · F420",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            -1.7,
+            0.4,
+            -4.8
+          ],
+          "to": [
+            1,
+            0.58,
+            -4.4
+          ],
+          "look": [
+            0,
+            0.55,
+            -1.4
+          ],
+          "endLook": [
+            0,
+            0.55,
+            -1.4
+          ],
+          "fov": 36,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "car",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "track",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Nhịp 144 BPM · Động cơ và gió"
+      },
+      {
+        "id": "S19",
+        "beat": "Toàn khúc cua",
+        "intent": "Tăng tốc",
+        "action": "Toàn khúc cua · tăng tốc",
+        "entry": "Đuôi xe · F420",
+        "exit": "Toàn khúc cua · F460",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            -9,
+            13,
+            -13
+          ],
+          "to": [
+            3,
+            16,
+            -9
+          ],
+          "look": [
+            0,
+            0,
+            3
+          ],
+          "endLook": [
+            0,
+            0,
+            3
+          ],
+          "fov": 46,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "car",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "track",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Nhịp 144 BPM · Động cơ và gió"
+      },
+      {
+        "id": "S20",
+        "beat": "Song hành",
+        "intent": "Tăng tốc",
+        "action": "Song hành · tăng tốc",
+        "entry": "Toàn khúc cua · F460",
+        "exit": "Song hành · F480",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            6,
+            0.64,
+            -1
+          ],
+          "to": [
+            6,
+            0.48,
+            2
+          ],
+          "look": [
+            0,
+            0.5,
+            0
+          ],
+          "endLook": [
+            0,
+            0.5,
+            0
+          ],
+          "fov": 30,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "car",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "track",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Nhịp 144 BPM · Động cơ và gió"
+      },
+      {
+        "id": "S21",
+        "beat": "Trên buồng lái",
+        "intent": "Bẻ cua",
+        "action": "Trên buồng lái · bẻ cua",
+        "entry": "Song hành · F480",
+        "exit": "Trên buồng lái · F500",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            0,
+            1.39,
+            0.11
+          ],
+          "to": [
+            0,
+            1.35,
+            0.14
+          ],
+          "look": [
+            0,
+            0.73,
+            12
+          ],
+          "endLook": [
+            0,
+            0.73,
+            12
+          ],
+          "fov": 72,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "car",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "track",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Nhịp 144 BPM · Động cơ và gió"
+      },
+      {
+        "id": "S22",
+        "beat": "Vạch lốp",
+        "intent": "Bẻ cua",
+        "action": "Vạch lốp · bẻ cua",
+        "entry": "Trên buồng lái · F500",
+        "exit": "Vạch lốp · F510",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            2,
+            0.52,
+            2.1
+          ],
+          "to": [
+            1.7,
+            0.44,
+            1.45
+          ],
+          "look": [
+            0.85,
+            0.36,
+            1.62
+          ],
+          "endLook": [
+            0.85,
+            0.36,
+            1.62
+          ],
+          "fov": 47,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "car",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "track",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Nhịp 144 BPM · Động cơ và gió"
+      },
+      {
+        "id": "S23",
+        "beat": "Kính mũ",
+        "intent": "Bẻ cua",
+        "action": "Kính mũ · bẻ cua",
+        "entry": "Vạch lốp · F510",
+        "exit": "Kính mũ · F520",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            0.57,
+            1.12,
+            1.5
+          ],
+          "to": [
+            0.32,
+            1.09,
+            1.32
+          ],
+          "look": [
+            0,
+            1.01,
+            -0.17
+          ],
+          "endLook": [
+            0,
+            1.01,
+            -0.17
+          ],
+          "fov": 19,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "car",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "track",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Nhịp 144 BPM · Động cơ và gió"
+      },
+      {
+        "id": "S24",
+        "beat": "Bám đuôi",
+        "intent": "Bẻ cua",
+        "action": "Bám đuôi · bẻ cua",
+        "entry": "Kính mũ · F520",
+        "exit": "Bám đuôi · F540",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            0.3,
+            2.2,
+            -7.5
+          ],
+          "to": [
+            -0.25,
+            1.65,
+            -6.4
+          ],
+          "look": [
+            0,
+            0.7,
+            2
+          ],
+          "endLook": [
+            0,
+            0.7,
+            2
+          ],
+          "fov": 38,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "car",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "track",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Nhịp 144 BPM · Động cơ và gió"
+      },
+      {
+        "id": "S25",
+        "beat": "Đổi phía",
+        "intent": "Bẻ cua",
+        "action": "Đổi phía · bẻ cua",
+        "entry": "Bám đuôi · F540",
+        "exit": "Đổi phía · F560",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            -6,
+            0.9,
+            3
+          ],
+          "to": [
+            -6,
+            1.65,
+            -3
+          ],
+          "look": [
+            0,
+            0.49,
+            0
+          ],
+          "endLook": [
+            0,
+            0.49,
+            0
+          ],
+          "fov": 32,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "car",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "track",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Nhịp 144 BPM · Động cơ và gió"
+      },
+      {
+        "id": "S26",
+        "beat": "Từ trên cao",
+        "intent": "Bẻ cua",
+        "action": "Từ trên cao · bẻ cua",
+        "entry": "Đổi phía · F560",
+        "exit": "Từ trên cao · F590",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            0.01,
+            14,
+            -0.8
+          ],
+          "to": [
+            0.01,
+            9,
+            -0.5
+          ],
+          "look": [
+            0,
+            0,
+            0.65
+          ],
+          "endLook": [
+            0,
+            0,
+            0.65
+          ],
+          "fov": 42,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "car",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "track",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Nhịp 144 BPM · Động cơ và gió"
+      },
+      {
+        "id": "S27",
+        "beat": "Quét ngang",
+        "intent": "Bẻ cua",
+        "action": "Quét ngang · bẻ cua",
+        "entry": "Từ trên cao · F590",
+        "exit": "Quét ngang · F620",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            4,
+            0.55,
+            17
+          ],
+          "to": [
+            4,
+            0.55,
+            -15
+          ],
+          "look": [
+            0,
+            0.48,
+            0
+          ],
+          "endLook": [
+            0,
+            0.48,
+            0
+          ],
+          "fov": 44,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "car",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "track",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Nhịp 144 BPM · Động cơ và gió"
+      },
+      {
+        "id": "S28",
+        "beat": "Sát cánh trước",
+        "intent": "Bẻ cua",
+        "action": "Sát cánh trước · bẻ cua",
+        "entry": "Quét ngang · F620",
+        "exit": "Sát cánh trước · F640",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            0.08,
+            0.24,
+            3.9
+          ],
+          "to": [
+            0.2,
+            0.42,
+            5
+          ],
+          "look": [
+            0,
+            0.41,
+            0.8
+          ],
+          "endLook": [
+            0,
+            0.41,
+            0.8
+          ],
+          "fov": 48,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "car",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "track",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Nhịp 144 BPM · Động cơ và gió"
+      },
+      {
+        "id": "S29",
+        "beat": "Giọt lạnh",
+        "intent": "Nối kim loại và lốp",
+        "action": "Trượt máy qua giọt nước và chữ đỏ.",
+        "entry": "Sát cánh trước · F640",
+        "exit": "Giọt lạnh · F670",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            -0.6,
+            0.23,
+            1.46
+          ],
+          "to": [
+            0.44,
+            0.12,
+            1.64
+          ],
+          "look": [
+            0,
+            0.16,
+            0
+          ],
+          "endLook": [
+            0,
+            0.16,
+            0
+          ],
+          "fov": 29,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "rb",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Kim loại, tiếng khí"
+      },
+      {
+        "id": "S30",
+        "beat": "Khoen bạc",
+        "intent": "Nối kim loại và lốp",
+        "action": "Bám hình elip của nắp lon.",
+        "entry": "Giọt lạnh · F670",
+        "exit": "Khoen bạc · F680",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            0.2,
+            3,
+            0.9
+          ],
+          "to": [
+            0,
+            2.7,
+            0.55
+          ],
+          "look": [
+            0,
+            1.23,
+            0
+          ],
+          "endLook": [
+            0,
+            1.23,
+            0
+          ],
+          "fov": 26,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "rb",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Kim loại, tiếng khí"
+      },
+      {
+        "id": "S31",
+        "beat": "Vạch lốp",
+        "intent": "Nối kim loại và lốp",
+        "action": "Vạch lốp · nối kim loại và lốp",
+        "entry": "Khoen bạc · F680",
+        "exit": "Vạch lốp · F690",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            2,
+            0.52,
+            2.1
+          ],
+          "to": [
+            1.7,
+            0.44,
+            1.45
+          ],
+          "look": [
+            0.85,
+            0.36,
+            1.62
+          ],
+          "endLook": [
+            0.85,
+            0.36,
+            1.62
+          ],
+          "fov": 47,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "car",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "track",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Nhịp 144 BPM · Động cơ và gió"
+      },
+      {
+        "id": "S32",
+        "beat": "Đề pa",
+        "intent": "Nối kim loại và lốp",
+        "action": "Đề pa · nối kim loại và lốp",
+        "entry": "Vạch lốp · F690",
+        "exit": "Đề pa · F720",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            1.5,
+            0.24,
+            -3.9
+          ],
+          "to": [
+            0.18,
+            0.45,
+            -7
+          ],
+          "look": [
+            0,
+            0.36,
+            -1
+          ],
+          "endLook": [
+            0,
+            0.36,
+            -1
+          ],
+          "fov": 37,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "car",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "track",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Nhịp 144 BPM · Động cơ và gió"
+      },
+      {
+        "id": "S33",
+        "beat": "Toàn khúc cua",
+        "intent": "Nối kim loại và lốp",
+        "action": "Toàn khúc cua · nối kim loại và lốp",
+        "entry": "Đề pa · F720",
+        "exit": "Toàn khúc cua · F760",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            -9,
+            13,
+            -13
+          ],
+          "to": [
+            3,
+            16,
+            -9
+          ],
+          "look": [
+            0,
+            0,
+            3
+          ],
+          "endLook": [
+            0,
+            0,
+            3
+          ],
+          "fov": 46,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "car",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "track",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Nhịp 144 BPM · Động cơ và gió"
+      },
+      {
+        "id": "S34",
+        "beat": "Trên buồng lái",
+        "intent": "Nối kim loại và lốp",
+        "action": "Trên buồng lái · nối kim loại và lốp",
+        "entry": "Toàn khúc cua · F760",
+        "exit": "Trên buồng lái · F780",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            0,
+            1.39,
+            0.11
+          ],
+          "to": [
+            0,
+            1.35,
+            0.14
+          ],
+          "look": [
+            0,
+            0.73,
+            12
+          ],
+          "endLook": [
+            0,
+            0.73,
+            12
+          ],
+          "fov": 72,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "car",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "track",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Nhịp 144 BPM · Động cơ và gió"
+      },
+      {
+        "id": "S35",
+        "beat": "Sát mặt đường",
+        "intent": "Nối kim loại và lốp",
+        "action": "Sát mặt đường · nối kim loại và lốp",
+        "entry": "Trên buồng lái · F780",
+        "exit": "Sát mặt đường · F800",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            1.24,
+            0.17,
+            -0.05
+          ],
+          "to": [
+            1.21,
+            0.14,
+            0.27
+          ],
+          "look": [
+            0.87,
+            0.34,
+            1.85
+          ],
+          "endLook": [
+            0.87,
+            0.34,
+            1.85
+          ],
+          "fov": 59,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "car",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "track",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Nhịp 144 BPM · Động cơ và gió"
+      },
+      {
+        "id": "S36",
+        "beat": "Ép sát",
+        "intent": "Bắt kịp",
+        "action": "Xe xanh kéo gần xe trắng bên phải.",
+        "entry": "Sát mặt đường · F800",
+        "exit": "Ép sát · F840",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            1.8,
+            3.2,
+            -8
+          ],
+          "to": [
+            0.5,
+            1.9,
+            -7
+          ],
+          "look": [
+            1.32,
+            0.6,
+            2
+          ],
+          "endLook": [
+            1.32,
+            0.6,
+            2
+          ],
+          "fov": 43,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "car",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "track",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "rival",
+            "from": [
+              3,
+              0,
+              0
+            ],
+            "to": [
+              3,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Nhịp 144 BPM · Động cơ và gió"
+      },
+      {
+        "id": "S37",
+        "beat": "Kính mũ",
+        "intent": "Bắt kịp",
+        "action": "Kính mũ · bắt kịp",
+        "entry": "Ép sát · F840",
+        "exit": "Kính mũ · F850",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            0.57,
+            1.12,
+            1.5
+          ],
+          "to": [
+            0.32,
+            1.09,
+            1.32
+          ],
+          "look": [
+            0,
+            1.01,
+            -0.17
+          ],
+          "endLook": [
+            0,
+            1.01,
+            -0.17
+          ],
+          "fov": 19,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "car",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "track",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "rival",
+            "from": [
+              3,
+              0,
+              0
+            ],
+            "to": [
+              3,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Nhịp 144 BPM · Động cơ và gió"
+      },
+      {
+        "id": "S38",
+        "beat": "Đuôi xe",
+        "intent": "Bắt kịp",
+        "action": "Đuôi xe · bắt kịp",
+        "entry": "Kính mũ · F850",
+        "exit": "Đuôi xe · F870",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            -1.7,
+            0.4,
+            -4.8
+          ],
+          "to": [
+            1,
+            0.58,
+            -4.4
+          ],
+          "look": [
+            0,
+            0.55,
+            -1.4
+          ],
+          "endLook": [
+            0,
+            0.55,
+            -1.4
+          ],
+          "fov": 36,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "car",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "track",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "rival",
+            "from": [
+              3,
+              0,
+              0
+            ],
+            "to": [
+              3,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Nhịp 144 BPM · Động cơ và gió"
+      },
+      {
+        "id": "S39",
+        "beat": "Hai làn",
+        "intent": "Bắt kịp",
+        "action": "Từ trên cao, so mũi hai xe.",
+        "entry": "Đuôi xe · F870",
+        "exit": "Hai làn · F900",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            1.5,
+            14,
+            -0.6
+          ],
+          "to": [
+            1.5,
+            12,
+            -0.3
+          ],
+          "look": [
+            1.5,
+            0,
+            0.8
+          ],
+          "endLook": [
+            1.5,
+            0,
+            0.8
+          ],
+          "fov": 50,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "car",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "track",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "rival",
+            "from": [
+              3,
+              0,
+              0
+            ],
+            "to": [
+              3,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Nhịp 144 BPM · Động cơ và gió"
+      },
+      {
+        "id": "S40",
+        "beat": "Sát cánh trước",
+        "intent": "Bắt kịp",
+        "action": "Sát cánh trước · bắt kịp",
+        "entry": "Hai làn · F900",
+        "exit": "Sát cánh trước · F920",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            0.08,
+            0.24,
+            3.9
+          ],
+          "to": [
+            0.2,
+            0.42,
+            5
+          ],
+          "look": [
+            0,
+            0.41,
+            0.8
+          ],
+          "endLook": [
+            0,
+            0.41,
+            0.8
+          ],
+          "fov": 48,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "car",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "track",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "rival",
+            "from": [
+              3,
+              0,
+              0
+            ],
+            "to": [
+              3,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Nhịp 144 BPM · Động cơ và gió"
+      },
+      {
+        "id": "S41",
+        "beat": "Đổi phía",
+        "intent": "Bắt kịp",
+        "action": "Đổi phía · bắt kịp",
+        "entry": "Sát cánh trước · F920",
+        "exit": "Đổi phía · F940",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            -6,
+            0.9,
+            3
+          ],
+          "to": [
+            -6,
+            1.65,
+            -3
+          ],
+          "look": [
+            0,
+            0.49,
+            0
+          ],
+          "endLook": [
+            0,
+            0.49,
+            0
+          ],
+          "fov": 32,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "car",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "track",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "rival",
+            "from": [
+              3,
+              0,
+              0
+            ],
+            "to": [
+              3,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Nhịp 144 BPM · Động cơ và gió"
+      },
+      {
+        "id": "S42",
+        "beat": "Trên buồng lái",
+        "intent": "Bắt kịp",
+        "action": "Trên buồng lái · bắt kịp",
+        "entry": "Đổi phía · F940",
+        "exit": "Trên buồng lái · F960",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            0,
+            1.39,
+            0.11
+          ],
+          "to": [
+            0,
+            1.35,
+            0.14
+          ],
+          "look": [
+            0,
+            0.73,
+            12
+          ],
+          "endLook": [
+            0,
+            0.73,
+            12
+          ],
+          "fov": 72,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "car",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "track",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "rival",
+            "from": [
+              3,
+              0,
+              0
+            ],
+            "to": [
+              3,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Nhịp 144 BPM · Động cơ và gió"
+      },
+      {
+        "id": "S43",
+        "beat": "Ép sát",
+        "intent": "Vượt lên",
+        "action": "Xe xanh kéo gần xe trắng bên phải.",
+        "entry": "Trên buồng lái · F960",
+        "exit": "Ép sát · F990",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            1.8,
+            3.2,
+            -8
+          ],
+          "to": [
+            0.5,
+            1.9,
+            -7
+          ],
+          "look": [
+            1.32,
+            0.6,
+            2
+          ],
+          "endLook": [
+            1.32,
+            0.6,
+            2
+          ],
+          "fov": 43,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "car",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "track",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "rival",
+            "from": [
+              3,
+              0,
+              0
+            ],
+            "to": [
+              3,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Nhịp 144 BPM · Động cơ và gió"
+      },
+      {
+        "id": "S44",
+        "beat": "Sát mặt đường",
+        "intent": "Vượt lên",
+        "action": "Sát mặt đường · vượt lên",
+        "entry": "Ép sát · F990",
+        "exit": "Sát mặt đường · F1000",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            1.24,
+            0.17,
+            -0.05
+          ],
+          "to": [
+            1.21,
+            0.14,
+            0.27
+          ],
+          "look": [
+            0.87,
+            0.34,
+            1.85
+          ],
+          "endLook": [
+            0.87,
+            0.34,
+            1.85
+          ],
+          "fov": 59,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "car",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "track",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "rival",
+            "from": [
+              3,
+              0,
+              0
+            ],
+            "to": [
+              3,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Nhịp 144 BPM · Động cơ và gió"
+      },
+      {
+        "id": "S45",
+        "beat": "Vạch lốp",
+        "intent": "Vượt lên",
+        "action": "Vạch lốp · vượt lên",
+        "entry": "Sát mặt đường · F1000",
+        "exit": "Vạch lốp · F1010",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            2,
+            0.52,
+            2.1
+          ],
+          "to": [
+            1.7,
+            0.44,
+            1.45
+          ],
+          "look": [
+            0.85,
+            0.36,
+            1.62
+          ],
+          "endLook": [
+            0.85,
+            0.36,
+            1.62
+          ],
+          "fov": 47,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "car",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "track",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "rival",
+            "from": [
+              3,
+              0,
+              0
+            ],
+            "to": [
+              3,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Nhịp 144 BPM · Động cơ và gió"
+      },
+      {
+        "id": "S46",
+        "beat": "Kính mũ",
+        "intent": "Vượt lên",
+        "action": "Kính mũ · vượt lên",
+        "entry": "Vạch lốp · F1010",
+        "exit": "Kính mũ · F1020",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            0.57,
+            1.12,
+            1.5
+          ],
+          "to": [
+            0.32,
+            1.09,
+            1.32
+          ],
+          "look": [
+            0,
+            1.01,
+            -0.17
+          ],
+          "endLook": [
+            0,
+            1.01,
+            -0.17
+          ],
+          "fov": 19,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "car",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "track",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "rival",
+            "from": [
+              3,
+              0,
+              0
+            ],
+            "to": [
+              3,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Nhịp 144 BPM · Động cơ và gió"
+      },
+      {
+        "id": "S47",
+        "beat": "Hai làn",
+        "intent": "Vượt lên",
+        "action": "Từ trên cao, so mũi hai xe.",
+        "entry": "Kính mũ · F1020",
+        "exit": "Hai làn · F1060",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            1.5,
+            14,
+            -0.6
+          ],
+          "to": [
+            1.5,
+            12,
+            -0.3
+          ],
+          "look": [
+            1.5,
+            0,
+            0.8
+          ],
+          "endLook": [
+            1.5,
+            0,
+            0.8
+          ],
+          "fov": 50,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "car",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "track",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "rival",
+            "from": [
+              3,
+              0,
+              0
+            ],
+            "to": [
+              3,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Nhịp 144 BPM · Động cơ và gió"
+      },
+      {
+        "id": "S48",
+        "beat": "Đổi phía",
+        "intent": "Vượt lên",
+        "action": "Đổi phía · vượt lên",
+        "entry": "Hai làn · F1060",
+        "exit": "Đổi phía · F1080",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            -6,
+            0.9,
+            3
+          ],
+          "to": [
+            -6,
+            1.65,
+            -3
+          ],
+          "look": [
+            0,
+            0.49,
+            0
+          ],
+          "endLook": [
+            0,
+            0.49,
+            0
+          ],
+          "fov": 32,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "car",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "track",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "rival",
+            "from": [
+              3,
+              0,
+              0
+            ],
+            "to": [
+              3,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Nhịp 144 BPM · Động cơ và gió"
+      },
+      {
+        "id": "S49",
+        "beat": "Bám đuôi",
+        "intent": "Vượt lên",
+        "action": "Bám đuôi · vượt lên",
+        "entry": "Đổi phía · F1080",
+        "exit": "Bám đuôi · F1100",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            0.3,
+            2.2,
+            -7.5
+          ],
+          "to": [
+            -0.25,
+            1.65,
+            -6.4
+          ],
+          "look": [
+            0,
+            0.7,
+            2
+          ],
+          "endLook": [
+            0,
+            0.7,
+            2
+          ],
+          "fov": 38,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "car",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "track",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "rival",
+            "from": [
+              3,
+              0,
+              0
+            ],
+            "to": [
+              3,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Nhịp 144 BPM · Động cơ và gió"
+      },
+      {
+        "id": "S50",
+        "beat": "Sát cánh trước",
+        "intent": "Vượt lên",
+        "action": "Sát cánh trước · vượt lên",
+        "entry": "Bám đuôi · F1100",
+        "exit": "Sát cánh trước · F1120",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            0.08,
+            0.24,
+            3.9
+          ],
+          "to": [
+            0.2,
+            0.42,
+            5
+          ],
+          "look": [
+            0,
+            0.41,
+            0.8
+          ],
+          "endLook": [
+            0,
+            0.41,
+            0.8
+          ],
+          "fov": 48,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "car",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "track",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "rival",
+            "from": [
+              3,
+              0,
+              0
+            ],
+            "to": [
+              3,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Nhịp 144 BPM · Động cơ và gió"
+      },
+      {
+        "id": "S51",
+        "beat": "Cán đích",
+        "intent": "Về đích",
+        "action": "Băng qua vạch ca rô.",
+        "entry": "Sát cánh trước · F1120",
+        "exit": "Cán đích · F1160",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            7,
+            2,
+            11
+          ],
+          "to": [
+            7,
+            2,
+            -11
+          ],
+          "look": [
+            1.4,
+            0.5,
+            0
+          ],
+          "endLook": [
+            1.4,
+            0.5,
+            0
+          ],
+          "fov": 40,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "car",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "track",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "rival",
+            "from": [
+              3,
+              0,
+              0
+            ],
+            "to": [
+              3,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Nhịp 144 BPM · Động cơ và gió"
+      },
+      {
+        "id": "S52",
+        "beat": "Đuôi xe",
+        "intent": "Về đích",
+        "action": "Đuôi xe · về đích",
+        "entry": "Cán đích · F1160",
+        "exit": "Đuôi xe · F1180",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            -1.7,
+            0.4,
+            -4.8
+          ],
+          "to": [
+            1,
+            0.58,
+            -4.4
+          ],
+          "look": [
+            0,
+            0.55,
+            -1.4
+          ],
+          "endLook": [
+            0,
+            0.55,
+            -1.4
+          ],
+          "fov": 36,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "car",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "track",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Nhịp 144 BPM · Động cơ và gió"
+      },
+      {
+        "id": "S53",
+        "beat": "Quét ngang",
+        "intent": "Về đích",
+        "action": "Quét ngang · về đích",
+        "entry": "Đuôi xe · F1180",
+        "exit": "Quét ngang · F1200",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            4,
+            0.55,
+            17
+          ],
+          "to": [
+            4,
+            0.55,
+            -15
+          ],
+          "look": [
+            0,
+            0.48,
+            0
+          ],
+          "endLook": [
+            0,
+            0.48,
+            0
+          ],
+          "fov": 44,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "car",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "track",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Nhịp 144 BPM · Động cơ và gió"
+      },
+      {
+        "id": "S54",
+        "beat": "Toàn khúc cua",
+        "intent": "Về đích",
+        "action": "Toàn khúc cua · về đích",
+        "entry": "Quét ngang · F1200",
+        "exit": "Toàn khúc cua · F1240",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            -9,
+            13,
+            -13
+          ],
+          "to": [
+            3,
+            16,
+            -9
+          ],
+          "look": [
+            0,
+            0,
+            3
+          ],
+          "endLook": [
+            0,
+            0,
+            3
+          ],
+          "fov": 46,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "car",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "track",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Nhịp 144 BPM · Động cơ và gió"
+      },
+      {
+        "id": "S55",
+        "beat": "Giọt lạnh",
+        "intent": "Về đích",
+        "action": "Trượt máy qua giọt nước và chữ đỏ.",
+        "entry": "Toàn khúc cua · F1240",
+        "exit": "Giọt lạnh · F1260",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            -0.6,
+            0.23,
+            1.46
+          ],
+          "to": [
+            0.44,
+            0.12,
+            1.64
+          ],
+          "look": [
+            0,
+            0.16,
+            0
+          ],
+          "endLook": [
+            0,
+            0.16,
+            0
+          ],
+          "fov": 29,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "rb",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Kim loại, tiếng khí"
+      },
+      {
+        "id": "S56",
+        "beat": "Nhận diện",
+        "intent": "Về đích",
+        "action": "Nhận diện · về đích",
+        "entry": "Giọt lạnh · F1260",
+        "exit": "Nhận diện · F1280",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            0.35,
+            0.3,
+            5
+          ],
+          "to": [
+            0,
+            0.16,
+            5.6
+          ],
+          "look": [
+            0,
+            0,
+            0
+          ],
+          "endLook": [
+            0,
+            0,
+            0
+          ],
+          "fov": 32,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "rb",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Kim loại, tiếng khí"
+      },
+      {
+        "id": "S57",
+        "beat": "Khoen bạc",
+        "intent": "Khóa thương hiệu",
+        "action": "Bám hình elip của nắp lon.",
+        "entry": "Nhận diện · F1280",
+        "exit": "Khoen bạc · F1300",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            0.2,
+            3,
+            0.9
+          ],
+          "to": [
+            0,
+            2.7,
+            0.55
+          ],
+          "look": [
+            0,
+            1.23,
+            0
+          ],
+          "endLook": [
+            0,
+            1.23,
+            0
+          ],
+          "fov": 26,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "rb",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Kim loại, tiếng khí"
+      },
+      {
+        "id": "S58",
+        "beat": "Giọt lạnh",
+        "intent": "Khóa thương hiệu",
+        "action": "Trượt máy qua giọt nước và chữ đỏ.",
+        "entry": "Khoen bạc · F1300",
+        "exit": "Giọt lạnh · F1320",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            -0.6,
+            0.23,
+            1.46
+          ],
+          "to": [
+            0.44,
+            0.12,
+            1.64
+          ],
+          "look": [
+            0,
+            0.16,
+            0
+          ],
+          "endLook": [
+            0,
+            0.16,
+            0
+          ],
+          "fov": 29,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "rb",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Kim loại, tiếng khí"
+      },
+      {
+        "id": "S59",
+        "beat": "Giữ nhãn",
+        "intent": "Khóa thương hiệu",
+        "action": "Lon xoay về chính diện, giữ nhãn trên nền xanh.",
+        "entry": "Giọt lạnh · F1320",
+        "exit": "Giữ nhãn · F1440",
+        "cut": "Cắt theo nhịp nhạc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            -0.48,
+            0.34,
+            4.8
+          ],
+          "to": [
+            0,
+            0.12,
+            5.95
+          ],
+          "look": [
+            0,
+            0,
+            0
+          ],
+          "endLook": [
+            0,
+            0,
+            0
+          ],
+          "fov": 31,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#354178",
+          "horizon": "#ff9763",
+          "key": "#ffdbaf",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "rb",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "sound": "Chốt nhạc, ngân dài"
+      }
+    ]
+  },
+  "scene": {
+    "api": 1,
+    "id": "circuit",
+    "module": "scene.mjs",
+    "params": {
+      "brand": "Red Bull",
+      "product": "rb",
+      "primary": "car",
+      "other": "rival",
+      "speed": 51
+    },
+    "textures": {
+      "label": "label.webp"
+    },
+    "requires": [
+      "lights",
+      "go",
+      "open",
+      "finish",
+      "pass",
+      "chase",
+      "clear"
+    ],
+    "schema": "scene.schema.json"
+  },
+  "events": {
+    "start": {
+      "shot": "S01",
+      "frame": 0
+    },
+    "lights": {
+      "shot": "S05",
+      "frame": 0
+    },
+    "open": {
+      "shot": "S07",
+      "frame": 4
+    },
+    "go": {
+      "shot": "S08",
+      "frame": 0
+    },
+    "chase": {
+      "shot": "S36",
+      "frame": 0
+    },
+    "pass": {
+      "shot": "S43",
+      "frame": 6
+    },
+    "finish": {
+      "shot": "S51",
+      "frame": 20
+    },
+    "clear": {
+      "shot": "S52",
+      "frame": 0
+    },
+    "pack": {
+      "shot": "S55",
+      "frame": 0
+    },
+    "hero": {
+      "shot": "S59",
+      "frame": 0
+    },
+    "tab": {
+      "shot": "S02",
+      "frame": 4
+    },
+    "repeat": {
+      "shot": "S57",
+      "frame": 4
+    }
+  },
+  "markers": {
+    "open": "Bật lon",
+    "go": "Xuất phát",
+    "chase": "Áp sát",
+    "pass": "Vượt xe",
+    "finish": "Cán đích",
+    "hero": "Giữ nhãn"
+  },
+  "views": {
+    "S01": "grid",
+    "S02": "lid",
+    "S03": "rubber",
+    "S04": "eyes",
+    "S05": "sign",
+    "S06": "pack",
+    "S07": "pop",
+    "S08": "launch",
+    "S09": "rubber",
+    "S10": "side",
+    "S11": "nose",
+    "S12": "chase",
+    "S13": "top",
+    "S14": "pov",
+    "S15": "fly",
+    "S16": "kerb",
+    "S17": "arc",
+    "S18": "rear",
+    "S19": "aerial",
+    "S20": "side",
+    "S21": "pov",
+    "S22": "rubber",
+    "S23": "eyes",
+    "S24": "chase",
+    "S25": "sweep",
+    "S26": "top",
+    "S27": "fly",
+    "S28": "nose",
+    "S29": "drop",
+    "S30": "lid",
+    "S31": "rubber",
+    "S32": "launch",
+    "S33": "aerial",
+    "S34": "pov",
+    "S35": "kerb",
+    "S36": "duel",
+    "S37": "eyes",
+    "S38": "rear",
+    "S39": "pair",
+    "S40": "nose",
+    "S41": "sweep",
+    "S42": "pov",
+    "S43": "duel",
+    "S44": "kerb",
+    "S45": "rubber",
+    "S46": "eyes",
+    "S47": "pair",
+    "S48": "sweep",
+    "S49": "chase",
+    "S50": "nose",
+    "S51": "line",
+    "S52": "rear",
+    "S53": "fly",
+    "S54": "aerial",
+    "S55": "drop",
+    "S56": "pack",
+    "S57": "lid",
+    "S58": "drop",
+    "S59": "hero"
+  },
+  "audio": [
+    {
+      "type": "beat",
+      "at": "go",
+      "end": "pack",
+      "gain": 0.82
+    },
+    {
+      "type": "engine",
+      "at": "go",
+      "end": "pack",
+      "gain": 0.105
+    },
+    {
+      "type": "note",
+      "at": "lights",
+      "offset": 0,
+      "hz": 590,
+      "seconds": 0.125,
+      "gain": 0.104
+    },
+    {
+      "type": "note",
+      "at": "lights",
+      "offset": 4,
+      "hz": 620,
+      "seconds": 0.125,
+      "gain": 0.104
+    },
+    {
+      "type": "note",
+      "at": "lights",
+      "offset": 8,
+      "hz": 650,
+      "seconds": 0.125,
+      "gain": 0.104
+    },
+    {
+      "type": "note",
+      "at": "lights",
+      "offset": 12,
+      "hz": 680,
+      "seconds": 0.125,
+      "gain": 0.104
+    },
+    {
+      "type": "note",
+      "at": "lights",
+      "offset": 16,
+      "hz": 710,
+      "seconds": 0.125,
+      "gain": 0.104
+    },
+    {
+      "type": "click",
+      "at": "tab",
+      "gain": 0.54
+    },
+    {
+      "type": "air",
+      "at": "tab",
+      "gain": 0.22,
+      "seconds": 0.87
+    },
+    {
+      "type": "click",
+      "at": "open",
+      "gain": 0.54
+    },
+    {
+      "type": "air",
+      "at": "open",
+      "gain": 0.22,
+      "seconds": 0.87
+    },
+    {
+      "type": "click",
+      "at": "repeat",
+      "gain": 0.54
+    },
+    {
+      "type": "air",
+      "at": "repeat",
+      "gain": 0.22,
+      "seconds": 0.87
+    },
+    {
+      "type": "kick",
+      "at": "start",
+      "gain": 0.75
+    },
+    {
+      "type": "kick",
+      "at": "lights",
+      "gain": 0.75
+    },
+    {
+      "type": "kick",
+      "at": "chase",
+      "gain": 0.75
+    },
+    {
+      "type": "kick",
+      "at": "finish",
+      "gain": 0.75
+    },
+    {
+      "type": "kick",
+      "at": "hero",
+      "gain": 0.75
+    },
+    {
+      "type": "rush",
+      "at": "go",
+      "offset": -8,
+      "seconds": 0.72,
+      "gain": 0.22
+    },
+    {
+      "type": "rush",
+      "at": "chase",
+      "offset": -8,
+      "seconds": 0.72,
+      "gain": 0.22
+    },
+    {
+      "type": "rush",
+      "at": "pass",
+      "offset": -8,
+      "seconds": 0.72,
+      "gain": 0.22
+    },
+    {
+      "type": "rush",
+      "at": "finish",
+      "offset": -8,
+      "seconds": 0.72,
+      "gain": 0.22
+    },
+    {
+      "type": "rush",
+      "at": "pack",
+      "offset": -8,
+      "seconds": 0.72,
+      "gain": 0.22
+    },
+    {
+      "type": "rush",
+      "at": "hero",
+      "offset": -8,
+      "seconds": 0.72,
+      "gain": 0.22
+    },
+    {
+      "type": "note",
+      "at": "hero",
+      "offset": 0,
+      "hz": 220,
+      "gain": 0.21,
+      "seconds": 3.8
+    },
+    {
+      "type": "note",
+      "at": "hero",
+      "offset": 3,
+      "hz": 330,
+      "gain": 0.21,
+      "seconds": 3.8
+    },
+    {
+      "type": "note",
+      "at": "hero",
+      "offset": 6,
+      "hz": 440,
+      "gain": 0.21,
+      "seconds": 3.8
+    },
+    {
+      "type": "note",
+      "at": "hero",
+      "offset": 9,
+      "hz": 659,
+      "gain": 0.21,
+      "seconds": 3.8
+    },
+    {
+      "type": "room",
+      "at": "start",
+      "end": "go",
+      "gain": 0.06
+    },
+    {
+      "type": "rush",
+      "at": "open",
+      "gain": 0.15,
+      "seconds": 0.69
+    }
+  ],
+  "overlays": [
+    {
+      "type": "vignette",
+      "at": "start"
+    },
+    {
+      "type": "title",
+      "at": "hero",
+      "text": "MỘT TIẾNG|BẬT."
+    }
+  ],
+  "beats": {
+    "S01": 4,
+    "S02": 2,
+    "S03": 2,
+    "S04": 2,
+    "S05": 2,
+    "S06": 2,
+    "S07": 2,
+    "S08": 3,
+    "S09": 1,
+    "S10": 2,
+    "S11": 2,
+    "S12": 3,
+    "S13": 2,
+    "S14": 3,
+    "S15": 3,
+    "S16": 2,
+    "S17": 3,
+    "S18": 2,
+    "S19": 4,
+    "S20": 2,
+    "S21": 2,
+    "S22": 1,
+    "S23": 1,
+    "S24": 2,
+    "S25": 2,
+    "S26": 3,
+    "S27": 3,
+    "S28": 2,
+    "S29": 3,
+    "S30": 1,
+    "S31": 1,
+    "S32": 3,
+    "S33": 4,
+    "S34": 2,
+    "S35": 2,
+    "S36": 4,
+    "S37": 1,
+    "S38": 2,
+    "S39": 3,
+    "S40": 2,
+    "S41": 2,
+    "S42": 2,
+    "S43": 3,
+    "S44": 1,
+    "S45": 1,
+    "S46": 1,
+    "S47": 4,
+    "S48": 2,
+    "S49": 2,
+    "S50": 2,
+    "S51": 4,
+    "S52": 2,
+    "S53": 2,
+    "S54": 4,
+    "S55": 2,
+    "S56": 2,
+    "S57": 2,
+    "S58": 2,
+    "S59": 12
+  },
+  "bpm": 144
+}

@@ -60,6 +60,7 @@ Skills trigger on their own. To call one directly, use its namespaced name, for 
 |---|---|
 | `designing-presentation-slides` | Outline, write or review decks and slidedocs where every title states a point. |
 | `premium-saas-taste` | Design SaaS landing pages and app screens that look studio-made, not generic. Works alongside `/impeccable`. |
+| [`creative-previs`](plugins/mtr/skills/creative-previs/SKILL.md) | Direct narrative and brand films, product spots, UGC or motion graphics. Render editable Three.js shot previews and animatics. [Setup and evaluations](evals/creative-previs/RUN.md). |
 | `making-motion-videos` | Build launch films, teasers and explainers as HTML `seek(t)` pages, render them frame by frame in headless Chromium, and QA the result. |
 
 ### Games

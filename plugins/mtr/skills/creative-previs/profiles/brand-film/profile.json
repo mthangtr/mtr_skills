@@ -1,0 +1,35 @@
+{
+  "id": "brand-film",
+  "version": "1.0.0",
+  "api": 1,
+  "trigger": "An audience should associate a value or feeling with a brand.",
+  "requires": [
+    "geometry"
+  ],
+  "modules": [
+    "continuity"
+  ],
+  "details": {
+    "type": "object",
+    "required": [
+      "value",
+      "motif",
+      "payoff"
+    ],
+    "properties": {
+      "value": {
+        "type": "string",
+        "minLength": 3
+      },
+      "motif": {
+        "type": "string",
+        "minLength": 3
+      },
+      "payoff": {
+        "type": "string",
+        "minLength": 3
+      }
+    },
+    "additionalProperties": false
+  }
+}

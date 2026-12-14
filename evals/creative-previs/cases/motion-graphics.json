@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "id": "nghi",
+  "title": "Đến lúc nghỉ",
+  "profile": "motion-graphics",
+  "brief": "Làm bản dựng thử đồ họa chuyển động gốc dài 6 giây, 360 × 640, 24 hình/giây. Hình tròn đi lên rồi dừng, câu “Đến lúc nghỉ” hiện ra và đứng yên. Không thương hiệu, không ảnh ngoài. Người dùng giao quyền đạo diễn.",
+  "audience": "Người đang xem điện thoại",
+  "message": "Đến lúc nghỉ",
+  "response": "Dừng lại một nhịp và thả lỏng.",
+  "platform": "Điện thoại dọc 9:16",
+  "claims": [],
+  "assumptions": [
+    "Người xem đang muốn tạm rời màn hình. Bản dựng im lặng."
+  ],
+  "missing": [],
+  "fps": 24,
+  "width": 360,
+  "height": 640,
+  "total": 144,
+  "direction": {
+    "status": "delegated",
+    "owner": "Người dùng giao quyền đạo diễn cho trợ lý",
+    "concept": "Một nhịp thở. Hình tròn đi lên rồi dừng để lại khoảng trống cho lời nhắc.",
+    "alternatives": [
+      "Bỏ nhịp nảy vì gợi cảm giác phải phản ứng ngay."
+    ],
+    "arc": "Dõi theo → dừng lại → thả lỏng",
+    "look": "Nền xanh đêm. Hình tròn màu mơ và chữ kem cùng trên trục dọc. Máy và ánh sáng đứng yên."
+  },
+  "details": {
+    "hierarchy": "Hình tròn dẫn mắt. Sau khi hình dừng, chỉ một dòng chữ hiện dưới hình.",
+    "rhythm": "Khung 0–51 đi lên và hãm, 52–59 nghỉ, 60–77 chữ tiến nhẹ lên, 78–143 giữ.",
+    "readingWindow": "Giữ khung 78–143, đủ 66 khung, tương đương 2,75 giây. Kết thúc trên câu trọn vẹn."
+  },
+  "assets": [
+    {
+      "id": "dot",
+      "kind": "disc",
+      "color": "#ff9652",
+      "locks": [
+        "hình tròn",
+        "màu mơ"
+      ],
+      "source": "Đĩa tròn phẳng màu mơ, hướng chính diện. Trục dọc đi qua tâm khung. Không nhãn hoặc họa tiết."
+    }
+  ],
+  "shots": [
+    {
+      "id": "S01",
+      "beat": "Hít vào",
+      "intent": "Đưa mắt lên nhẹ nhàng.",
+      "action": "Khung 0–51 hình tròn đi lên theo trục giữa và giảm tốc về 0.",
+      "cut": "Nối trên tư thế đứng yên để đổi từ chuyển động hình sang chữ.",
+      "entry": "Hình tròn ở phần dưới khung.",
+      "exit": "Hình tròn đứng yên ở giữa, phía trên dòng chữ sắp hiện.",
+      "frames": 52,
+      "overlap": 0,
+      "camera": {
+        "from": [
+          0,
+          0,
+          6
+        ],
+        "to": [
+          0,
+          0,
+          6
+        ],
+        "look": [
+          0,
+          0,
+          0
+        ],
+        "endLook": [
+          0,
+          0,
+          0
+        ],
+        "fov": 35,
+        "settle": 1
+      },
+      "light": {
+        "sky": "#101930",
+        "horizon": "#173847",
+        "key": "#fff0da",
+        "strength": 1.25,
+        "sweep": [
+          -1.1,
+          -1.1
+        ]
+      },
+      "actors": [
+        {
+          "ref": "dot",
+          "scale": 0.7,
+          "from": [
+            0,
+            -0.97,
+            0
+          ],
+          "to": [
+            0,
+            0.41,
+            0
+          ]
+        }
+      ],
+      "titles": [],
+      "sound": "Khung 0–51 im lặng."
+    },
+    {
+      "id": "S02",
+      "beat": "Thở ra",
+      "intent": "Cho người xem thời gian đọc hai lượt.",
+      "action": "Khung 0–7 dừng. Khung 8–25 chữ hiện dần và đi lên nhẹ. Khung 26–91 giữ nguyên.",
+      "cut": "Hết phim khi lời nhắc vẫn còn nguyên.",
+      "entry": "Hình tròn đứng yên ở giữa, phía trên dòng chữ sắp hiện.",
+      "exit": "Tròn và chữ đứng yên.",
+      "frames": 92,
+      "overlap": 0,
+      "camera": {
+        "from": [
+          0,
+          0,
+          6
+        ],
+        "to": [
+          0,
+          0,
+          6
+        ],
+        "look": [
+          0,
+          0,
+          0
+        ],
+        "endLook": [
+          0,
+          0,
+          0
+        ],
+        "fov": 35,
+        "settle": 1
+      },
+      "light": {
+        "sky": "#101930",
+        "horizon": "#173847",
+        "key": "#fff0da",
+        "strength": 1.25,
+        "sweep": [
+          -1.1,
+          -1.1
+        ]
+      },
+      "actors": [
+        {
+          "ref": "dot",
+          "scale": 0.7,
+          "from": [
+            0,
+            0.41,
+            0
+          ],
+          "to": [
+            0,
+            0.41,
+            0
+          ]
+        }
+      ],
+      "titles": [
+        {
+          "copy": "Đến lúc nghỉ",
+          "start": 8,
+          "stop": 92,
+          "at": [
+            0.5,
+            0.59
+          ],
+          "from": [
+            0.5,
+            0.626
+          ],
+          "size": 0.059,
+          "ink": "#fff5da",
+          "fade": 18,
+          "font": "serif",
+          "tracking": 0.005
+        }
+      ],
+      "sound": "Khung 0–91 im lặng, không lời thoại."
+    }
+  ],
+  "locale": "vi"
+}

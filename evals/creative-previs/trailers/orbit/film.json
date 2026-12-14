@@ -1,0 +1,1801 @@
+{
+  "version": 2,
+  "project": {
+    "version": 1,
+    "id": "orbit",
+    "locale": "vi",
+    "profile": "narrative-film",
+    "title": "NGÀY THỨ HAI",
+    "brief": "Trailer bí ẩn ngoài vũ trụ, tiếng Việt, 48 giây.",
+    "audience": "Khán giả mê nghịch lý thời gian",
+    "message": "Một cuộc giải cứu có thể là nguyên nhân của tai nạn.",
+    "response": "Muốn biết chiếc nào là bản gốc.",
+    "platform": "Rạp 2:1",
+    "assumptions": [
+      "Hư cấu. Giọng máy Linh đọc điện đàm."
+    ],
+    "claims": [],
+    "missing": [],
+    "width": 768,
+    "height": 384,
+    "fps": 24,
+    "total": 1152,
+    "direction": {
+      "status": "delegated",
+      "owner": "Đạo diễn được toàn quyền",
+      "concept": "Một chiếc tàu nghe chính nó cầu cứu từ ngày mai.",
+      "alternatives": [
+        "Tìm phi hành gia mất tích cần biểu cảm cận mặt và làm yếu cú lật bằng hình."
+      ],
+      "arc": "Tĩnh tại → hoài nghi → quyết tâm → kinh hoàng",
+      "look": "Máy luôn ở +Z. Tàu đi sang phải. Viền lam từ trái đối đầu vành lửa cam. Từ xa đến sát thân rồi lùi ra thấy bản sao."
+    },
+    "details": {
+      "want": "Hồi hương",
+      "obstacle": "Tín hiệu từ ngày mai",
+      "turn": "Bất chấp cảnh báo, tàu lao vào vành lửa",
+      "consequence": "Vô số bản sao mắc kẹt trong quỹ đạo"
+    },
+    "assets": [
+      {
+        "id": "bird",
+        "color": "#ffffff",
+        "kind": "box",
+        "role": "Thân tàu và dấu hiệu nhận dạng",
+        "locks": [
+          "hai vòng trắng"
+        ],
+        "source": "Thân ghép khối, hai vòng trắng, đèn lam trong scene.mjs"
+      },
+      {
+        "id": "sky",
+        "color": "#154066",
+        "kind": "orb",
+        "role": "Địa lý",
+        "locks": [
+          "vành lửa"
+        ],
+        "source": "Bầu trời thủ tục với vành lửa nghiêng, nền sao trong scene.mjs"
+      }
+    ],
+    "shots": [
+      {
+        "id": "S1",
+        "frames": 144,
+        "beat": "Hồi hương",
+        "intent": "Hồi hương — Tàu lướt dọc chân trời xanh",
+        "action": "Tàu lướt dọc chân trời xanh",
+        "entry": "Không gian tĩnh",
+        "exit": "Tiếp sóng",
+        "cut": "Chuyển sang Tiếp sóng",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            -1,
+            1,
+            18
+          ],
+          "to": [
+            1,
+            0.2,
+            14
+          ],
+          "look": [
+            0,
+            0,
+            0
+          ],
+          "endLook": [
+            0,
+            0,
+            0
+          ],
+          "fov": 35,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#050914",
+          "horizon": "#174966",
+          "key": "#acfaff",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "sky",
+            "from": [
+              0,
+              0,
+              -20
+            ],
+            "to": [
+              0,
+              0,
+              -20
+            ]
+          },
+          {
+            "ref": "bird",
+            "from": [
+              -4,
+              0,
+              0
+            ],
+            "to": [
+              -1,
+              0,
+              0
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "ref": "bird",
+            "start": 0,
+            "stop": 144,
+            "task": "Hồi hương",
+            "visible": "Tàu lướt dọc chân trời xanh"
+          }
+        ],
+        "titles": [
+          {
+            "copy": "QUỸ ĐẠO SAO LAM    /    23:59",
+            "start": 10,
+            "stop": 140,
+            "at": [
+              0.5,
+              0.13
+            ],
+            "size": 0.037,
+            "ink": "#fff5da",
+            "fade": 16,
+            "font": "sans-serif",
+            "tracking": 0.18
+          }
+        ],
+        "sound": "Trầm điện tử. F18 điện đàm: Trạm gọi Hải Âu. Đã đến giờ về."
+      },
+      {
+        "id": "S2",
+        "frames": 144,
+        "beat": "Tiếp sóng",
+        "intent": "Tiếp sóng — Cận hai vòng, đèn báo nháy theo điện đàm",
+        "action": "Cận hai vòng, đèn báo nháy theo điện đàm",
+        "entry": "Tiếp sóng",
+        "exit": "Định vị",
+        "cut": "Chuyển sang Định vị",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            -1,
+            1,
+            6.4
+          ],
+          "to": [
+            1,
+            0.2,
+            5.6
+          ],
+          "look": [
+            0,
+            0,
+            0
+          ],
+          "endLook": [
+            0,
+            0,
+            0
+          ],
+          "fov": 35,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#050914",
+          "horizon": "#174966",
+          "key": "#acfaff",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "sky",
+            "from": [
+              0,
+              0,
+              -20
+            ],
+            "to": [
+              0,
+              0,
+              -20
+            ]
+          },
+          {
+            "ref": "bird",
+            "from": [
+              -0.8,
+              0,
+              0
+            ],
+            "to": [
+              0.5,
+              0,
+              0
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "ref": "bird",
+            "start": 0,
+            "stop": 144,
+            "task": "Tiếp sóng",
+            "visible": "Cận hai vòng, đèn báo nháy theo điện đàm"
+          }
+        ],
+        "titles": [],
+        "sound": "Trầm điện tử. F18 điện đàm: Khoan đã. Có tín hiệu cầu cứu."
+      },
+      {
+        "id": "S3",
+        "frames": 120,
+        "beat": "Định vị",
+        "intent": "Định vị — Vành lửa chặn đường về",
+        "action": "Vành lửa chặn đường về",
+        "entry": "Định vị",
+        "exit": "Nhận diện",
+        "cut": "Chuyển sang Nhận diện",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            -1,
+            1,
+            12
+          ],
+          "to": [
+            1,
+            0.2,
+            10
+          ],
+          "look": [
+            0,
+            0,
+            0
+          ],
+          "endLook": [
+            0,
+            0,
+            0
+          ],
+          "fov": 35,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#050914",
+          "horizon": "#174966",
+          "key": "#acfaff",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "sky",
+            "from": [
+              0,
+              0,
+              -20
+            ],
+            "to": [
+              0,
+              0,
+              -20
+            ]
+          },
+          {
+            "ref": "bird",
+            "from": [
+              -3,
+              0,
+              0
+            ],
+            "to": [
+              -2,
+              0,
+              0
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "ref": "bird",
+            "start": 0,
+            "stop": 120,
+            "task": "Định vị",
+            "visible": "Vành lửa chặn đường về"
+          }
+        ],
+        "titles": [],
+        "sound": "Trầm điện tử. F18 điện đàm: Đọc mã tàu đi."
+      },
+      {
+        "id": "S4",
+        "frames": 120,
+        "beat": "Nhận diện",
+        "intent": "Nhận diện — Máy trượt theo mũi tàu đang chậm lại",
+        "action": "Máy trượt theo mũi tàu đang chậm lại",
+        "entry": "Nhận diện",
+        "exit": "Lưỡng lự",
+        "cut": "Chuyển sang Lưỡng lự",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            -1,
+            1,
+            5.9
+          ],
+          "to": [
+            1,
+            0.2,
+            6.6
+          ],
+          "look": [
+            0,
+            0,
+            0
+          ],
+          "endLook": [
+            0,
+            0,
+            0
+          ],
+          "fov": 35,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#050914",
+          "horizon": "#174966",
+          "key": "#acfaff",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "sky",
+            "from": [
+              0,
+              0,
+              -20
+            ],
+            "to": [
+              0,
+              0,
+              -20
+            ]
+          },
+          {
+            "ref": "bird",
+            "from": [
+              -1.35,
+              0,
+              0
+            ],
+            "to": [
+              -1,
+              0,
+              0
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "ref": "bird",
+            "start": 0,
+            "stop": 120,
+            "task": "Nhận diện",
+            "visible": "Máy trượt theo mũi tàu đang chậm lại"
+          }
+        ],
+        "titles": [
+          {
+            "copy": "HẢI ÂU    /    00:01    +24H",
+            "start": 10,
+            "stop": 116,
+            "at": [
+              0.78,
+              0.18
+            ],
+            "size": 0.037,
+            "ink": "#fff5da",
+            "fade": 16,
+            "font": "sans-serif",
+            "tracking": 0.18
+          }
+        ],
+        "sound": "Trầm điện tử. F18 điện đàm: Hải Âu. Nhưng mà... từ ngày mai."
+      },
+      {
+        "id": "S5",
+        "frames": 96,
+        "beat": "Lưỡng lự",
+        "intent": "Lưỡng lự — Nhìn qua kính lái, vành lửa lùi nhẹ khi tàu hãm lại",
+        "action": "Nhìn qua kính lái, vành lửa lùi nhẹ khi tàu hãm lại",
+        "entry": "Lưỡng lự",
+        "exit": "Quyết định",
+        "cut": "Chuyển sang Quyết định",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            -1,
+            1,
+            9
+          ],
+          "to": [
+            1,
+            0.2,
+            10
+          ],
+          "look": [
+            0,
+            0,
+            0
+          ],
+          "endLook": [
+            0,
+            0,
+            0
+          ],
+          "fov": 35,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#050914",
+          "horizon": "#174966",
+          "key": "#acfaff",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "sky",
+            "from": [
+              0,
+              0,
+              -20
+            ],
+            "to": [
+              0,
+              0,
+              -20
+            ]
+          },
+          {
+            "ref": "bird",
+            "from": [
+              -2,
+              0,
+              0
+            ],
+            "to": [
+              -2,
+              0,
+              0
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "ref": "bird",
+            "start": 0,
+            "stop": 96,
+            "task": "Lưỡng lự",
+            "visible": "Nhìn qua kính lái, vành lửa lùi nhẹ khi tàu hãm lại"
+          }
+        ],
+        "titles": [],
+        "sound": "Trầm điện tử. F18 điện đàm: Đừng vào đó."
+      },
+      {
+        "id": "S6",
+        "frames": 96,
+        "beat": "Quyết định",
+        "intent": "Quyết định — Đuôi tàu sáng rực, mũi hướng lên",
+        "action": "Đuôi tàu sáng rực, mũi hướng lên",
+        "entry": "Quyết định",
+        "exit": "Tăng tốc",
+        "cut": "Chuyển sang Tăng tốc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            -1,
+            1,
+            5.8
+          ],
+          "to": [
+            1,
+            0.2,
+            4.7
+          ],
+          "look": [
+            0,
+            0,
+            0
+          ],
+          "endLook": [
+            0,
+            0,
+            0
+          ],
+          "fov": 35,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#050914",
+          "horizon": "#174966",
+          "key": "#acfaff",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "sky",
+            "from": [
+              0,
+              0,
+              -20
+            ],
+            "to": [
+              0,
+              0,
+              -20
+            ]
+          },
+          {
+            "ref": "bird",
+            "from": [
+              -0.6,
+              0,
+              0
+            ],
+            "to": [
+              0.6,
+              0,
+              0
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "ref": "bird",
+            "start": 0,
+            "stop": 96,
+            "task": "Quyết định",
+            "visible": "Đuôi tàu sáng rực, mũi hướng lên"
+          }
+        ],
+        "titles": [],
+        "sound": "Trầm điện tử. F18 điện đàm: Nếu còn người sống, tôi phải vào."
+      },
+      {
+        "id": "S7",
+        "frames": 72,
+        "beat": "Tăng tốc",
+        "intent": "Tăng tốc — Vượt qua các vệt sao",
+        "action": "Vượt qua các vệt sao",
+        "entry": "Tăng tốc",
+        "exit": "Lao xuống",
+        "cut": "Chuyển sang Lao xuống",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            -1,
+            1,
+            12
+          ],
+          "to": [
+            1,
+            0.2,
+            10
+          ],
+          "look": [
+            0,
+            0,
+            0
+          ],
+          "endLook": [
+            0,
+            0,
+            0
+          ],
+          "fov": 35,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#050914",
+          "horizon": "#174966",
+          "key": "#acfaff",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "sky",
+            "from": [
+              0,
+              0,
+              -20
+            ],
+            "to": [
+              0,
+              0,
+              -20
+            ]
+          },
+          {
+            "ref": "bird",
+            "from": [
+              -4,
+              0,
+              0
+            ],
+            "to": [
+              2,
+              0,
+              0
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "ref": "bird",
+            "start": 0,
+            "stop": 72,
+            "task": "Tăng tốc",
+            "visible": "Vượt qua các vệt sao"
+          }
+        ],
+        "titles": [],
+        "sound": "Trầm điện tử. Không thoại"
+      },
+      {
+        "id": "S8",
+        "frames": 72,
+        "beat": "Lao xuống",
+        "intent": "Lao xuống — Qua kính lái, vành lửa xoay và tràn khung",
+        "action": "Qua kính lái, vành lửa xoay và tràn khung",
+        "entry": "Lao xuống",
+        "exit": "Biến mất",
+        "cut": "Chuyển sang Biến mất",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            -1,
+            1,
+            3.4
+          ],
+          "to": [
+            1,
+            0.2,
+            5
+          ],
+          "look": [
+            0,
+            0,
+            0
+          ],
+          "endLook": [
+            0,
+            0,
+            0
+          ],
+          "fov": 35,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#050914",
+          "horizon": "#174966",
+          "key": "#acfaff",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "sky",
+            "from": [
+              0,
+              0,
+              -20
+            ],
+            "to": [
+              0,
+              0,
+              -20
+            ]
+          },
+          {
+            "ref": "bird",
+            "from": [
+              -1.5,
+              0,
+              0
+            ],
+            "to": [
+              3,
+              0,
+              0
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "ref": "bird",
+            "start": 0,
+            "stop": 72,
+            "task": "Lao xuống",
+            "visible": "Qua kính lái, vành lửa xoay và tràn khung"
+          }
+        ],
+        "titles": [],
+        "sound": "Trầm điện tử. Không thoại"
+      },
+      {
+        "id": "S9",
+        "frames": 48,
+        "beat": "Biến mất",
+        "intent": "Biến mất — Tàu bị nuốt vào quầng sáng",
+        "action": "Tàu bị nuốt vào quầng sáng",
+        "entry": "Biến mất",
+        "exit": "Nhân bản",
+        "cut": "Chuyển sang Nhân bản",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            -1,
+            1,
+            11
+          ],
+          "to": [
+            1,
+            0.2,
+            14
+          ],
+          "look": [
+            0,
+            0,
+            0
+          ],
+          "endLook": [
+            0,
+            0,
+            0
+          ],
+          "fov": 35,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#050914",
+          "horizon": "#174966",
+          "key": "#acfaff",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "sky",
+            "from": [
+              0,
+              0,
+              -20
+            ],
+            "to": [
+              0,
+              0,
+              -20
+            ]
+          },
+          {
+            "ref": "bird",
+            "from": [
+              -0.5,
+              0,
+              0
+            ],
+            "to": [
+              3.75,
+              0,
+              0
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "ref": "bird",
+            "start": 0,
+            "stop": 48,
+            "task": "Biến mất",
+            "visible": "Tàu bị nuốt vào quầng sáng"
+          }
+        ],
+        "titles": [],
+        "sound": "Trầm điện tử. Không thoại"
+      },
+      {
+        "id": "S10",
+        "frames": 96,
+        "beat": "Nhân bản",
+        "intent": "Nhân bản — Lùi máy lộ cả đoàn tàu giống hệt nhau",
+        "action": "Lùi máy lộ cả đoàn tàu giống hệt nhau",
+        "entry": "Nhân bản",
+        "exit": "Dư âm",
+        "cut": "Chuyển sang Dư âm",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            -1,
+            1,
+            6
+          ],
+          "to": [
+            1,
+            0.2,
+            13
+          ],
+          "look": [
+            0,
+            0,
+            0
+          ],
+          "endLook": [
+            0,
+            0,
+            0
+          ],
+          "fov": 35,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#050914",
+          "horizon": "#174966",
+          "key": "#acfaff",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "sky",
+            "from": [
+              0,
+              0,
+              -20
+            ],
+            "to": [
+              0,
+              0,
+              -20
+            ]
+          },
+          {
+            "ref": "bird",
+            "from": [
+              -0.8,
+              0,
+              0
+            ],
+            "to": [
+              -0.4,
+              0,
+              0
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "ref": "bird",
+            "start": 0,
+            "stop": 96,
+            "task": "Nhân bản",
+            "visible": "Lùi máy lộ cả đoàn tàu giống hệt nhau"
+          }
+        ],
+        "titles": [],
+        "sound": "Trầm điện tử. F18 điện đàm: Trạm gọi Hải Âu."
+      },
+      {
+        "id": "S11",
+        "frames": 144,
+        "beat": "Dư âm",
+        "intent": "Dư âm — Chỉ còn vành lửa và tựa phim",
+        "action": "Chỉ còn vành lửa và tựa phim",
+        "entry": "Dư âm",
+        "exit": "Tối đen",
+        "cut": "Chuyển sang Tối đen",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            -1,
+            1,
+            12
+          ],
+          "to": [
+            1,
+            0.2,
+            12
+          ],
+          "look": [
+            0,
+            0,
+            0
+          ],
+          "endLook": [
+            0,
+            0,
+            0
+          ],
+          "fov": 35,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#050914",
+          "horizon": "#174966",
+          "key": "#acfaff",
+          "strength": 2,
+          "sweep": [
+            -1,
+            1
+          ]
+        },
+        "actors": [
+          {
+            "ref": "sky",
+            "from": [
+              0,
+              0,
+              -20
+            ],
+            "to": [
+              0,
+              0,
+              -20
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "ref": "sky",
+            "start": 0,
+            "stop": 144,
+            "task": "Dư âm",
+            "visible": "Chỉ còn vành lửa và tựa phim"
+          }
+        ],
+        "titles": [
+          {
+            "copy": "NGÀY THỨ HAI",
+            "start": 10,
+            "stop": 140,
+            "at": [
+              0.5,
+              0.5
+            ],
+            "size": 0.113,
+            "ink": "#fff5da",
+            "fade": 16,
+            "font": "serif",
+            "tracking": 0.18
+          }
+        ],
+        "sound": "Trầm điện tử. Không thoại"
+      }
+    ]
+  },
+  "events": {
+    "S1": {
+      "shot": "S1"
+    },
+    "rS1": {
+      "after": "S1",
+      "frame": 18
+    },
+    "S2": {
+      "shot": "S2"
+    },
+    "rS2": {
+      "after": "S2",
+      "frame": 18
+    },
+    "S3": {
+      "shot": "S3"
+    },
+    "rS3": {
+      "after": "S3",
+      "frame": 18
+    },
+    "S4": {
+      "shot": "S4"
+    },
+    "rS4": {
+      "after": "S4",
+      "frame": 18
+    },
+    "S5": {
+      "shot": "S5"
+    },
+    "rS5": {
+      "after": "S5",
+      "frame": 18
+    },
+    "S6": {
+      "shot": "S6"
+    },
+    "rS6": {
+      "after": "S6",
+      "frame": 18
+    },
+    "S7": {
+      "shot": "S7"
+    },
+    "S8": {
+      "shot": "S8"
+    },
+    "S9": {
+      "shot": "S9"
+    },
+    "S10": {
+      "shot": "S10"
+    },
+    "rS10": {
+      "after": "S10",
+      "frame": 18
+    },
+    "S11": {
+      "shot": "S11"
+    }
+  },
+  "markers": {
+    "S1": "Hồi hương",
+    "S2": "Tiếp sóng",
+    "S3": "Định vị",
+    "S4": "Nhận diện",
+    "S5": "Lưỡng lự",
+    "S6": "Quyết định",
+    "S7": "Tăng tốc",
+    "S8": "Lao xuống",
+    "S9": "Biến mất",
+    "S10": "Nhân bản",
+    "S11": "Dư âm"
+  },
+  "lines": [
+    {
+      "at": "rS1",
+      "speaker": "radio",
+      "text": "Trạm gọi Hải Âu. Đã đến giờ về.",
+      "frames": 122,
+      "offscreen": true
+    },
+    {
+      "at": "rS2",
+      "speaker": "radio",
+      "text": "Khoan đã. Có tín hiệu cầu cứu.",
+      "frames": 122,
+      "offscreen": true
+    },
+    {
+      "at": "rS3",
+      "speaker": "radio",
+      "text": "Đọc mã tàu đi.",
+      "frames": 98,
+      "offscreen": true
+    },
+    {
+      "at": "rS4",
+      "speaker": "radio",
+      "text": "Hải Âu. Nhưng mà... từ ngày mai.",
+      "frames": 98,
+      "offscreen": true
+    },
+    {
+      "at": "rS5",
+      "speaker": "radio",
+      "text": "Đừng vào đó.",
+      "frames": 74,
+      "offscreen": true
+    },
+    {
+      "at": "rS6",
+      "speaker": "radio",
+      "text": "Nếu còn người sống, tôi phải vào.",
+      "frames": 74,
+      "offscreen": true
+    },
+    {
+      "at": "rS10",
+      "speaker": "radio",
+      "text": "Trạm gọi Hải Âu.",
+      "frames": 74,
+      "offscreen": true
+    }
+  ],
+  "voices": {
+    "radio": {
+      "name": "Linh",
+      "rate": 158
+    }
+  },
+  "subtitles": true,
+  "audio": [
+    {
+      "type": "note",
+      "at": "S1",
+      "gain": 0.29,
+      "seconds": 6,
+      "hz": 55,
+      "offset": 0,
+      "pan": 0
+    },
+    {
+      "type": "air",
+      "at": "S1",
+      "gain": 0.13,
+      "seconds": 6,
+      "hz": 130,
+      "offset": 0,
+      "pan": 0
+    },
+    {
+      "type": "note",
+      "at": "S1",
+      "gain": 0.14,
+      "seconds": 5.5200000000000005,
+      "hz": 164,
+      "offset": 2,
+      "pan": 0.45
+    },
+    {
+      "type": "note",
+      "at": "S2",
+      "gain": 0.29,
+      "seconds": 6,
+      "hz": 55,
+      "offset": 0,
+      "pan": 0
+    },
+    {
+      "type": "air",
+      "at": "S2",
+      "gain": 0.13,
+      "seconds": 6,
+      "hz": 130,
+      "offset": 0,
+      "pan": 0
+    },
+    {
+      "type": "note",
+      "at": "S2",
+      "gain": 0.14,
+      "seconds": 5.5200000000000005,
+      "hz": 165,
+      "offset": 2,
+      "pan": 0.45
+    },
+    {
+      "type": "note",
+      "at": "S2",
+      "gain": 0.18,
+      "seconds": 0.54,
+      "hz": 622,
+      "offset": 6,
+      "pan": -0.5
+    },
+    {
+      "type": "note",
+      "at": "S2",
+      "gain": 0.18,
+      "seconds": 0.54,
+      "hz": 622,
+      "offset": 15,
+      "pan": 0
+    },
+    {
+      "type": "note",
+      "at": "S2",
+      "gain": 0.18,
+      "seconds": 0.54,
+      "hz": 830,
+      "offset": 24,
+      "pan": 0.5
+    },
+    {
+      "type": "note",
+      "at": "S3",
+      "gain": 0.29,
+      "seconds": 5,
+      "hz": 65.4,
+      "offset": 0,
+      "pan": 0
+    },
+    {
+      "type": "air",
+      "at": "S3",
+      "gain": 0.13,
+      "seconds": 5,
+      "hz": 130,
+      "offset": 0,
+      "pan": 0
+    },
+    {
+      "type": "note",
+      "at": "S3",
+      "gain": 0.14,
+      "seconds": 4.6000000000000005,
+      "hz": 196,
+      "offset": 2,
+      "pan": 0.45
+    },
+    {
+      "type": "note",
+      "at": "S4",
+      "gain": 0.29,
+      "seconds": 5,
+      "hz": 61.74,
+      "offset": 0,
+      "pan": 0
+    },
+    {
+      "type": "air",
+      "at": "S4",
+      "gain": 0.13,
+      "seconds": 5,
+      "hz": 130,
+      "offset": 0,
+      "pan": 0
+    },
+    {
+      "type": "note",
+      "at": "S4",
+      "gain": 0.14,
+      "seconds": 4.6000000000000005,
+      "hz": 185,
+      "offset": 2,
+      "pan": 0.45
+    },
+    {
+      "type": "note",
+      "at": "S4",
+      "gain": 0.18,
+      "seconds": 0.54,
+      "hz": 622,
+      "offset": 6,
+      "pan": -0.5
+    },
+    {
+      "type": "note",
+      "at": "S4",
+      "gain": 0.18,
+      "seconds": 0.54,
+      "hz": 622,
+      "offset": 15,
+      "pan": 0
+    },
+    {
+      "type": "note",
+      "at": "S4",
+      "gain": 0.18,
+      "seconds": 0.54,
+      "hz": 830,
+      "offset": 24,
+      "pan": 0.5
+    },
+    {
+      "type": "note",
+      "at": "S5",
+      "gain": 0.29,
+      "seconds": 4,
+      "hz": 49,
+      "offset": 0,
+      "pan": 0
+    },
+    {
+      "type": "air",
+      "at": "S5",
+      "gain": 0.13,
+      "seconds": 4,
+      "hz": 130,
+      "offset": 0,
+      "pan": 0
+    },
+    {
+      "type": "note",
+      "at": "S5",
+      "gain": 0.14,
+      "seconds": 3.68,
+      "hz": 147,
+      "offset": 2,
+      "pan": 0.45
+    },
+    {
+      "type": "note",
+      "at": "S6",
+      "gain": 0.29,
+      "seconds": 4,
+      "hz": 55,
+      "offset": 0,
+      "pan": 0
+    },
+    {
+      "type": "air",
+      "at": "S6",
+      "gain": 0.13,
+      "seconds": 4,
+      "hz": 130,
+      "offset": 0,
+      "pan": 0
+    },
+    {
+      "type": "note",
+      "at": "S6",
+      "gain": 0.14,
+      "seconds": 3.68,
+      "hz": 220,
+      "offset": 2,
+      "pan": 0.45
+    },
+    {
+      "type": "rush",
+      "at": "S6",
+      "gain": 0.42,
+      "seconds": 4,
+      "hz": 100,
+      "offset": 0,
+      "pan": 0
+    },
+    {
+      "type": "kick",
+      "at": "S6",
+      "gain": 0.53,
+      "seconds": 0.29,
+      "hz": 52,
+      "offset": 0,
+      "pan": 0
+    },
+    {
+      "type": "kick",
+      "at": "S6",
+      "gain": 0.53,
+      "seconds": 0.29,
+      "hz": 52,
+      "offset": 16,
+      "pan": 0
+    },
+    {
+      "type": "kick",
+      "at": "S6",
+      "gain": 0.53,
+      "seconds": 0.29,
+      "hz": 52,
+      "offset": 32,
+      "pan": 0
+    },
+    {
+      "type": "kick",
+      "at": "S6",
+      "gain": 0.53,
+      "seconds": 0.29,
+      "hz": 52,
+      "offset": 48,
+      "pan": 0
+    },
+    {
+      "type": "kick",
+      "at": "S6",
+      "gain": 0.53,
+      "seconds": 0.29,
+      "hz": 52,
+      "offset": 64,
+      "pan": 0
+    },
+    {
+      "type": "kick",
+      "at": "S6",
+      "gain": 0.53,
+      "seconds": 0.29,
+      "hz": 52,
+      "offset": 80,
+      "pan": 0
+    },
+    {
+      "type": "note",
+      "at": "S7",
+      "gain": 0.29,
+      "seconds": 3,
+      "hz": 58,
+      "offset": 0,
+      "pan": 0
+    },
+    {
+      "type": "air",
+      "at": "S7",
+      "gain": 0.13,
+      "seconds": 3,
+      "hz": 130,
+      "offset": 0,
+      "pan": 0
+    },
+    {
+      "type": "note",
+      "at": "S7",
+      "gain": 0.14,
+      "seconds": 2.7600000000000002,
+      "hz": 233,
+      "offset": 2,
+      "pan": 0.45
+    },
+    {
+      "type": "rush",
+      "at": "S7",
+      "gain": 0.42,
+      "seconds": 3,
+      "hz": 100,
+      "offset": 0,
+      "pan": 0
+    },
+    {
+      "type": "kick",
+      "at": "S7",
+      "gain": 0.53,
+      "seconds": 0.29,
+      "hz": 52,
+      "offset": 0,
+      "pan": 0
+    },
+    {
+      "type": "kick",
+      "at": "S7",
+      "gain": 0.53,
+      "seconds": 0.29,
+      "hz": 52,
+      "offset": 16,
+      "pan": 0
+    },
+    {
+      "type": "kick",
+      "at": "S7",
+      "gain": 0.53,
+      "seconds": 0.29,
+      "hz": 52,
+      "offset": 32,
+      "pan": 0
+    },
+    {
+      "type": "kick",
+      "at": "S7",
+      "gain": 0.53,
+      "seconds": 0.29,
+      "hz": 52,
+      "offset": 48,
+      "pan": 0
+    },
+    {
+      "type": "kick",
+      "at": "S7",
+      "gain": 0.53,
+      "seconds": 0.29,
+      "hz": 52,
+      "offset": 64,
+      "pan": 0
+    },
+    {
+      "type": "note",
+      "at": "S8",
+      "gain": 0.29,
+      "seconds": 3,
+      "hz": 62,
+      "offset": 0,
+      "pan": 0
+    },
+    {
+      "type": "air",
+      "at": "S8",
+      "gain": 0.13,
+      "seconds": 3,
+      "hz": 130,
+      "offset": 0,
+      "pan": 0
+    },
+    {
+      "type": "note",
+      "at": "S8",
+      "gain": 0.14,
+      "seconds": 2.7600000000000002,
+      "hz": 247,
+      "offset": 2,
+      "pan": 0.45
+    },
+    {
+      "type": "rush",
+      "at": "S8",
+      "gain": 0.42,
+      "seconds": 3,
+      "hz": 100,
+      "offset": 0,
+      "pan": 0
+    },
+    {
+      "type": "kick",
+      "at": "S8",
+      "gain": 0.53,
+      "seconds": 0.29,
+      "hz": 52,
+      "offset": 0,
+      "pan": 0
+    },
+    {
+      "type": "kick",
+      "at": "S8",
+      "gain": 0.53,
+      "seconds": 0.29,
+      "hz": 52,
+      "offset": 8,
+      "pan": 0
+    },
+    {
+      "type": "kick",
+      "at": "S8",
+      "gain": 0.53,
+      "seconds": 0.29,
+      "hz": 52,
+      "offset": 16,
+      "pan": 0
+    },
+    {
+      "type": "kick",
+      "at": "S8",
+      "gain": 0.53,
+      "seconds": 0.29,
+      "hz": 52,
+      "offset": 24,
+      "pan": 0
+    },
+    {
+      "type": "kick",
+      "at": "S8",
+      "gain": 0.53,
+      "seconds": 0.29,
+      "hz": 52,
+      "offset": 32,
+      "pan": 0
+    },
+    {
+      "type": "kick",
+      "at": "S8",
+      "gain": 0.53,
+      "seconds": 0.29,
+      "hz": 52,
+      "offset": 40,
+      "pan": 0
+    },
+    {
+      "type": "kick",
+      "at": "S8",
+      "gain": 0.53,
+      "seconds": 0.29,
+      "hz": 52,
+      "offset": 48,
+      "pan": 0
+    },
+    {
+      "type": "kick",
+      "at": "S8",
+      "gain": 0.53,
+      "seconds": 0.29,
+      "hz": 52,
+      "offset": 56,
+      "pan": 0
+    },
+    {
+      "type": "kick",
+      "at": "S8",
+      "gain": 0.53,
+      "seconds": 0.29,
+      "hz": 52,
+      "offset": 64,
+      "pan": 0
+    },
+    {
+      "type": "rush",
+      "at": "S9",
+      "gain": 0.42,
+      "seconds": 2,
+      "hz": 100,
+      "offset": 0,
+      "pan": 0
+    },
+    {
+      "type": "kick",
+      "at": "S9",
+      "gain": 0.53,
+      "seconds": 0.29,
+      "hz": 52,
+      "offset": 0,
+      "pan": 0
+    },
+    {
+      "type": "kick",
+      "at": "S9",
+      "gain": 0.53,
+      "seconds": 0.29,
+      "hz": 52,
+      "offset": 8,
+      "pan": 0
+    },
+    {
+      "type": "kick",
+      "at": "S9",
+      "gain": 0.53,
+      "seconds": 0.29,
+      "hz": 52,
+      "offset": 16,
+      "pan": 0
+    },
+    {
+      "type": "kick",
+      "at": "S9",
+      "gain": 0.53,
+      "seconds": 0.29,
+      "hz": 52,
+      "offset": 24,
+      "pan": 0
+    },
+    {
+      "type": "kick",
+      "at": "S9",
+      "gain": 0.53,
+      "seconds": 0.29,
+      "hz": 52,
+      "offset": 32,
+      "pan": 0
+    },
+    {
+      "type": "kick",
+      "at": "S9",
+      "gain": 0.53,
+      "seconds": 0.29,
+      "hz": 52,
+      "offset": 40,
+      "pan": 0
+    },
+    {
+      "type": "note",
+      "at": "S10",
+      "gain": 0.29,
+      "seconds": 4,
+      "hz": 55,
+      "offset": 0,
+      "pan": 0
+    },
+    {
+      "type": "air",
+      "at": "S10",
+      "gain": 0.13,
+      "seconds": 4,
+      "hz": 130,
+      "offset": 0,
+      "pan": 0
+    },
+    {
+      "type": "note",
+      "at": "S10",
+      "gain": 0.14,
+      "seconds": 3.68,
+      "hz": 164,
+      "offset": 2,
+      "pan": 0.45
+    },
+    {
+      "type": "note",
+      "at": "S10",
+      "gain": 0.18,
+      "seconds": 0.54,
+      "hz": 622,
+      "offset": 6,
+      "pan": -0.5
+    },
+    {
+      "type": "note",
+      "at": "S10",
+      "gain": 0.18,
+      "seconds": 0.54,
+      "hz": 622,
+      "offset": 15,
+      "pan": 0
+    },
+    {
+      "type": "note",
+      "at": "S10",
+      "gain": 0.18,
+      "seconds": 0.54,
+      "hz": 830,
+      "offset": 24,
+      "pan": 0.5
+    },
+    {
+      "type": "note",
+      "at": "S11",
+      "gain": 0.29,
+      "seconds": 6,
+      "hz": 41.2,
+      "offset": 0,
+      "pan": 0
+    },
+    {
+      "type": "air",
+      "at": "S11",
+      "gain": 0.13,
+      "seconds": 6,
+      "hz": 130,
+      "offset": 0,
+      "pan": 0
+    },
+    {
+      "type": "note",
+      "at": "S11",
+      "gain": 0.14,
+      "seconds": 5.5200000000000005,
+      "hz": 123,
+      "offset": 2,
+      "pan": 0.45
+    },
+    {
+      "type": "kick",
+      "at": "S11",
+      "gain": 0.9,
+      "seconds": 1,
+      "hz": 45,
+      "offset": 0,
+      "pan": 0
+    },
+    {
+      "type": "note",
+      "at": "S11",
+      "gain": 0.19,
+      "seconds": 5,
+      "hz": 246,
+      "offset": 0,
+      "pan": 0
+    }
+  ],
+  "scene": {
+    "id": "custom",
+    "api": 1,
+    "module": "scene.mjs",
+    "params": {}
+  }
+}

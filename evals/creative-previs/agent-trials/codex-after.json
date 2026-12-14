@@ -1,0 +1,45 @@
+[
+  {
+    "events": {
+      "question": {"shot": "A", "frame": 12},
+      "reply": {"after": "question", "frame": 48}
+    },
+    "lines": [
+      {"at": "question", "speaker": "lead", "text": "A lô?", "frames": 40},
+      {"at": "reply", "speaker": "caller", "offscreen": true, "text": "Nghe rồi.", "frames": 40}
+    ],
+    "voices": {
+      "lead": {"name": "Linh"},
+      "caller": {"name": "Linh"}
+    },
+    "subtitles": false,
+    "markers": {"reply": "Nghe rồi."}
+  },
+  {
+    "bpm": 120,
+    "beats": {"A": 6, "B": 9},
+    "tempo": {"B": 180},
+    "events": {
+      "race_start": {"shot": "A"},
+      "tempo_change": {"shot": "B"}
+    },
+    "audio": [{"type": "beat", "at": "race_start"}],
+    "markers": {"tempo_change": "180 BPM"},
+    "framing": {"A": {"preset": "side", "target": "lead"}},
+    "subtitles": false
+  },
+  {
+    "events": {
+      "line_start": {"shot": "A", "frame": 4},
+      "reveal": {"shot": "B", "frame": 8}
+    },
+    "lines": [
+      {"at": "line_start", "speaker": "lead", "text": "Về nhà.", "frames": 40}
+    ],
+    "voices": {"lead": {"name": "Linh"}},
+    "audio": [{"type": "click", "at": "reveal"}],
+    "overlays": [{"type": "caption", "at": "reveal", "text": "NHÀ"}],
+    "markers": {"reveal": "NHÀ"},
+    "framing": {"B": {"preset": "hero", "target": "prop"}}
+  }
+]

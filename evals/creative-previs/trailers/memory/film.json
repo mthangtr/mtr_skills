@@ -1,0 +1,2587 @@
+{
+  "version": 2,
+  "project": {
+    "version": 1,
+    "id": "roiLen",
+    "locale": "vi",
+    "profile": "narrative-film",
+    "title": "RƠI LÊN",
+    "brief": "Trailer khoa học viễn tưởng ban ngày, 60 giây, không tàu vũ trụ.",
+    "audience": "Gia đình Việt",
+    "message": "Mẹ dám rời mặt đất vì con.",
+    "response": "Liệu mẹ có bắt kịp con?",
+    "platform": "Màn ảnh 2:1",
+    "assumptions": [
+      "Giọng kể thử Linh. Làng chài giả tưởng."
+    ],
+    "claims": [],
+    "missing": [],
+    "width": 768,
+    "height": 384,
+    "fps": 18,
+    "total": 1080,
+    "direction": {
+      "status": "delegated",
+      "owner": "Đạo diễn được giao toàn quyền",
+      "concept": "Mưa rơi lên. Ai buông quả cân sẽ bay khỏi mặt đất. Bé lỡ tay, mẹ chủ động làm theo.",
+      "alternatives": [
+        "Đảo ký ức bằng máy ảnh khó thể hiện cái giá bằng hành động.",
+        "Mở bằng cảnh rơi sẽ lộ nguy hiểm trước trò nghịch mưa."
+      ],
+      "arc": "Ngạc nhiên → hụt tay → quyết định → hồi hộp",
+      "look": "Máy phía biển +Z, mẹ đỏ trái bé vàng phải, nắng xiên trái trên biển bạc hà, góc rộng rồi nén phối cảnh. Tựa trên trời."
+    },
+    "details": {
+      "want": "Mẹ muốn giữ con lại",
+      "obstacle": "Con rời cầu tàu",
+      "turn": "Mẹ thả quả cân",
+      "consequence": "Mẹ cũng bay lên"
+    },
+    "assets": [
+      {
+        "id": "me",
+        "kind": "person",
+        "color": "#df3421",
+        "role": "Mẹ tóc búi áo đỏ",
+        "locks": [
+          "Mẹ tóc búi áo đỏ"
+        ],
+        "source": "Hình khối dựng bằng Three.js trong scene.mjs"
+      },
+      {
+        "id": "be",
+        "kind": "person",
+        "color": "#ffc21c",
+        "role": "Bé tóc hai bên áo vàng",
+        "locks": [
+          "Bé tóc hai bên áo vàng"
+        ],
+        "source": "Hình khối dựng bằng Three.js trong scene.mjs"
+      },
+      {
+        "id": "neo",
+        "kind": "orb",
+        "color": "#23314a",
+        "role": "Quả cân đen quai đồng của mẹ",
+        "locks": [
+          "Quả cân đen quai đồng của mẹ"
+        ],
+        "source": "Hình khối dựng bằng Three.js trong scene.mjs"
+      },
+      {
+        "id": "nho",
+        "kind": "orb",
+        "color": "#23314a",
+        "role": "Quả cân đen quai đồng của bé",
+        "locks": [
+          "Quả cân đen quai đồng của bé"
+        ],
+        "source": "Hình khối dựng bằng Three.js trong scene.mjs"
+      }
+    ],
+    "shots": [
+      {
+        "id": "rain",
+        "frames": 90,
+        "beat": "Mưa ngược",
+        "intent": "Mưa ngược",
+        "action": "Hai mẹ con đứng ở cuối cầu",
+        "entry": "Mưa trên biển",
+        "exit": "Hai mẹ con đứng ở cuối cầu",
+        "cut": "Cắt theo Hai mẹ con đứng ở cuối cầu",
+        "overlap": 0,
+        "camera": {
+          "to": [
+            0,
+            1,
+            8
+          ],
+          "look": [
+            0,
+            1,
+            0
+          ],
+          "endLook": [
+            0,
+            1,
+            0
+          ],
+          "fov": 36,
+          "settle": 1,
+          "from": [
+            -4,
+            0.7,
+            13
+          ]
+        },
+        "light": {
+          "sky": "#62cade",
+          "horizon": "#fff5da",
+          "key": "#fff2cb",
+          "strength": 2,
+          "sweep": [
+            -4,
+            -4
+          ]
+        },
+        "actors": [
+          {
+            "ref": "me",
+            "to": [
+              -0.86,
+              0,
+              0
+            ],
+            "turn": 1.57,
+            "endTurn": 1.57,
+            "startGesture": 0,
+            "gesture": 0,
+            "from": [
+              -0.86,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "be",
+            "to": [
+              0.86,
+              0,
+              0
+            ],
+            "turn": -1.57,
+            "endTurn": -1.57,
+            "startGesture": 0,
+            "gesture": 0,
+            "from": [
+              0.86,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "neo",
+            "to": [
+              -0.24,
+              0.83,
+              0
+            ],
+            "turn": -1.57,
+            "endTurn": -1.57,
+            "startGesture": 0,
+            "gesture": 0,
+            "from": [
+              -0.24,
+              0.83,
+              0
+            ]
+          },
+          {
+            "ref": "nho",
+            "to": [
+              0.425,
+              0.581,
+              0
+            ],
+            "turn": -1.57,
+            "endTurn": -1.57,
+            "startGesture": 0,
+            "gesture": 0,
+            "from": [
+              0.425,
+              0.581,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "cues": [
+          {
+            "ref": "be",
+            "start": 0,
+            "stop": 90,
+            "task": "Mưa ngược",
+            "visible": "Hai mẹ con đứng ở cuối cầu"
+          }
+        ],
+        "sound": "F4 Mẹ ơi, sao mưa lại rơi lên?"
+      },
+      {
+        "id": "rule",
+        "frames": 90,
+        "beat": "Lời dặn",
+        "intent": "Lời dặn",
+        "action": "Hai bàn tay giữ quai đồng",
+        "entry": "Hai mẹ con đứng ở cuối cầu",
+        "exit": "Hai bàn tay giữ quai đồng",
+        "cut": "Cắt theo Hai bàn tay giữ quai đồng",
+        "overlap": 0,
+        "camera": {
+          "to": [
+            0,
+            0.7,
+            1.65
+          ],
+          "look": [
+            0,
+            0.66,
+            0
+          ],
+          "endLook": [
+            0,
+            0.62,
+            0
+          ],
+          "fov": 34,
+          "settle": 1,
+          "from": [
+            0.4,
+            0.6,
+            2
+          ]
+        },
+        "light": {
+          "sky": "#62cade",
+          "horizon": "#fff5da",
+          "key": "#fff2cb",
+          "strength": 2,
+          "sweep": [
+            -4,
+            -4
+          ]
+        },
+        "actors": [
+          {
+            "ref": "me",
+            "to": [
+              -0.86,
+              0,
+              0
+            ],
+            "turn": 1.57,
+            "endTurn": 1.57,
+            "startGesture": 0,
+            "gesture": 0,
+            "from": [
+              -0.86,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "be",
+            "to": [
+              0.86,
+              0,
+              0
+            ],
+            "turn": -1.57,
+            "endTurn": -1.57,
+            "startGesture": 0,
+            "gesture": 0,
+            "from": [
+              0.86,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "neo",
+            "to": [
+              -0.24,
+              0.83,
+              0
+            ],
+            "turn": -1.57,
+            "endTurn": -1.57,
+            "startGesture": 0,
+            "gesture": 0,
+            "from": [
+              -0.24,
+              0.83,
+              0
+            ]
+          },
+          {
+            "ref": "nho",
+            "to": [
+              0.425,
+              0.581,
+              0
+            ],
+            "turn": -1.57,
+            "endTurn": -1.57,
+            "startGesture": 0,
+            "gesture": 0,
+            "from": [
+              0.425,
+              0.581,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "cues": [
+          {
+            "ref": "be",
+            "start": 0,
+            "stop": 90,
+            "task": "Lời dặn",
+            "visible": "Hai bàn tay giữ quai đồng"
+          }
+        ],
+        "sound": "F4 Con nhớ giữ chặt quả cân nhé."
+      },
+      {
+        "id": "itch",
+        "frames": 72,
+        "beat": "Phân tâm",
+        "intent": "Phân tâm",
+        "action": "Bé giơ tay nhìn lên",
+        "entry": "Hai bàn tay giữ quai đồng",
+        "exit": "Bé giơ tay nhìn lên",
+        "cut": "Cắt theo Bé giơ tay nhìn lên",
+        "overlap": 0,
+        "camera": {
+          "to": [
+            0.32,
+            1,
+            1.35
+          ],
+          "look": [
+            0.83,
+            0.89,
+            0
+          ],
+          "endLook": [
+            0.81,
+            0.96,
+            0
+          ],
+          "fov": 35,
+          "settle": 1,
+          "from": [
+            0.1,
+            1,
+            2
+          ]
+        },
+        "light": {
+          "sky": "#62cade",
+          "horizon": "#fff5da",
+          "key": "#fff2cb",
+          "strength": 2,
+          "sweep": [
+            -4,
+            -4
+          ]
+        },
+        "actors": [
+          {
+            "ref": "me",
+            "to": [
+              -0.86,
+              0,
+              0
+            ],
+            "turn": 1.57,
+            "endTurn": 1.57,
+            "startGesture": 0,
+            "gesture": 0,
+            "from": [
+              -0.86,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "be",
+            "to": [
+              0.86,
+              0,
+              0
+            ],
+            "turn": -1.57,
+            "endTurn": -1.57,
+            "startGesture": 0,
+            "gesture": 0.35,
+            "from": [
+              0.86,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "neo",
+            "to": [
+              -0.24,
+              0.83,
+              0
+            ],
+            "turn": -1.57,
+            "endTurn": -1.57,
+            "startGesture": 0,
+            "gesture": 0,
+            "from": [
+              -0.24,
+              0.83,
+              0
+            ]
+          },
+          {
+            "ref": "nho",
+            "to": [
+              0.425,
+              0.581,
+              0
+            ],
+            "turn": -1.57,
+            "endTurn": -1.57,
+            "startGesture": 0,
+            "gesture": 0.35,
+            "from": [
+              0.425,
+              0.581,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "cues": [
+          {
+            "ref": "be",
+            "start": 0,
+            "stop": 72,
+            "task": "Phân tâm",
+            "visible": "Bé giơ tay nhìn lên"
+          }
+        ],
+        "sound": "F4 Nhưng mà, con ngứa mũi."
+      },
+      {
+        "id": "slip",
+        "frames": 54,
+        "beat": "Hụt tay",
+        "intent": "Hụt tay",
+        "action": "Quai tuột, chân bé rời cầu",
+        "entry": "Bé giơ tay nhìn lên",
+        "exit": "Quai tuột, chân bé rời cầu",
+        "cut": "Cắt theo Quai tuột, chân bé rời cầu",
+        "overlap": 0,
+        "camera": {
+          "to": [
+            0.7,
+            0.6,
+            2.6
+          ],
+          "look": [
+            0.6,
+            0.48,
+            0
+          ],
+          "endLook": [
+            0.64,
+            0.72,
+            0
+          ],
+          "fov": 35,
+          "settle": 1,
+          "from": [
+            0.9,
+            0.48,
+            2
+          ]
+        },
+        "light": {
+          "sky": "#62cade",
+          "horizon": "#fff5da",
+          "key": "#fff2cb",
+          "strength": 2,
+          "sweep": [
+            -4,
+            -4
+          ]
+        },
+        "actors": [
+          {
+            "ref": "me",
+            "to": [
+              -0.86,
+              0,
+              0
+            ],
+            "turn": 1.57,
+            "endTurn": 1.57,
+            "startGesture": 0,
+            "gesture": 0,
+            "from": [
+              -0.86,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "be",
+            "to": [
+              0.86,
+              0.6,
+              0
+            ],
+            "turn": -1.57,
+            "endTurn": -1.57,
+            "startGesture": 0.35,
+            "gesture": 0.65,
+            "from": [
+              0.86,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "neo",
+            "to": [
+              -0.24,
+              0.83,
+              0
+            ],
+            "turn": -1.57,
+            "endTurn": -1.57,
+            "startGesture": 0,
+            "gesture": 0,
+            "from": [
+              -0.24,
+              0.83,
+              0
+            ]
+          },
+          {
+            "ref": "nho",
+            "to": [
+              0.425,
+              0.36,
+              0
+            ],
+            "turn": -1.57,
+            "endTurn": -1.57,
+            "startGesture": 0.35,
+            "gesture": 0.65,
+            "from": [
+              0.425,
+              0.581,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "cues": [
+          {
+            "ref": "be",
+            "start": 0,
+            "stop": 54,
+            "task": "Hụt tay",
+            "visible": "Quai tuột, chân bé rời cầu"
+          }
+        ],
+        "sound": "Gió và tiếng ngân"
+      },
+      {
+        "id": "lift",
+        "frames": 90,
+        "beat": "Rời đất",
+        "intent": "Rời đất",
+        "action": "Bé vượt đầu mẹ",
+        "entry": "Quai tuột, chân bé rời cầu",
+        "exit": "Bé vượt đầu mẹ",
+        "cut": "Cắt theo Bé vượt đầu mẹ",
+        "overlap": 0,
+        "camera": {
+          "to": [
+            -1,
+            0.6,
+            8
+          ],
+          "look": [
+            0,
+            1.4,
+            0
+          ],
+          "endLook": [
+            0,
+            2,
+            0
+          ],
+          "fov": 36,
+          "settle": 1,
+          "from": [
+            0,
+            1,
+            7
+          ]
+        },
+        "light": {
+          "sky": "#62cade",
+          "horizon": "#fff5da",
+          "key": "#fff2cb",
+          "strength": 2,
+          "sweep": [
+            -4,
+            -4
+          ]
+        },
+        "actors": [
+          {
+            "ref": "me",
+            "to": [
+              -0.86,
+              0,
+              0
+            ],
+            "turn": 1.57,
+            "endTurn": 1.57,
+            "startGesture": 0,
+            "gesture": 0.2,
+            "from": [
+              -0.86,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "be",
+            "to": [
+              0.86,
+              3,
+              0
+            ],
+            "turn": -1.57,
+            "endTurn": -1.57,
+            "startGesture": 0.65,
+            "gesture": 0.8,
+            "from": [
+              0.86,
+              0.6,
+              0
+            ]
+          },
+          {
+            "ref": "neo",
+            "to": [
+              -0.24,
+              0.83,
+              0
+            ],
+            "turn": -1.57,
+            "endTurn": -1.57,
+            "startGesture": 0,
+            "gesture": 0.2,
+            "from": [
+              -0.24,
+              0.83,
+              0
+            ]
+          },
+          {
+            "ref": "nho",
+            "to": [
+              0.425,
+              0.36,
+              0
+            ],
+            "turn": -1.57,
+            "endTurn": -1.57,
+            "startGesture": 0.65,
+            "gesture": 0.8,
+            "from": [
+              0.425,
+              0.36,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "cues": [
+          {
+            "ref": "be",
+            "start": 0,
+            "stop": 90,
+            "task": "Rời đất",
+            "visible": "Bé vượt đầu mẹ"
+          }
+        ],
+        "sound": "F4 Mẹ ơi!"
+      },
+      {
+        "id": "watch",
+        "frames": 72,
+        "beat": "Ngẩng đầu",
+        "intent": "Ngẩng đầu",
+        "action": "Mẹ nhìn con xa dần",
+        "entry": "Bé vượt đầu mẹ",
+        "exit": "Mẹ nhìn con xa dần",
+        "cut": "Cắt theo Mẹ nhìn con xa dần",
+        "overlap": 0,
+        "camera": {
+          "to": [
+            0.07,
+            0.75,
+            1.62
+          ],
+          "look": [
+            -0.78,
+            1.35,
+            0
+          ],
+          "endLook": [
+            -0.72,
+            1.5,
+            0
+          ],
+          "fov": 32,
+          "settle": 1,
+          "from": [
+            0.2,
+            0.45,
+            2.5
+          ]
+        },
+        "light": {
+          "sky": "#62cade",
+          "horizon": "#fff5da",
+          "key": "#fff2cb",
+          "strength": 2,
+          "sweep": [
+            -4,
+            -4
+          ]
+        },
+        "actors": [
+          {
+            "ref": "me",
+            "to": [
+              -0.86,
+              0,
+              0
+            ],
+            "turn": 1.57,
+            "endTurn": 1.57,
+            "startGesture": 0.2,
+            "gesture": 0.7,
+            "from": [
+              -0.86,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "be",
+            "to": [
+              0.86,
+              5,
+              0
+            ],
+            "turn": -1.57,
+            "endTurn": -1.57,
+            "startGesture": 0.8,
+            "gesture": 0.9,
+            "from": [
+              0.86,
+              3,
+              0
+            ]
+          },
+          {
+            "ref": "neo",
+            "to": [
+              -0.24,
+              0.83,
+              0
+            ],
+            "turn": -1.57,
+            "endTurn": -1.57,
+            "startGesture": 0.2,
+            "gesture": 0.7,
+            "from": [
+              -0.24,
+              0.83,
+              0
+            ]
+          },
+          {
+            "ref": "nho",
+            "to": [
+              0.425,
+              0.36,
+              0
+            ],
+            "turn": -1.57,
+            "endTurn": -1.57,
+            "startGesture": 0.8,
+            "gesture": 0.9,
+            "from": [
+              0.425,
+              0.36,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "cues": [
+          {
+            "ref": "me",
+            "start": 0,
+            "stop": 72,
+            "task": "Ngẩng đầu",
+            "visible": "Mẹ nhìn con xa dần"
+          }
+        ],
+        "sound": "F4 Nhìn mẹ này!"
+      },
+      {
+        "id": "resolve",
+        "frames": 54,
+        "beat": "Chọn",
+        "intent": "Chọn",
+        "action": "Mẹ nâng tay trống lên",
+        "entry": "Mẹ nhìn con xa dần",
+        "exit": "Mẹ nâng tay trống lên",
+        "cut": "Cắt theo Mẹ nâng tay trống lên",
+        "overlap": 0,
+        "camera": {
+          "to": [
+            0.1,
+            0.7,
+            2.6
+          ],
+          "look": [
+            -0.48,
+            1.1,
+            0
+          ],
+          "endLook": [
+            -0.44,
+            0.98,
+            0
+          ],
+          "fov": 42,
+          "settle": 1,
+          "from": [
+            0.2,
+            0.6,
+            3
+          ]
+        },
+        "light": {
+          "sky": "#62cade",
+          "horizon": "#fff5da",
+          "key": "#fff2cb",
+          "strength": 2,
+          "sweep": [
+            -4,
+            -4
+          ]
+        },
+        "actors": [
+          {
+            "ref": "me",
+            "to": [
+              -0.86,
+              0,
+              0
+            ],
+            "turn": 1.57,
+            "endTurn": 1.57,
+            "startGesture": 0.7,
+            "gesture": 0.85,
+            "from": [
+              -0.86,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "be",
+            "to": [
+              0.86,
+              6,
+              0
+            ],
+            "turn": -1.57,
+            "endTurn": -1.57,
+            "startGesture": 0.9,
+            "gesture": 0.95,
+            "from": [
+              0.86,
+              5,
+              0
+            ]
+          },
+          {
+            "ref": "neo",
+            "to": [
+              -0.24,
+              0.83,
+              0
+            ],
+            "turn": -1.57,
+            "endTurn": -1.57,
+            "startGesture": 0.7,
+            "gesture": 0.85,
+            "from": [
+              -0.24,
+              0.83,
+              0
+            ]
+          },
+          {
+            "ref": "nho",
+            "to": [
+              0.425,
+              0.36,
+              0
+            ],
+            "turn": -1.57,
+            "endTurn": -1.57,
+            "startGesture": 0.9,
+            "gesture": 0.95,
+            "from": [
+              0.425,
+              0.36,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "cues": [
+          {
+            "ref": "me",
+            "start": 0,
+            "stop": 54,
+            "task": "Chọn",
+            "visible": "Mẹ nâng tay trống lên"
+          }
+        ],
+        "sound": "Gió và tiếng ngân"
+      },
+      {
+        "id": "turn",
+        "frames": 54,
+        "beat": "Buông",
+        "intent": "Buông",
+        "action": "Quai đồng rời tay mẹ",
+        "entry": "Mẹ nâng tay trống lên",
+        "exit": "Quai đồng rời tay mẹ",
+        "cut": "Cắt theo Quai đồng rời tay mẹ",
+        "overlap": 0,
+        "camera": {
+          "to": [
+            -0.18,
+            0.68,
+            2
+          ],
+          "look": [
+            -0.24,
+            0.62,
+            0
+          ],
+          "endLook": [
+            -0.26,
+            0.49,
+            0
+          ],
+          "fov": 35,
+          "settle": 1,
+          "from": [
+            -0.6,
+            0.6,
+            1.6
+          ]
+        },
+        "light": {
+          "sky": "#62cade",
+          "horizon": "#fff5da",
+          "key": "#fff2cb",
+          "strength": 2,
+          "sweep": [
+            -4,
+            -4
+          ]
+        },
+        "actors": [
+          {
+            "ref": "me",
+            "to": [
+              -0.86,
+              0.3,
+              0
+            ],
+            "turn": 1.57,
+            "endTurn": 1.57,
+            "startGesture": 0.85,
+            "gesture": 1,
+            "from": [
+              -0.86,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "be",
+            "to": [
+              0.86,
+              6.5,
+              0
+            ],
+            "turn": -1.57,
+            "endTurn": -1.57,
+            "startGesture": 0.95,
+            "gesture": 1,
+            "from": [
+              0.86,
+              6,
+              0
+            ]
+          },
+          {
+            "ref": "neo",
+            "to": [
+              -0.24,
+              0.51,
+              0
+            ],
+            "turn": -1.57,
+            "endTurn": -1.57,
+            "startGesture": 0.85,
+            "gesture": 1,
+            "from": [
+              -0.24,
+              0.83,
+              0
+            ]
+          },
+          {
+            "ref": "nho",
+            "to": [
+              0.425,
+              0.36,
+              0
+            ],
+            "turn": -1.57,
+            "endTurn": -1.57,
+            "startGesture": 0.95,
+            "gesture": 1,
+            "from": [
+              0.425,
+              0.36,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "cues": [
+          {
+            "ref": "me",
+            "start": 0,
+            "stop": 54,
+            "task": "Buông",
+            "visible": "Quai đồng rời tay mẹ"
+          }
+        ],
+        "sound": "Gió và tiếng ngân"
+      },
+      {
+        "id": "rise",
+        "frames": 72,
+        "beat": "Đuổi",
+        "intent": "Đuổi",
+        "action": "Mẹ bay lên từ cầu",
+        "entry": "Quai đồng rời tay mẹ",
+        "exit": "Mẹ bay lên từ cầu",
+        "cut": "Cắt theo Mẹ bay lên từ cầu",
+        "overlap": 0,
+        "camera": {
+          "to": [
+            1,
+            3,
+            13
+          ],
+          "look": [
+            0,
+            3.8,
+            0
+          ],
+          "endLook": [
+            0,
+            5,
+            0
+          ],
+          "fov": 44,
+          "settle": 1,
+          "from": [
+            3,
+            1,
+            10
+          ]
+        },
+        "light": {
+          "sky": "#62cade",
+          "horizon": "#fff5da",
+          "key": "#fff2cb",
+          "strength": 2,
+          "sweep": [
+            -4,
+            -4
+          ]
+        },
+        "actors": [
+          {
+            "ref": "me",
+            "to": [
+              -0.86,
+              3,
+              0
+            ],
+            "turn": 1.57,
+            "endTurn": 1.57,
+            "startGesture": 1,
+            "gesture": 1,
+            "from": [
+              -0.86,
+              0.3,
+              0
+            ]
+          },
+          {
+            "ref": "be",
+            "to": [
+              0.86,
+              8,
+              0
+            ],
+            "turn": -1.57,
+            "endTurn": -1.57,
+            "startGesture": 1,
+            "gesture": 1,
+            "from": [
+              0.86,
+              6.5,
+              0
+            ]
+          },
+          {
+            "ref": "neo",
+            "to": [
+              -0.24,
+              0.51,
+              0
+            ],
+            "turn": -1.57,
+            "endTurn": -1.57,
+            "startGesture": 1,
+            "gesture": 1,
+            "from": [
+              -0.24,
+              0.51,
+              0
+            ]
+          },
+          {
+            "ref": "nho",
+            "to": [
+              0.425,
+              0.36,
+              0
+            ],
+            "turn": -1.57,
+            "endTurn": -1.57,
+            "startGesture": 1,
+            "gesture": 1,
+            "from": [
+              0.425,
+              0.36,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "cues": [
+          {
+            "ref": "me",
+            "start": 0,
+            "stop": 72,
+            "task": "Đuổi",
+            "visible": "Mẹ bay lên từ cầu"
+          }
+        ],
+        "sound": "F4 Mẹ lên với con đây!"
+      },
+      {
+        "id": "wind",
+        "frames": 54,
+        "beat": "Vượt mái",
+        "intent": "Vượt mái",
+        "action": "Mẹ băng qua mái ngói",
+        "entry": "Mẹ bay lên từ cầu",
+        "exit": "Mẹ băng qua mái ngói",
+        "cut": "Cắt theo Mẹ băng qua mái ngói",
+        "overlap": 0,
+        "camera": {
+          "to": [
+            1,
+            7,
+            5
+          ],
+          "look": [
+            -0.8,
+            4,
+            0
+          ],
+          "endLook": [
+            -0.8,
+            8,
+            0
+          ],
+          "fov": 35,
+          "settle": 1,
+          "from": [
+            -3,
+            3,
+            6
+          ]
+        },
+        "light": {
+          "sky": "#62cade",
+          "horizon": "#fff5da",
+          "key": "#fff2cb",
+          "strength": 2,
+          "sweep": [
+            -4,
+            -4
+          ]
+        },
+        "actors": [
+          {
+            "ref": "me",
+            "to": [
+              -0.86,
+              7,
+              0
+            ],
+            "turn": 1.57,
+            "endTurn": 1.57,
+            "startGesture": 1,
+            "gesture": 1,
+            "from": [
+              -0.86,
+              3,
+              0
+            ]
+          },
+          {
+            "ref": "be",
+            "to": [
+              0.86,
+              10,
+              0
+            ],
+            "turn": -1.57,
+            "endTurn": -1.57,
+            "startGesture": 1,
+            "gesture": 1,
+            "from": [
+              0.86,
+              8,
+              0
+            ]
+          },
+          {
+            "ref": "neo",
+            "to": [
+              -0.24,
+              0.51,
+              0
+            ],
+            "turn": -1.57,
+            "endTurn": -1.57,
+            "startGesture": 1,
+            "gesture": 1,
+            "from": [
+              -0.24,
+              0.51,
+              0
+            ]
+          },
+          {
+            "ref": "nho",
+            "to": [
+              0.425,
+              0.36,
+              0
+            ],
+            "turn": -1.57,
+            "endTurn": -1.57,
+            "startGesture": 1,
+            "gesture": 1,
+            "from": [
+              0.425,
+              0.36,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "cues": [
+          {
+            "ref": "me",
+            "start": 0,
+            "stop": 54,
+            "task": "Vượt mái",
+            "visible": "Mẹ băng qua mái ngói"
+          }
+        ],
+        "sound": "Gió và tiếng ngân"
+      },
+      {
+        "id": "race",
+        "frames": 36,
+        "beat": "Bứt tốc",
+        "intent": "Bứt tốc",
+        "action": "Hai tay gần lại",
+        "entry": "Mẹ băng qua mái ngói",
+        "exit": "Hai tay gần lại",
+        "cut": "Cắt theo Hai tay gần lại",
+        "overlap": 0,
+        "camera": {
+          "to": [
+            2,
+            13,
+            6
+          ],
+          "look": [
+            0,
+            9,
+            0
+          ],
+          "endLook": [
+            0,
+            14,
+            0
+          ],
+          "fov": 43,
+          "settle": 1,
+          "from": [
+            0,
+            8,
+            7
+          ]
+        },
+        "light": {
+          "sky": "#62cade",
+          "horizon": "#fff5da",
+          "key": "#fff2cb",
+          "strength": 2,
+          "sweep": [
+            -4,
+            -4
+          ]
+        },
+        "actors": [
+          {
+            "ref": "me",
+            "to": [
+              -0.86,
+              12,
+              0
+            ],
+            "turn": 1.57,
+            "endTurn": 1.57,
+            "startGesture": 1,
+            "gesture": 1,
+            "from": [
+              -0.86,
+              7,
+              0
+            ]
+          },
+          {
+            "ref": "be",
+            "to": [
+              0.86,
+              14,
+              0
+            ],
+            "turn": -1.57,
+            "endTurn": -1.57,
+            "startGesture": 1,
+            "gesture": 1,
+            "from": [
+              0.86,
+              10,
+              0
+            ]
+          },
+          {
+            "ref": "neo",
+            "to": [
+              -0.24,
+              0.51,
+              0
+            ],
+            "turn": -1.57,
+            "endTurn": -1.57,
+            "startGesture": 1,
+            "gesture": 1,
+            "from": [
+              -0.24,
+              0.51,
+              0
+            ]
+          },
+          {
+            "ref": "nho",
+            "to": [
+              0.425,
+              0.36,
+              0
+            ],
+            "turn": -1.57,
+            "endTurn": -1.57,
+            "startGesture": 1,
+            "gesture": 1,
+            "from": [
+              0.425,
+              0.36,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "cues": [
+          {
+            "ref": "me",
+            "start": 0,
+            "stop": 36,
+            "task": "Bứt tốc",
+            "visible": "Hai tay gần lại"
+          }
+        ],
+        "sound": "Gió và tiếng ngân"
+      },
+      {
+        "id": "sky",
+        "frames": 54,
+        "beat": "Qua tầng mây",
+        "intent": "Qua tầng mây",
+        "action": "Mẹ gần chạm tới con",
+        "entry": "Hai tay gần lại",
+        "exit": "Mẹ gần chạm tới con",
+        "cut": "Cắt theo Mẹ gần chạm tới con",
+        "overlap": 0,
+        "camera": {
+          "to": [
+            -1,
+            20,
+            5
+          ],
+          "look": [
+            0,
+            14,
+            0
+          ],
+          "endLook": [
+            0,
+            20.2,
+            0
+          ],
+          "fov": 42,
+          "settle": 1,
+          "from": [
+            4,
+            13,
+            8
+          ]
+        },
+        "light": {
+          "sky": "#62cade",
+          "horizon": "#fff5da",
+          "key": "#fff2cb",
+          "strength": 2,
+          "sweep": [
+            -4,
+            -4
+          ]
+        },
+        "actors": [
+          {
+            "ref": "me",
+            "to": [
+              -0.86,
+              19,
+              0
+            ],
+            "turn": 1.57,
+            "endTurn": 1.57,
+            "startGesture": 1,
+            "gesture": 1,
+            "from": [
+              -0.86,
+              12,
+              0
+            ]
+          },
+          {
+            "ref": "be",
+            "to": [
+              0.86,
+              20,
+              0
+            ],
+            "turn": -1.57,
+            "endTurn": -1.57,
+            "startGesture": 1,
+            "gesture": 1,
+            "from": [
+              0.86,
+              14,
+              0
+            ]
+          },
+          {
+            "ref": "neo",
+            "to": [
+              -0.24,
+              0.51,
+              0
+            ],
+            "turn": -1.57,
+            "endTurn": -1.57,
+            "startGesture": 1,
+            "gesture": 1,
+            "from": [
+              -0.24,
+              0.51,
+              0
+            ]
+          },
+          {
+            "ref": "nho",
+            "to": [
+              0.425,
+              0.36,
+              0
+            ],
+            "turn": -1.57,
+            "endTurn": -1.57,
+            "startGesture": 1,
+            "gesture": 1,
+            "from": [
+              0.425,
+              0.36,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "cues": [
+          {
+            "ref": "me",
+            "start": 0,
+            "stop": 54,
+            "task": "Qua tầng mây",
+            "visible": "Mẹ gần chạm tới con"
+          }
+        ],
+        "sound": "Gió và tiếng ngân"
+      },
+      {
+        "id": "pause",
+        "frames": 108,
+        "beat": "Nín thở",
+        "intent": "Nín thở",
+        "action": "Hai người lơ lửng trên làng chài",
+        "entry": "Mẹ gần chạm tới con",
+        "exit": "Hai người lơ lửng trên làng chài",
+        "cut": "Cắt theo Hai người lơ lửng trên làng chài",
+        "overlap": 0,
+        "camera": {
+          "to": [
+            1,
+            27,
+            13
+          ],
+          "look": [
+            0,
+            20.5,
+            0
+          ],
+          "endLook": [
+            0,
+            27.4,
+            0
+          ],
+          "fov": 36,
+          "settle": 1,
+          "from": [
+            -1,
+            20,
+            7
+          ]
+        },
+        "light": {
+          "sky": "#62cade",
+          "horizon": "#fff5da",
+          "key": "#fff2cb",
+          "strength": 2,
+          "sweep": [
+            -4,
+            -4
+          ]
+        },
+        "actors": [
+          {
+            "ref": "me",
+            "to": [
+              -0.86,
+              26,
+              0
+            ],
+            "turn": 1.57,
+            "endTurn": 1.57,
+            "startGesture": 1,
+            "gesture": 1,
+            "from": [
+              -0.86,
+              19,
+              0
+            ]
+          },
+          {
+            "ref": "be",
+            "to": [
+              0.86,
+              26.8,
+              0
+            ],
+            "turn": -1.57,
+            "endTurn": -1.57,
+            "startGesture": 1,
+            "gesture": 1,
+            "from": [
+              0.86,
+              20,
+              0
+            ]
+          },
+          {
+            "ref": "neo",
+            "to": [
+              -0.24,
+              0.51,
+              0
+            ],
+            "turn": -1.57,
+            "endTurn": -1.57,
+            "startGesture": 1,
+            "gesture": 1,
+            "from": [
+              -0.24,
+              0.51,
+              0
+            ]
+          },
+          {
+            "ref": "nho",
+            "to": [
+              0.425,
+              0.36,
+              0
+            ],
+            "turn": -1.57,
+            "endTurn": -1.57,
+            "startGesture": 1,
+            "gesture": 1,
+            "from": [
+              0.425,
+              0.36,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "cues": [
+          {
+            "ref": "me",
+            "start": 0,
+            "stop": 108,
+            "task": "Nín thở",
+            "visible": "Hai người lơ lửng trên làng chài"
+          }
+        ],
+        "sound": "Lặng"
+      },
+      {
+        "id": "title",
+        "frames": 108,
+        "beat": "Tựa phim",
+        "intent": "Tựa phim",
+        "action": "Hai bóng người trôi dưới tựa",
+        "entry": "Hai người lơ lửng trên làng chài",
+        "exit": "Hai bóng người trôi dưới tựa",
+        "cut": "Cắt theo Hai bóng người trôi dưới tựa",
+        "overlap": 0,
+        "camera": {
+          "to": [
+            1,
+            36,
+            22
+          ],
+          "look": [
+            0,
+            27.4,
+            0
+          ],
+          "endLook": [
+            0,
+            39,
+            0
+          ],
+          "fov": 36,
+          "settle": 1,
+          "from": [
+            1,
+            27,
+            13
+          ]
+        },
+        "light": {
+          "sky": "#62cade",
+          "horizon": "#fff5da",
+          "key": "#fff2cb",
+          "strength": 2,
+          "sweep": [
+            -4,
+            -4
+          ]
+        },
+        "actors": [
+          {
+            "ref": "me",
+            "to": [
+              -0.86,
+              34,
+              0
+            ],
+            "turn": 1.57,
+            "endTurn": 1.57,
+            "startGesture": 1,
+            "gesture": 1,
+            "from": [
+              -0.86,
+              26,
+              0
+            ]
+          },
+          {
+            "ref": "be",
+            "to": [
+              0.86,
+              34.8,
+              0
+            ],
+            "turn": -1.57,
+            "endTurn": -1.57,
+            "startGesture": 1,
+            "gesture": 1,
+            "from": [
+              0.86,
+              26.8,
+              0
+            ]
+          },
+          {
+            "ref": "neo",
+            "to": [
+              -0.24,
+              0.51,
+              0
+            ],
+            "turn": -1.57,
+            "endTurn": -1.57,
+            "startGesture": 1,
+            "gesture": 1,
+            "from": [
+              -0.24,
+              0.51,
+              0
+            ]
+          },
+          {
+            "ref": "nho",
+            "to": [
+              0.425,
+              0.36,
+              0
+            ],
+            "turn": -1.57,
+            "endTurn": -1.57,
+            "startGesture": 1,
+            "gesture": 1,
+            "from": [
+              0.425,
+              0.36,
+              0
+            ]
+          }
+        ],
+        "titles": [
+          {
+            "copy": "RƠI LÊN",
+            "start": 4,
+            "stop": 108,
+            "at": [
+              0.5,
+              0.28
+            ],
+            "size": 0.145,
+            "ink": "#162640",
+            "fade": 12,
+            "font": "serif",
+            "tracking": 0.18
+          }
+        ],
+        "cues": [
+          {
+            "ref": "me",
+            "start": 0,
+            "stop": 108,
+            "task": "Tựa phim",
+            "visible": "Hai bóng người trôi dưới tựa"
+          }
+        ],
+        "sound": "Gió và tiếng ngân"
+      },
+      {
+        "id": "sting",
+        "frames": 72,
+        "beat": "Tiếng gọi",
+        "intent": "Tiếng gọi",
+        "action": "Bé ngước lên trời",
+        "entry": "Hai bóng người trôi dưới tựa",
+        "exit": "Bé ngước lên trời",
+        "cut": "Cắt theo Bé ngước lên trời",
+        "overlap": 0,
+        "camera": {
+          "to": [
+            0.1,
+            38.6,
+            1.55
+          ],
+          "look": [
+            0.8,
+            35.7,
+            0
+          ],
+          "endLook": [
+            0.8,
+            38.96,
+            0
+          ],
+          "fov": 32,
+          "settle": 1,
+          "from": [
+            0,
+            35.4,
+            2
+          ]
+        },
+        "light": {
+          "sky": "#62cade",
+          "horizon": "#fff5da",
+          "key": "#fff2cb",
+          "strength": 2,
+          "sweep": [
+            -4,
+            -4
+          ]
+        },
+        "actors": [
+          {
+            "ref": "me",
+            "to": [
+              -0.86,
+              37,
+              0
+            ],
+            "turn": 1.57,
+            "endTurn": 1.57,
+            "startGesture": 1,
+            "gesture": 1,
+            "from": [
+              -0.86,
+              34,
+              0
+            ]
+          },
+          {
+            "ref": "be",
+            "to": [
+              0.86,
+              38,
+              0
+            ],
+            "turn": -1.57,
+            "endTurn": -1.57,
+            "startGesture": 1,
+            "gesture": 1,
+            "from": [
+              0.86,
+              34.8,
+              0
+            ]
+          },
+          {
+            "ref": "neo",
+            "to": [
+              -0.24,
+              0.51,
+              0
+            ],
+            "turn": -1.57,
+            "endTurn": -1.57,
+            "startGesture": 1,
+            "gesture": 1,
+            "from": [
+              -0.24,
+              0.51,
+              0
+            ]
+          },
+          {
+            "ref": "nho",
+            "to": [
+              0.425,
+              0.36,
+              0
+            ],
+            "turn": -1.57,
+            "endTurn": -1.57,
+            "startGesture": 1,
+            "gesture": 1,
+            "from": [
+              0.425,
+              0.36,
+              0
+            ]
+          }
+        ],
+        "titles": [],
+        "cues": [
+          {
+            "ref": "me",
+            "start": 0,
+            "stop": 72,
+            "task": "Tiếng gọi",
+            "visible": "Bé ngước lên trời"
+          }
+        ],
+        "sound": "F4 Mẹ ơi, còn biển thì sao?"
+      }
+    ]
+  },
+  "events": {
+    "rain": {
+      "shot": "rain"
+    },
+    "rainVo": {
+      "after": "rain",
+      "frame": 4
+    },
+    "rule": {
+      "shot": "rule"
+    },
+    "ruleVo": {
+      "after": "rule",
+      "frame": 4
+    },
+    "itch": {
+      "shot": "itch"
+    },
+    "itchVo": {
+      "after": "itch",
+      "frame": 4
+    },
+    "slip": {
+      "shot": "slip"
+    },
+    "lift": {
+      "shot": "lift"
+    },
+    "liftVo": {
+      "after": "lift",
+      "frame": 4
+    },
+    "watch": {
+      "shot": "watch"
+    },
+    "watchVo": {
+      "after": "watch",
+      "frame": 4
+    },
+    "resolve": {
+      "shot": "resolve"
+    },
+    "turn": {
+      "shot": "turn"
+    },
+    "rise": {
+      "shot": "rise"
+    },
+    "riseVo": {
+      "after": "rise",
+      "frame": 4
+    },
+    "wind": {
+      "shot": "wind"
+    },
+    "race": {
+      "shot": "race"
+    },
+    "sky": {
+      "shot": "sky"
+    },
+    "pause": {
+      "shot": "pause"
+    },
+    "title": {
+      "shot": "title"
+    },
+    "sting": {
+      "shot": "sting"
+    },
+    "stingVo": {
+      "after": "sting",
+      "frame": 4
+    }
+  },
+  "markers": {
+    "rain": "Mưa ngược",
+    "rule": "Lời dặn",
+    "itch": "Phân tâm",
+    "slip": "Hụt tay",
+    "lift": "Rời đất",
+    "watch": "Ngẩng đầu",
+    "resolve": "Chọn",
+    "turn": "Buông",
+    "rise": "Đuổi",
+    "wind": "Vượt mái",
+    "race": "Bứt tốc",
+    "sky": "Qua tầng mây",
+    "pause": "Nín thở",
+    "title": "Tựa phim",
+    "sting": "Tiếng gọi"
+  },
+  "lines": [
+    {
+      "at": "rainVo",
+      "speaker": "con",
+      "text": "Mẹ ơi, sao mưa lại rơi lên?",
+      "frames": 84,
+      "offscreen": true
+    },
+    {
+      "at": "ruleVo",
+      "speaker": "ma",
+      "text": "Con nhớ giữ chặt quả cân nhé.",
+      "frames": 84,
+      "offscreen": true
+    },
+    {
+      "at": "itchVo",
+      "speaker": "con",
+      "text": "Nhưng mà, con ngứa mũi.",
+      "frames": 66,
+      "offscreen": true
+    },
+    {
+      "at": "liftVo",
+      "speaker": "con",
+      "text": "Mẹ ơi!",
+      "frames": 84,
+      "offscreen": true
+    },
+    {
+      "at": "watchVo",
+      "speaker": "ma",
+      "text": "Nhìn mẹ này!",
+      "frames": 66,
+      "offscreen": true
+    },
+    {
+      "at": "riseVo",
+      "speaker": "ma",
+      "text": "Mẹ lên với con đây!",
+      "frames": 66,
+      "offscreen": true
+    },
+    {
+      "at": "stingVo",
+      "speaker": "con",
+      "text": "Mẹ ơi, còn biển thì sao?",
+      "frames": 66,
+      "offscreen": true
+    }
+  ],
+  "audio": [
+    {
+      "at": "rain",
+      "type": "room",
+      "hz": 60,
+      "gain": 0.08,
+      "seconds": 44,
+      "offset": 0
+    },
+    {
+      "at": "rain",
+      "type": "drone",
+      "hz": 147,
+      "gain": 0.07,
+      "seconds": 14,
+      "offset": 0
+    },
+    {
+      "at": "rain",
+      "type": "note",
+      "hz": 587,
+      "gain": 0.17,
+      "seconds": 2,
+      "offset": 0
+    },
+    {
+      "at": "rain",
+      "type": "note",
+      "hz": 880.5,
+      "gain": 0.08,
+      "seconds": 1.6,
+      "offset": 7
+    },
+    {
+      "at": "rule",
+      "type": "note",
+      "hz": 440,
+      "gain": 0.17,
+      "seconds": 2,
+      "offset": 0
+    },
+    {
+      "at": "rule",
+      "type": "note",
+      "hz": 660,
+      "gain": 0.08,
+      "seconds": 1.6,
+      "offset": 7
+    },
+    {
+      "at": "itch",
+      "type": "note",
+      "hz": 659,
+      "gain": 0.17,
+      "seconds": 2,
+      "offset": 0
+    },
+    {
+      "at": "itch",
+      "type": "note",
+      "hz": 988.5,
+      "gain": 0.08,
+      "seconds": 1.6,
+      "offset": 7
+    },
+    {
+      "at": "slip",
+      "type": "note",
+      "hz": 880,
+      "gain": 0.17,
+      "seconds": 2,
+      "offset": 0
+    },
+    {
+      "at": "slip",
+      "type": "note",
+      "hz": 1320,
+      "gain": 0.08,
+      "seconds": 1.6,
+      "offset": 7
+    },
+    {
+      "at": "lift",
+      "type": "note",
+      "hz": 294,
+      "gain": 0.17,
+      "seconds": 2,
+      "offset": 0
+    },
+    {
+      "at": "lift",
+      "type": "note",
+      "hz": 441,
+      "gain": 0.08,
+      "seconds": 1.6,
+      "offset": 7
+    },
+    {
+      "at": "watch",
+      "type": "note",
+      "hz": 392,
+      "gain": 0.17,
+      "seconds": 2,
+      "offset": 0
+    },
+    {
+      "at": "watch",
+      "type": "note",
+      "hz": 588,
+      "gain": 0.08,
+      "seconds": 1.6,
+      "offset": 7
+    },
+    {
+      "at": "resolve",
+      "type": "note",
+      "hz": 440,
+      "gain": 0.17,
+      "seconds": 2,
+      "offset": 0
+    },
+    {
+      "at": "resolve",
+      "type": "note",
+      "hz": 660,
+      "gain": 0.08,
+      "seconds": 1.6,
+      "offset": 7
+    },
+    {
+      "at": "turn",
+      "type": "note",
+      "hz": 880,
+      "gain": 0.17,
+      "seconds": 2,
+      "offset": 0
+    },
+    {
+      "at": "turn",
+      "type": "note",
+      "hz": 1320,
+      "gain": 0.08,
+      "seconds": 1.6,
+      "offset": 7
+    },
+    {
+      "at": "rise",
+      "type": "note",
+      "hz": 147,
+      "gain": 0.17,
+      "seconds": 2,
+      "offset": 0
+    },
+    {
+      "at": "rise",
+      "type": "note",
+      "hz": 220.5,
+      "gain": 0.08,
+      "seconds": 1.6,
+      "offset": 7
+    },
+    {
+      "at": "wind",
+      "type": "note",
+      "hz": 196,
+      "gain": 0.17,
+      "seconds": 2,
+      "offset": 0
+    },
+    {
+      "at": "wind",
+      "type": "note",
+      "hz": 294,
+      "gain": 0.08,
+      "seconds": 1.6,
+      "offset": 7
+    },
+    {
+      "at": "race",
+      "type": "note",
+      "hz": 220,
+      "gain": 0.17,
+      "seconds": 2,
+      "offset": 0
+    },
+    {
+      "at": "race",
+      "type": "note",
+      "hz": 330,
+      "gain": 0.08,
+      "seconds": 1.6,
+      "offset": 7
+    },
+    {
+      "at": "sky",
+      "type": "note",
+      "hz": 294,
+      "gain": 0.17,
+      "seconds": 2,
+      "offset": 0
+    },
+    {
+      "at": "sky",
+      "type": "note",
+      "hz": 441,
+      "gain": 0.08,
+      "seconds": 1.6,
+      "offset": 7
+    },
+    {
+      "at": "title",
+      "type": "note",
+      "hz": 440,
+      "gain": 0.17,
+      "seconds": 2,
+      "offset": 0
+    },
+    {
+      "at": "title",
+      "type": "note",
+      "hz": 660,
+      "gain": 0.08,
+      "seconds": 1.6,
+      "offset": 7
+    },
+    {
+      "at": "sting",
+      "type": "note",
+      "hz": 587,
+      "gain": 0.17,
+      "seconds": 2,
+      "offset": 0
+    },
+    {
+      "at": "sting",
+      "type": "note",
+      "hz": 880.5,
+      "gain": 0.08,
+      "seconds": 1.6,
+      "offset": 7
+    },
+    {
+      "at": "slip",
+      "type": "kick",
+      "hz": 70,
+      "gain": 0.39,
+      "seconds": 0.6,
+      "offset": 12
+    },
+    {
+      "at": "turn",
+      "type": "kick",
+      "hz": 70,
+      "gain": 0.39,
+      "seconds": 0.6,
+      "offset": 12
+    },
+    {
+      "at": "title",
+      "type": "kick",
+      "hz": 70,
+      "gain": 0.39,
+      "seconds": 0.6,
+      "offset": 12
+    },
+    {
+      "at": "slip",
+      "type": "drone",
+      "hz": 73,
+      "gain": 0.14,
+      "seconds": 18,
+      "offset": 0
+    },
+    {
+      "at": "turn",
+      "type": "riser",
+      "hz": 60,
+      "gain": 0.19,
+      "seconds": 15,
+      "offset": 0
+    },
+    {
+      "at": "rise",
+      "type": "kick",
+      "hz": 85,
+      "gain": 0.23,
+      "seconds": 0.3,
+      "offset": 0
+    },
+    {
+      "at": "rise",
+      "type": "kick",
+      "hz": 85,
+      "gain": 0.23,
+      "seconds": 0.3,
+      "offset": 11
+    },
+    {
+      "at": "rise",
+      "type": "kick",
+      "hz": 85,
+      "gain": 0.23,
+      "seconds": 0.3,
+      "offset": 22
+    },
+    {
+      "at": "rise",
+      "type": "kick",
+      "hz": 85,
+      "gain": 0.23,
+      "seconds": 0.3,
+      "offset": 33
+    },
+    {
+      "at": "rise",
+      "type": "kick",
+      "hz": 85,
+      "gain": 0.23,
+      "seconds": 0.3,
+      "offset": 44
+    },
+    {
+      "at": "rise",
+      "type": "kick",
+      "hz": 85,
+      "gain": 0.23,
+      "seconds": 0.3,
+      "offset": 55
+    },
+    {
+      "at": "rise",
+      "type": "kick",
+      "hz": 85,
+      "gain": 0.23,
+      "seconds": 0.3,
+      "offset": 66
+    },
+    {
+      "at": "rise",
+      "type": "kick",
+      "hz": 85,
+      "gain": 0.23,
+      "seconds": 0.3,
+      "offset": 77
+    },
+    {
+      "at": "rise",
+      "type": "kick",
+      "hz": 85,
+      "gain": 0.23,
+      "seconds": 0.3,
+      "offset": 88
+    },
+    {
+      "at": "rise",
+      "type": "kick",
+      "hz": 85,
+      "gain": 0.23,
+      "seconds": 0.3,
+      "offset": 99
+    },
+    {
+      "at": "rise",
+      "type": "kick",
+      "hz": 85,
+      "gain": 0.23,
+      "seconds": 0.3,
+      "offset": 110
+    },
+    {
+      "at": "rise",
+      "type": "kick",
+      "hz": 85,
+      "gain": 0.23,
+      "seconds": 0.3,
+      "offset": 121
+    },
+    {
+      "at": "rise",
+      "type": "kick",
+      "hz": 85,
+      "gain": 0.23,
+      "seconds": 0.3,
+      "offset": 132
+    },
+    {
+      "at": "rise",
+      "type": "kick",
+      "hz": 85,
+      "gain": 0.23,
+      "seconds": 0.3,
+      "offset": 143
+    },
+    {
+      "at": "rise",
+      "type": "kick",
+      "hz": 85,
+      "gain": 0.23,
+      "seconds": 0.3,
+      "offset": 154
+    },
+    {
+      "at": "rise",
+      "type": "kick",
+      "hz": 85,
+      "gain": 0.23,
+      "seconds": 0.3,
+      "offset": 165
+    },
+    {
+      "at": "rise",
+      "type": "kick",
+      "hz": 85,
+      "gain": 0.23,
+      "seconds": 0.3,
+      "offset": 176
+    },
+    {
+      "at": "rise",
+      "type": "kick",
+      "hz": 85,
+      "gain": 0.23,
+      "seconds": 0.3,
+      "offset": 187
+    },
+    {
+      "at": "title",
+      "type": "drone",
+      "hz": 147,
+      "gain": 0.14,
+      "seconds": 6,
+      "offset": 0
+    }
+  ],
+  "overlays": [],
+  "scene": {
+    "id": "custom",
+    "api": 1,
+    "module": "scene.mjs",
+    "params": {}
+  },
+  "voices": {
+    "con": {
+      "name": "Linh",
+      "pitch": 1.15,
+      "rate": 166
+    },
+    "ma": {
+      "name": "Linh",
+      "pitch": 0.94,
+      "rate": 160
+    }
+  },
+  "subtitles": false
+}

@@ -1,0 +1,393 @@
+{
+  "version": 1,
+  "locale": "vi",
+  "id": "soir",
+  "title": "SOIR  /  Eau de parfum",
+  "profile": "product-commercial",
+  "brief": "15 giây, dọc 9:16. Từ tò mò đến tĩnh lặng. Một vệt sáng tìm thấy chai nước hoa trên đá.",
+  "audience": "Người yêu hương ấm và thiết kế tối giản",
+  "message": "SOIR gợi khoảnh khắc cuối ngày.",
+  "response": "Nhớ tên SOIR",
+  "platform": "Vertical review",
+  "claims": [],
+  "assumptions": [
+    "Tên và nhãn hư cấu. Bản dựng im lặng, vật liệu và ánh sáng mô phỏng."
+  ],
+  "missing": [],
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "total": 360,
+  "direction": {
+    "status": "delegated",
+    "owner": "Creative lead · example",
+    "concept": "Vệt nắng cuối ngày. Một đường sáng dẫn mắt từ mép kính đến tên chai.",
+    "alternatives": [
+      "Loại phương án xoay tròn vì sẽ mất hướng nhãn."
+    ],
+    "arc": "Tò mò → nhận ra → thở chậm → ghi nhớ",
+    "look": "Mận sẫm, hổ phách, kem. Đường thẳng đứng. Máy chậm dần."
+  },
+  "details": {
+    "silhouette": "Chai chữ nhật, cổ thấp, nắp đen",
+    "reveal": "S02 mở sáng trên nhãn trắng",
+    "hold": "S04 giữ 72 frame"
+  },
+  "assets": [
+    {
+      "id": "flacon",
+      "kind": "bottle",
+      "color": "#ba581d",
+      "mark": "SOIR",
+      "locks": [
+        "rectangular clear glass",
+        "black fluted cap",
+        "white label"
+      ],
+      "prompt": "Isolated hero pack reference, rectangular clear glass eau de parfum bottle, softly bevelled thick base, pale amber liquid, short black fluted cap above a brushed champagne collar, centered matte white label with blank face for SOIR and EAU DE PARFUM lettering in post. Frontal view, portrait 9:16, tall white strip reflection on camera left, fine amber rim on right, quiet plum sweep. Preserve proportions and a clean silhouette. Exclude props, text, watermarks and extra bottles.",
+      "descriptor": "EAU DE PARFUM",
+      "role": "Dáng chai, nắp và vùng nhãn. Ghép chữ riêng"
+    },
+    {
+      "id": "basalt",
+      "kind": "slab",
+      "color": "#282126",
+      "locks": [
+        "black basalt"
+      ],
+      "prompt": "Empty vertical 9:16 studio plate for a luxury fragrance. Broad rough black basalt plinth with a level top at the lower quarter, charcoal surface, fine mineral flecks. Deep plum shadow at upper left opens to a soft apricot pool at camera right. Soft light from upper left. Keep the middle clear for compositing, shadow space beneath the pack and headroom for the title. No product, text, plants or people.",
+      "role": "Chất liệu mặt đỡ. Giữ nguyên dáng chai"
+    }
+  ],
+  "shots": [
+    {
+      "id": "S01",
+      "beat": "Dấu vết",
+      "intent": "Giấu tên",
+      "action": "Trượt qua cạnh kính, ánh sáng đi sang phải",
+      "cut": "Cắt khi phản xạ gần giữa chai",
+      "entry": "Cạnh kính trong ánh sáng yếu",
+      "exit": "sáng đang quét",
+      "frames": 72,
+      "overlap": 0,
+      "camera": {
+        "from": [
+          -1.6,
+          1.7,
+          2.65
+        ],
+        "to": [
+          -0.88,
+          1.65,
+          2.52
+        ],
+        "look": [
+          -0.69,
+          1.66,
+          0
+        ],
+        "endLook": [
+          -0.48,
+          1.87,
+          0
+        ],
+        "fov": 24,
+        "settle": 0.87
+      },
+      "light": {
+        "sky": "#1b101c",
+        "horizon": "#ffb66f",
+        "key": "#ffe4ba",
+        "strength": 0.48,
+        "sweep": [
+          -1.4,
+          -0.31
+        ]
+      },
+      "actors": [
+        {
+          "ref": "flacon",
+          "from": [
+            0,
+            0,
+            0
+          ],
+          "to": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "ref": "basalt",
+          "from": [
+            0,
+            0,
+            0
+          ],
+          "to": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "titles": [],
+      "sound": "Im lặng"
+    },
+    {
+      "id": "S02",
+      "beat": "Lộ diện",
+      "intent": "Cho thấy tên và nắp",
+      "action": "Tiến gần, vệt sáng lướt qua nhãn rồi dừng",
+      "cut": "Mở rộng sau khi máy dừng",
+      "entry": "sáng đang quét",
+      "exit": "nhãn chính diện",
+      "frames": 96,
+      "overlap": 0,
+      "camera": {
+        "from": [
+          -1.16,
+          1.65,
+          6.15
+        ],
+        "to": [
+          -0.68,
+          1.42,
+          5.25
+        ],
+        "look": [
+          0,
+          1.5,
+          0
+        ],
+        "endLook": [
+          0,
+          1.37,
+          0
+        ],
+        "fov": 35,
+        "settle": 0.87
+      },
+      "light": {
+        "sky": "#1b101c",
+        "horizon": "#ffb66f",
+        "key": "#ffe4ba",
+        "strength": 1,
+        "sweep": [
+          -0.31,
+          1.35
+        ]
+      },
+      "actors": [
+        {
+          "ref": "flacon",
+          "from": [
+            0,
+            0,
+            0
+          ],
+          "to": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "ref": "basalt",
+          "from": [
+            0,
+            0,
+            0
+          ],
+          "to": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "titles": [],
+      "sound": "Im lặng"
+    },
+    {
+      "id": "S03",
+      "beat": "Khoảng thở",
+      "intent": "Cho thấy mặt đá",
+      "action": "Lùi ra, dịch về trục giữa, hãm dần",
+      "cut": "Giữ vị trí chai khi lên chữ",
+      "entry": "nhãn chính diện",
+      "exit": "chai tĩnh",
+      "frames": 120,
+      "overlap": 0,
+      "camera": {
+        "from": [
+          -0.68,
+          1.42,
+          5.25
+        ],
+        "to": [
+          0,
+          1.82,
+          7.8
+        ],
+        "look": [
+          0,
+          1.37,
+          0
+        ],
+        "endLook": [
+          0,
+          1.77,
+          0
+        ],
+        "fov": 35,
+        "settle": 0.87
+      },
+      "light": {
+        "sky": "#1b101c",
+        "horizon": "#ffb66f",
+        "key": "#ffe4ba",
+        "strength": 1,
+        "sweep": [
+          1.35,
+          1.55
+        ]
+      },
+      "actors": [
+        {
+          "ref": "flacon",
+          "from": [
+            0,
+            0,
+            0
+          ],
+          "to": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "ref": "basalt",
+          "from": [
+            0,
+            0,
+            0
+          ],
+          "to": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "titles": [],
+      "sound": "Im lặng"
+    },
+    {
+      "id": "S04",
+      "beat": "Ghi nhớ",
+      "intent": "Một tên duy nhất",
+      "action": "Giữ máy và cho chữ hiện dần",
+      "cut": "Hết phim trên khung tĩnh",
+      "entry": "chai tĩnh",
+      "exit": "hết",
+      "frames": 72,
+      "overlap": 0,
+      "camera": {
+        "from": [
+          0,
+          1.82,
+          7.8
+        ],
+        "to": [
+          0,
+          1.82,
+          7.8
+        ],
+        "look": [
+          0,
+          1.77,
+          0
+        ],
+        "endLook": [
+          0,
+          1.77,
+          0
+        ],
+        "fov": 35,
+        "settle": 0.87
+      },
+      "light": {
+        "sky": "#1b101c",
+        "horizon": "#ffb66f",
+        "key": "#ffe4ba",
+        "strength": 1,
+        "sweep": [
+          1.55,
+          1.55
+        ]
+      },
+      "actors": [
+        {
+          "ref": "flacon",
+          "from": [
+            0,
+            0,
+            0
+          ],
+          "to": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "ref": "basalt",
+          "from": [
+            0,
+            0,
+            0
+          ],
+          "to": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "titles": [
+        {
+          "copy": "SOIR",
+          "start": 0,
+          "stop": 72,
+          "at": [
+            0.5,
+            0.116
+          ],
+          "size": 0.069,
+          "ink": "#fff4df",
+          "fade": 12,
+          "font": "serif",
+          "tracking": 0.18
+        },
+        {
+          "copy": "EAU DE PARFUM",
+          "start": 8,
+          "stop": 72,
+          "at": [
+            0.5,
+            0.187
+          ],
+          "size": 0.011,
+          "ink": "#ffe0b5",
+          "fade": 12,
+          "font": "sans-serif",
+          "tracking": 0.34
+        }
+      ],
+      "sound": "Im lặng"
+    }
+  ]
+}

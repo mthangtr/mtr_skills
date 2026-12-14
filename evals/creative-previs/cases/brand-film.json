@@ -1,0 +1,656 @@
+{
+  "version": 1,
+  "id": "roundkind",
+  "title": "Roundkind • A place opens",
+  "profile": "brand-film",
+  "brief": "Create an original 8 second brand film animatic, 640x360 24fps, for a fictional cultural space. Value: belonging. Express it with a geometric motif that comes back with new meaning. You select concept, show a playable example.",
+  "audience": "People considering their first visit to a neighbourhood arts space",
+  "message": "The people at Roundkind make room for you.",
+  "response": "Recognise the open place in the flower and feel invited to join.",
+  "platform": "16:9 venue ident for silent screening",
+  "claims": [],
+  "assumptions": [
+    "Roundkind is an invented name. No external assets, footage or mark clearance supplied.",
+    "Silent edit with sound cues for a future recording."
+  ],
+  "missing": [],
+  "fps": 24,
+  "width": 640,
+  "height": 360,
+  "total": 192,
+  "direction": {
+    "status": "delegated",
+    "owner": "Previs artist per brief ‘You select concept’",
+    "concept": "A bright ring pauses at the edge of a closed rosette. The group remakes its own shape to leave a place for it. The bright ring joins and the whole flower becomes the venue’s mark.",
+    "alternatives": [
+      "A welcome mat made from tiled squares could unroll beneath a newcomer. It fits the time and geometry but implies the visitor is passing through. The flower lets the audience see the group change for one person."
+    ],
+    "arc": "Hesitation → invitation → ease → recognition",
+    "look": "Front view throughout. One vermilion ring travels left to right, five warm bone rings make room against night plum with a warm diagonal wash. Matte highlights and a still camera on the final name."
+  },
+  "details": {
+    "value": "Belonging",
+    "motif": "A vermilion ring first stands alone. Its shape repeats in the group. It becomes the sixth petal of a flower.",
+    "payoff": "The complete rosette stays visible as Roundkind appears below. The visitor keeps their own colour."
+  },
+  "assets": [
+    {
+      "id": "guest",
+      "kind": "ring",
+      "color": "#ff482b",
+      "locks": [
+        "vermilion ring"
+      ],
+      "source": "Procedural vermilion ring from the skill. Keep the front face parallel to frame and size identical to the other five rings. No texture or lettering."
+    },
+    {
+      "id": "host0",
+      "kind": "ring",
+      "color": "#ffe7b9",
+      "locks": [
+        "bone ring"
+      ],
+      "source": "Procedural bone ring from the skill. Keep the front face parallel to frame and size identical to the other five rings. No texture or lettering."
+    },
+    {
+      "id": "host1",
+      "kind": "ring",
+      "color": "#ffe7b9",
+      "locks": [
+        "bone ring"
+      ],
+      "source": "Procedural bone ring from the skill. Keep the front face parallel to frame and size identical to the other five rings. No texture or lettering."
+    },
+    {
+      "id": "host2",
+      "kind": "ring",
+      "color": "#ffe7b9",
+      "locks": [
+        "bone ring"
+      ],
+      "source": "Procedural bone ring from the skill. Keep the front face parallel to frame and size identical to the other five rings. No texture or lettering."
+    },
+    {
+      "id": "host3",
+      "kind": "ring",
+      "color": "#ffe7b9",
+      "locks": [
+        "bone ring"
+      ],
+      "source": "Procedural bone ring from the skill. Keep the front face parallel to frame and size identical to the other five rings. No texture or lettering."
+    },
+    {
+      "id": "host4",
+      "kind": "ring",
+      "color": "#ffe7b9",
+      "locks": [
+        "bone ring"
+      ],
+      "source": "Procedural bone ring from the skill. Keep the front face parallel to frame and size identical to the other five rings. No texture or lettering."
+    }
+  ],
+  "shots": [
+    {
+      "id": "S01",
+      "beat": "At the edge",
+      "intent": "Feel the pause.",
+      "action": "f0–47 pull back with the visitor, finding the closed cluster on the right.",
+      "cut": "Land on the short distance that stops the visitor.",
+      "sound": "f6 a single soft wood note. No voice.",
+      "entry": "The isolated ring faces us.",
+      "exit": "Guest left at x−2.55, five petals closed to the right, front view.",
+      "frames": 48,
+      "overlap": 0,
+      "camera": {
+        "from": [
+          -3.25,
+          0,
+          3.35
+        ],
+        "to": [
+          -0.8,
+          0,
+          6.75
+        ],
+        "look": [
+          -3.25,
+          0,
+          0
+        ],
+        "endLook": [
+          -0.8,
+          0,
+          0
+        ],
+        "fov": 36,
+        "settle": 1
+      },
+      "light": {
+        "sky": "#081327",
+        "horizon": "#151b36",
+        "key": "#fff2da",
+        "strength": 1.15,
+        "sweep": [
+          -0.63,
+          -0.4
+        ]
+      },
+      "actors": [
+        {
+          "ref": "guest",
+          "from": [
+            -3.25,
+            0,
+            0
+          ],
+          "to": [
+            -2.55,
+            0,
+            0
+          ],
+          "scale": 1
+        },
+        {
+          "ref": "host0",
+          "from": [
+            -0.8120653330779922,
+            -0.59,
+            0
+          ],
+          "to": [
+            -0.8120653330779922,
+            -0.59,
+            0
+          ],
+          "scale": 1
+        },
+        {
+          "ref": "host1",
+          "from": [
+            0.3101813561502888,
+            -0.9546400533624377,
+            0
+          ],
+          "to": [
+            0.3101813561502888,
+            -0.9546400533624377,
+            0
+          ],
+          "scale": 1
+        },
+        {
+          "ref": "host2",
+          "from": [
+            1.003767953855407,
+            0,
+            0
+          ],
+          "to": [
+            1.003767953855407,
+            0,
+            0
+          ],
+          "scale": 1
+        },
+        {
+          "ref": "host3",
+          "from": [
+            0.3101813561502888,
+            0.9546400533624377,
+            0
+          ],
+          "to": [
+            0.3101813561502888,
+            0.9546400533624377,
+            0
+          ],
+          "scale": 1
+        },
+        {
+          "ref": "host4",
+          "from": [
+            -0.8120653330779922,
+            0.59,
+            0
+          ],
+          "to": [
+            -0.8120653330779922,
+            0.59,
+            0
+          ],
+          "scale": 1
+        }
+      ],
+      "titles": []
+    },
+    {
+      "id": "S02",
+      "beat": "An invitation",
+      "intent": "The group moves first.",
+      "action": "f0–35 the five petals spread, leaving a ring-sized opening on the left. The visitor waits.",
+      "cut": "Hold our bank and hand the movement to the guest.",
+      "sound": "f5–28 five small answering taps from the right.",
+      "entry": "Guest left at x−2.55, five petals closed to the right, front view.",
+      "exit": "Guest left at x−2.55, five open to receive it, front view.",
+      "frames": 36,
+      "overlap": 0,
+      "camera": {
+        "from": [
+          -0.8,
+          0,
+          6.75
+        ],
+        "to": [
+          -0.8,
+          0,
+          6.75
+        ],
+        "look": [
+          -0.8,
+          0,
+          0
+        ],
+        "endLook": [
+          -0.8,
+          0,
+          0
+        ],
+        "fov": 36,
+        "settle": 1
+      },
+      "light": {
+        "sky": "#081327",
+        "horizon": "#151b36",
+        "key": "#fff2da",
+        "strength": 1.15,
+        "sweep": [
+          -0.4,
+          -0.25
+        ]
+      },
+      "actors": [
+        {
+          "ref": "guest",
+          "from": [
+            -2.55,
+            0,
+            0
+          ],
+          "to": [
+            -2.55,
+            0,
+            0
+          ],
+          "scale": 1
+        },
+        {
+          "ref": "host0",
+          "from": [
+            -0.8120653330779922,
+            -0.59,
+            0
+          ],
+          "to": [
+            -0.5899999999999999,
+            -1.0219099764656379,
+            0
+          ],
+          "scale": 1
+        },
+        {
+          "ref": "host1",
+          "from": [
+            0.3101813561502888,
+            -0.9546400533624377,
+            0
+          ],
+          "to": [
+            0.5900000000000002,
+            -1.0219099764656376,
+            0
+          ],
+          "scale": 1
+        },
+        {
+          "ref": "host2",
+          "from": [
+            1.003767953855407,
+            0,
+            0
+          ],
+          "to": [
+            1.1800000000000002,
+            0,
+            0
+          ],
+          "scale": 1
+        },
+        {
+          "ref": "host3",
+          "from": [
+            0.3101813561502888,
+            0.9546400533624377,
+            0
+          ],
+          "to": [
+            0.5900000000000002,
+            1.0219099764656376,
+            0
+          ],
+          "scale": 1
+        },
+        {
+          "ref": "host4",
+          "from": [
+            -0.8120653330779922,
+            0.59,
+            0
+          ],
+          "to": [
+            -0.5899999999999999,
+            1.0219099764656379,
+            0
+          ],
+          "scale": 1
+        }
+      ],
+      "titles": []
+    },
+    {
+      "id": "S03",
+      "beat": "A sixth petal",
+      "intent": "The red ring belongs without losing its hue.",
+      "action": "f0–35 follow the visitor horizontally into the welcome. The other five stay put.",
+      "cut": "Complete the flower before revealing who it belongs to.",
+      "sound": "f29 answer the first note with a low octave.",
+      "entry": "Guest left at x−2.55, five open to receive it, front view.",
+      "exit": "Complete flower centred and still, guest at nine o’clock.",
+      "frames": 36,
+      "overlap": 0,
+      "camera": {
+        "from": [
+          -0.8,
+          0,
+          6.75
+        ],
+        "to": [
+          0,
+          0,
+          6.75
+        ],
+        "look": [
+          -0.8,
+          0,
+          0
+        ],
+        "endLook": [
+          0,
+          0,
+          0
+        ],
+        "fov": 36,
+        "settle": 1
+      },
+      "light": {
+        "sky": "#081327",
+        "horizon": "#151b36",
+        "key": "#fff2da",
+        "strength": 1.15,
+        "sweep": [
+          -0.25,
+          0.27
+        ]
+      },
+      "actors": [
+        {
+          "ref": "guest",
+          "from": [
+            -2.55,
+            0,
+            0
+          ],
+          "to": [
+            -1.18,
+            0,
+            0
+          ],
+          "scale": 1
+        },
+        {
+          "ref": "host0",
+          "from": [
+            -0.5899999999999999,
+            -1.0219099764656379,
+            0
+          ],
+          "to": [
+            -0.5899999999999999,
+            -1.0219099764656379,
+            0
+          ],
+          "scale": 1
+        },
+        {
+          "ref": "host1",
+          "from": [
+            0.5900000000000002,
+            -1.0219099764656376,
+            0
+          ],
+          "to": [
+            0.5900000000000002,
+            -1.0219099764656376,
+            0
+          ],
+          "scale": 1
+        },
+        {
+          "ref": "host2",
+          "from": [
+            1.1800000000000002,
+            0,
+            0
+          ],
+          "to": [
+            1.1800000000000002,
+            0,
+            0
+          ],
+          "scale": 1
+        },
+        {
+          "ref": "host3",
+          "from": [
+            0.5900000000000002,
+            1.0219099764656376,
+            0
+          ],
+          "to": [
+            0.5900000000000002,
+            1.0219099764656376,
+            0
+          ],
+          "scale": 1
+        },
+        {
+          "ref": "host4",
+          "from": [
+            -0.5899999999999999,
+            1.0219099764656379,
+            0
+          ],
+          "to": [
+            -0.5899999999999999,
+            1.0219099764656379,
+            0
+          ],
+          "scale": 1
+        }
+      ],
+      "titles": []
+    },
+    {
+      "id": "S04",
+      "beat": "Roundkind",
+      "intent": "Name the space after we see the invitation.",
+      "action": "f0–23 ease back, f18–31 the name and invitation settle underneath the mark. Hold to f71.",
+      "cut": "End with the visitor as part of the mark.",
+      "sound": "f8 let the notes ring together and fade by f66.",
+      "entry": "Complete flower centred and still, guest at nine o’clock.",
+      "exit": "The complete flower above the name.",
+      "frames": 72,
+      "overlap": 0,
+      "camera": {
+        "from": [
+          0,
+          0,
+          6.75
+        ],
+        "to": [
+          0,
+          -0.94,
+          9.83
+        ],
+        "look": [
+          0,
+          0,
+          0
+        ],
+        "endLook": [
+          0,
+          -0.94,
+          0
+        ],
+        "fov": 36,
+        "settle": 0.32
+      },
+      "light": {
+        "sky": "#081327",
+        "horizon": "#151b36",
+        "key": "#fff2da",
+        "strength": 1.15,
+        "sweep": [
+          0.27,
+          0.27
+        ]
+      },
+      "actors": [
+        {
+          "ref": "guest",
+          "from": [
+            -1.18,
+            0,
+            0
+          ],
+          "to": [
+            -1.18,
+            0,
+            0
+          ],
+          "scale": 1
+        },
+        {
+          "ref": "host0",
+          "from": [
+            -0.5899999999999999,
+            -1.0219099764656379,
+            0
+          ],
+          "to": [
+            -0.5899999999999999,
+            -1.0219099764656379,
+            0
+          ],
+          "scale": 1
+        },
+        {
+          "ref": "host1",
+          "from": [
+            0.5900000000000002,
+            -1.0219099764656376,
+            0
+          ],
+          "to": [
+            0.5900000000000002,
+            -1.0219099764656376,
+            0
+          ],
+          "scale": 1
+        },
+        {
+          "ref": "host2",
+          "from": [
+            1.1800000000000002,
+            0,
+            0
+          ],
+          "to": [
+            1.1800000000000002,
+            0,
+            0
+          ],
+          "scale": 1
+        },
+        {
+          "ref": "host3",
+          "from": [
+            0.5900000000000002,
+            1.0219099764656376,
+            0
+          ],
+          "to": [
+            0.5900000000000002,
+            1.0219099764656376,
+            0
+          ],
+          "scale": 1
+        },
+        {
+          "ref": "host4",
+          "from": [
+            -0.5899999999999999,
+            1.0219099764656379,
+            0
+          ],
+          "to": [
+            -0.5899999999999999,
+            1.0219099764656379,
+            0
+          ],
+          "scale": 1
+        }
+      ],
+      "titles": [
+        {
+          "copy": "Roundkind",
+          "start": 18,
+          "stop": 72,
+          "at": [
+            0.5,
+            0.742
+          ],
+          "size": 0.127,
+          "ink": "#ffe7b9",
+          "fade": 7,
+          "font": "serif",
+          "tracking": 0
+        },
+        {
+          "copy": "MAKE ART TOGETHER",
+          "start": 25,
+          "stop": 72,
+          "at": [
+            0.5,
+            0.868
+          ],
+          "size": 0.045,
+          "ink": "#ffe7b9",
+          "fade": 6,
+          "font": "sans-serif",
+          "tracking": 0.16
+        }
+      ]
+    }
+  ],
+  "locale": "en"
+}

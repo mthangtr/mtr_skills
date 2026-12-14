@@ -1,0 +1,36 @@
+{
+  "id": "motion-graphics",
+  "version": "1.0.0",
+  "api": 1,
+  "trigger": "Type, geometry or graphic transformations carry the message.",
+  "requires": [
+    "titles",
+    "geometry"
+  ],
+  "modules": [
+    "motion"
+  ],
+  "details": {
+    "type": "object",
+    "required": [
+      "hierarchy",
+      "rhythm",
+      "readingWindow"
+    ],
+    "properties": {
+      "hierarchy": {
+        "type": "string",
+        "minLength": 3
+      },
+      "rhythm": {
+        "type": "string",
+        "minLength": 3
+      },
+      "readingWindow": {
+        "type": "string",
+        "minLength": 3
+      }
+    },
+    "additionalProperties": false
+  }
+}
