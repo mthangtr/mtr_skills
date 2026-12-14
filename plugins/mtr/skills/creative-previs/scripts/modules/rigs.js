@@ -40,7 +40,7 @@ export function kit({ mesh, lerp, mix, ease }) {
     black = '#221c26',
     brass = '#c58a43',
     cream = '#ffe3b2'
-  function portrait(scene, a, k = 0) {
+  function portrait(scene, a, k = 0, standing = false) {
     const g = group(scene),
       skin = k ? '#db926d' : '#ce845e',
       hair = k ? '#4b2622' : '#221b24',
@@ -89,13 +89,20 @@ export function kit({ mesh, lerp, mix, ease }) {
     other([0.17, 1.29, 0], [0.193, 0.8, 0.052])
     const elbow = ball(g, cloth, 0, 0, 0, 0.064, 0.064, 0.064)
 
+    if (standing) {
+      for (const side of [-1, 1]) {
+        tube(g, black, 0.11 * side, 0.25, 0, 0.069, 0.055, 0.39)
+        block(g, cream, 0.11 * side, 0.05, 0.035, 0.13, 0.1, 0.22, 0.035)
+      }
+    }
+
     return ({
       o,
       q,
       talk = 0,
       blink = 1,
-      yaw = 0,
-      pitch = 0,
+      yaw = standing && o ? mix(o.startGaze ?? 0, o.gaze ?? 0, q) : 0,
+      pitch = standing && o ? mix(o.startPitch ?? 0, o.pitch ?? 0, q) : 0,
       tilt = 0,
       smiling = false,
       brow = 0,
@@ -108,6 +115,7 @@ export function kit({ mesh, lerp, mix, ease }) {
       if (!o) return
       g.position.set(...lerp(o.from, o.to, q))
       g.position.y += bob
+      if (standing) g.scale.setScalar(o.scale ?? 1)
       g.rotation.y = mix(o.turn ?? 0, o.endTurn ?? o.turn ?? 0, q)
       h.rotation.set(pitch, yaw, tilt)
       smile.visible = smiling
@@ -118,6 +126,28 @@ export function kit({ mesh, lerp, mix, ease }) {
         brows[j].position.y = 0.05 + brow
         brows[j].rotation.z = (j ? 1 : -1) * (0.05 - 0.21 * worry)
       })
+      if (standing && !reach) {
+        const side = o.arm === 'right' ? 1 : -1
+        const lift = mix(o.startGesture ?? 0, o.gesture ?? 0, q)
+        const joint = (origin, length, angle) => [
+          origin[0],
+          origin[1] - length * Math.cos(angle),
+          origin[2] + length * Math.sin(angle),
+        ]
+        const shoulder = [side * 0.19, 1.29, 0]
+        const mid = joint(shoulder, 0.255, 0.1 + 0.61 * lift)
+        const tip = joint(mid, 0.24, 0.24 + 1.48 * lift)
+        arm(shoulder, mid)
+        fore(mid, tip)
+        elbow.position.set(...mid)
+        wrist.position.set(...tip)
+        const end = joint(tip, 0.078, 0.24 + 1.48 * lift)
+        finger(tip, end)
+        pad.position.set(...end)
+        other([-side * 0.17, 1.29, 0], [-side * 0.193, 0.8, 0.052])
+        return
+      }
+      if (standing) other([0.17, 1.29, 0], [0.193, 0.8, 0.052])
       const target = new T.Vector3(...contact)
       const end = g.worldToLocal(target.clone().add(new T.Vector3(-0.04, 0.086, -0.054)))
       const mid = [-0.19, 1.04 + 0.24 * reach, 0.07 + 0.18 * reach],
@@ -126,12 +156,17 @@ export function kit({ mesh, lerp, mix, ease }) {
       fore(mid, tip)
       elbow.position.set(...mid)
       wrist.position.set(...tip)
-      const fingertip = lerp(tip, g.worldToLocal(target.add(new T.Vector3(0, 0.014, 0))).toArray(), reach)
+      const fingertip = lerp(
+        tip,
+        g.worldToLocal(target.add(new T.Vector3(0, 0.014, 0))).toArray(),
+        reach,
+      )
       pad.position.set(...fingertip)
       finger(tip, fingertip)
     }
   }
-  return { group, shape, ball, block, tube, rod, portrait, wood, black, brass, cream }
+  const standing = (parent, asset, style) => portrait(parent, asset, style, true)
+  return { group, shape, ball, block, tube, rod, portrait, standing, wood, black, brass, cream }
 }
 export function motors({ mesh }) {
   const V = T.Vector3,
@@ -352,7 +387,10 @@ export function motors({ mesh }) {
         geo.setAttribute(
           'uv',
           new T.Float32BufferAttribute(
-            Array.from({ length: pts.length / 3 }, (_, i) => [pts[3 * i] / 4, pts[3 * i + 2] / 4]).flat(),
+            Array.from({ length: pts.length / 3 }, (_, i) => [
+              pts[3 * i] / 4,
+              pts[3 * i + 2] / 4,
+            ]).flat(),
             2,
           ),
         )

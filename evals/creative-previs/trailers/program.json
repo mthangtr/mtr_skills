@@ -1,0 +1,32 @@
+[
+  {
+    "name": "orbit",
+    "genre": "Bí ẩn vũ trụ",
+    "poster": 2
+  },
+  {
+    "name": "horror",
+    "genre": "Kinh dị tâm lý",
+    "poster": 6
+  },
+  {
+    "name": "flood",
+    "genre": "Thảm họa",
+    "poster": 1
+  },
+  {
+    "name": "memory",
+    "genre": "Khoa học viễn tưởng",
+    "poster": 10
+  },
+  {
+    "name": "depth",
+    "genre": "Sinh thái giả tưởng",
+    "poster": 3
+  },
+  {
+    "name": "lantern",
+    "genre": "Bí ẩn dân gian",
+    "poster": 10
+  }
+]

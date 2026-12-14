@@ -15,7 +15,7 @@ export function createScene({ T, renderer, kit, aim, asset, width, height, ease,
       for (const o of shot.actors) {
         if (!objects.has(o.ref)) {
           const g = kit.group(scene)
-          if (asset(o.ref).kind === 'person') g.pose = kit.portrait(g, asset(o.ref))
+          if (asset(o.ref).kind === 'person') g.pose = kit.standing(g, asset(o.ref))
           else kit.block(g, asset(o.ref).color, 0, 0, 0, 0.5, 0.5, 0.5, 0.04)
           objects.set(o.ref, g)
         }

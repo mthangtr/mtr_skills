@@ -1,5 +1,6 @@
 // Generate an intentionally pending project. Never reuse a prior film's locks.
 import fs from 'node:fs'
+import { dirname } from 'node:path'
 import { catalog } from './contract.mjs'
 export function scaffold(profile, dir) {
   const spec = catalog()[profile]
@@ -63,6 +64,7 @@ export function scaffold(profile, dir) {
     assets,
     shots: [shot],
   }
+  fs.mkdirSync(dirname(dir), { recursive: true })
   fs.mkdirSync(dir)
   fs.writeFileSync(
     dir + '/film.json',

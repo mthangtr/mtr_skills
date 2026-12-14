@@ -91,13 +91,28 @@ export function mix(job, dir) {
   }
   const pulse = (start, gain, kind, hz = 220, d = 0.42, pan = 0, stop = N) => {
     let lp = 0
-    for (let j = 0; j < Math.min(R * d, stop - start); j++) {
+    const length = Math.min(R * d, stop - start)
+    const sustained = kind === 'drone' || kind === 'riser'
+    for (let j = 0; j < length; j++) {
       const t = j / R,
         u = t / d,
         r = random()
       lp += 0.21 * (r - lp)
       let x
       switch (kind) {
+        case 'drone':
+        case 'riser': {
+          const v = j / length
+          const ramp = Math.min(1, t * 8, (length - 1 - j) / (R * 0.045))
+          // Integral of a linear pitch sweep from hz to 4 * hz.
+          x =
+            ramp *
+            (kind === 'riser'
+              ? v * v * (sin(hz * t * (1 + 1.5 * v)) + 0.8 * lp)
+              : (0.72 * sin(hz * t) + 0.31 * sin(hz * 1.007 * t) + 0.17 * sin(hz * 2 * t)) *
+                (0.8 + 0.2 * sin(0.23 * t)))
+          break
+        }
         case 'note':
           x = (sin(hz * t) + 0.34 * sin(hz * t * 2.003)) * Math.min(1, t * 170)
           break
@@ -121,7 +136,7 @@ export function mix(job, dir) {
       }
       add(
         start + j,
-        gain * x * (kind === 'rush' || kind === 'room' ? 1 : Math.exp(-5 * u)),
+        gain * x * (sustained || kind === 'rush' || kind === 'room' ? 1 : Math.exp(-5 * u)),
         kind === 'rush' ? 1.6 * u - 0.8 : pan,
       )
     }
@@ -129,7 +144,7 @@ export function mix(job, dir) {
   for (const a of tracks) {
     const g = a.gain ?? 0.2,
       start = sample(a.start),
-      end = sample(a.stop)
+      end = Math.min(sample(a.stop), a.seconds ? start + Math.max(1, Math.ceil(R * a.seconds)) : N)
     if (a.type === 'beat') {
       for (const [index, m] of grid.entries()) {
         const next = grid[index + 1]?.beat ?? Infinity
@@ -156,19 +171,27 @@ export function mix(job, dir) {
           length = sample(starts[i] + s.frames) - base
         if (['pack', 'hero', 'drop', 'lid', 'pop'].includes(view)) continue
         const fly = ['line', 'fly', 'sweep'].includes(view)
-        if (fly) pulse(base, 0.2, 'rush', 0, length / R, 0, end)
+        const first = Math.max(base, start)
+        const last = Math.min(base + length, end)
+        if (first >= last) continue
+        if (fly) pulse(first, g * 1.9, 'rush', 0, (last - first) / R, 0, end)
         for (let j = Math.max(0, start - base); j < Math.min(length, end - base); j++) {
           const u = j / length,
             t = (base + j - start) / R,
             gear = t % 1.63
-          phi += ((290 + gear * 88 + 34 * sin(t / 7)) * (fly ? 1.16 - 0.34 * u : 1)) / R
+          phi +=
+            ((a.hz ?? 290) * (1 + (gear * 88 + 34 * sin(t / 7)) / 290) * (fly ? 1.16 - 0.34 * u : 1)) / R
           lp += 0.3 * (random() - lp)
           const env =
-            Math.min(1, 32 * u, 32 * (1 - u)) *
+            Math.min(1, 32 * u, 32 * (1 - u), (base + j - start) / 480, (end - base - j - 1) / 480) *
             (gear < 0.07 ? 0.34 : 1) *
             (fly ? 0.4 + 1.39 * sin(0.5 * u) ** 4 : 1)
           const x =
-            sin(phi) + 0.44 * sin(phi * 2.01) + 0.62 * sin(phi * 0.5) + 0.32 * sin(phi * 0.25) + lp * 0.59
+            sin(phi) +
+            0.44 * sin(phi * 2.01) +
+            0.62 * sin(phi * 0.5) +
+            0.32 * sin(phi * 0.25) +
+            lp * 0.59
           add(base + j, g * env * x, 0.32 * sin(u * 0.5))
           if (s.actors.length >= 3) add(base + j, g * 0.42 * env * sin(phi * 1.074), -0.65)
         }
@@ -190,14 +213,14 @@ export function mix(job, dir) {
         '-',
       ])
       const x = new Float32Array(b.buffer, b.byteOffset, b.length / 4)
-      for (let j = 0; j < x.length; j++) add(start + j, x[j] * g, a.pan)
+      for (let j = 0; j < Math.min(x.length, end - start); j++) add(start + j, x[j] * g, a.pan)
     } else
       pulse(
         start,
         g,
         a.type,
         a.hz,
-        a.seconds ?? (a.type === 'room' ? (end - start) / R : 0.42),
+        a.seconds ?? (['room', 'drone', 'riser'].includes(a.type) ? (end - start) / R : 0.42),
         a.pan,
         end,
       )
@@ -205,7 +228,10 @@ export function mix(job, dir) {
   for (let i = 0; i < out.length; i++)
     out[i] = 0.67 * Math.tanh(out[i] * 1.5) * Math.min(1, (out.length - i) / R)
   const bytes = Buffer.from(out.buffer)
-  ff(['-f', 'f32le', '-ar', '48000', '-ac', '2', '-i', '-', '-c:a', 'pcm_s16le', dir + '/mix.wav'], bytes)
+  ff(
+    ['-f', 'f32le', '-ar', '48000', '-ac', '2', '-i', '-', '-c:a', 'pcm_s16le', dir + '/mix.wav'],
+    bytes,
+  )
   return hash(bytes)
 }
 export function assemble(dir, hasAudio, prior) {

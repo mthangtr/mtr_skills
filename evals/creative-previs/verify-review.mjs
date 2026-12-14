@@ -15,20 +15,25 @@ try {
       const path = resolve(name)
       await page.goto(pathToFileURL(path + '/index.html').href)
       await page.waitForFunction(() => document.querySelector('video').readyState >= 1)
-      const count = await page.evaluate(async () => {
+      const { fps, total } = JSON.parse(fs.readFileSync(path + '/project.json'))
+      const count = await page.evaluate(async (fps) => {
         const v = document.querySelector('video'),
           a = [...document.querySelectorAll('[data-frame],[data-seek]')]
         if ([...document.images].some((i) => !i.naturalWidth)) throw Error('image failed')
         for (const btn of a) {
-          await new Promise((r) => {
-            v.onseeked = r
+          await new Promise((r, reject) => {
+            const timer = setTimeout(() => reject(Error('seek timeout')), 5000)
+            v.onseeked = () => {
+              clearTimeout(timer)
+              r()
+            }
             btn.click()
           })
-          if (Math.abs(v.currentTime * 24 - Number(btn.dataset.frame ?? btn.dataset.seek)) > 0.08)
+          if (Math.abs(v.currentTime * fps - Number(btn.dataset.frame ?? btn.dataset.seek)) > 0.08)
             throw Error('bad seek')
         }
         return a.length
-      })
+      }, fps)
       console.log(name, 'seek', count)
       await page.reload()
       await page.screenshot({ path: path + '-review.png' })
@@ -45,7 +50,8 @@ try {
         return { frames: q.totalVideoFrames, dropped: q.droppedVideoFrames, seconds: v.duration }
       })
       console.log(name, quality)
-      assert.equal(quality.seconds, JSON.parse(fs.readFileSync(path + '/manifest.json')).master.seconds)
+      assert(Math.abs(quality.seconds - total / fps) < 1 / fps)
+      assert.equal(quality.frames, total)
       assert.deepEqual(errors, [])
     }),
   )

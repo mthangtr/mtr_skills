@@ -1,0 +1,2203 @@
+{
+  "version": 2,
+  "project": {
+    "version": 1,
+    "id": "flood",
+    "locale": "vi",
+    "profile": "narrative-film",
+    "title": "NGƯỢC TRIỀU",
+    "brief": "Trailer thảm họa nguyên tác 54 giây, âm thanh, không vũ khí",
+    "audience": "Khán giả mê phim sinh tồn",
+    "message": "Một tiếng gọi đủ để đổi hướng bay.",
+    "response": "Liệu mẹ có đón kịp con?",
+    "platform": "Rạp 2:1",
+    "assumptions": [
+      "Thành phố giả tưởng, giọng nháp Linh, mô hình đồ họa"
+    ],
+    "claims": [],
+    "missing": [],
+    "width": 768,
+    "height": 384,
+    "fps": 20,
+    "total": 1080,
+    "direction": {
+      "status": "delegated",
+      "owner": "Đạo diễn được ủy quyền",
+      "concept": "Một chiếc trực thăng ngược dòng di tản.",
+      "alternatives": [
+        "Đường hầm ngập khó cho thấy quy mô biển. Mở bằng con sẽ lộ sớm lý do quay lại."
+      ],
+      "arc": "Thoát nạn → nhận ra → liều mình → hy vọng",
+      "look": "Nắng xiên trái, xanh dầu và đỏ cam, góc rộng cùng bờ +Z. Nhạc ngắt khi sóng phủ khung hình."
+    },
+    "details": {
+      "want": "Bay về đất liền bên phải",
+      "obstacle": "Con vẫn trên mái nhà giữa đường sóng",
+      "turn": "Mẹ xoay mũi sang trái",
+      "consequence": "Máy bay phải hạ sát mép sóng"
+    },
+    "assets": [
+      {
+        "id": "bird",
+        "kind": "box",
+        "color": "#ff3515",
+        "role": "Trực thăng đỏ, hai càng, kính đen",
+        "locks": [
+          "Trực thăng đỏ, hai càng, kính đen"
+        ],
+        "source": "Hình khối 3D tạo tại chỗ. Trực thăng đỏ, hai càng, kính đen"
+      },
+      {
+        "id": "sea",
+        "kind": "box",
+        "color": "#156e75",
+        "role": "Sóng bạc đầu từ trái",
+        "locks": [
+          "Sóng bạc đầu từ trái"
+        ],
+        "source": "Hình khối 3D tạo tại chỗ. Sóng bạc đầu từ trái"
+      },
+      {
+        "id": "kid",
+        "kind": "person",
+        "color": "#ffc810",
+        "role": "Áo vàng trên nóc tháp",
+        "locks": [
+          "Áo vàng trên nóc tháp"
+        ],
+        "source": "Hình khối 3D tạo tại chỗ. Áo vàng trên nóc tháp"
+      }
+    ],
+    "shots": [
+      {
+        "id": "fly",
+        "frames": 100,
+        "beat": "Rời phố",
+        "intent": "Rời phố",
+        "action": "Máy bay đỏ lướt phải qua phố chìm",
+        "sound": "Cánh quạt xa",
+        "entry": "Chân trời",
+        "exit": "Máy bay đỏ lướt phải qua phố chìm",
+        "cut": "Cắt theo nhịp Rời phố",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            -67,
+            43,
+            15
+          ],
+          "to": [
+            -27,
+            33,
+            34
+          ],
+          "look": [
+            -60,
+            41,
+            3
+          ],
+          "endLook": [
+            -16,
+            36,
+            3
+          ],
+          "fov": 40,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#7eabb4",
+          "horizon": "#ffd79d",
+          "key": "#fff1ce",
+          "strength": 2,
+          "sweep": [
+            -1,
+            -0.5
+          ]
+        },
+        "actors": [
+          {
+            "ref": "bird",
+            "from": [
+              -60,
+              41,
+              3
+            ],
+            "to": [
+              -19,
+              38,
+              3
+            ],
+            "turn": 0,
+            "endTurn": 0
+          },
+          {
+            "ref": "sea",
+            "from": [
+              -200,
+              0,
+              0
+            ],
+            "to": [
+              -159,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "kid",
+            "from": [
+              0,
+              20,
+              0
+            ],
+            "to": [
+              0,
+              20,
+              0
+            ],
+            "startGesture": 0,
+            "gesture": 0
+          }
+        ],
+        "titles": [],
+        "cues": [
+          {
+            "ref": "bird",
+            "start": 0,
+            "stop": 100,
+            "task": "Rời phố",
+            "visible": "Máy bay đỏ lướt phải qua phố chìm"
+          }
+        ]
+      },
+      {
+        "id": "wall",
+        "frames": 100,
+        "beat": "Biển dựng đứng",
+        "intent": "Biển dựng đứng",
+        "action": "Sóng phủ dãy nhà sau đuôi",
+        "sound": "Trầm đổ xuống",
+        "entry": "Máy bay đỏ lướt phải qua phố chìm",
+        "exit": "Sóng phủ dãy nhà sau đuôi",
+        "cut": "Cắt theo nhịp Biển dựng đứng",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            -40,
+            32,
+            98
+          ],
+          "to": [
+            -58,
+            69,
+            140
+          ],
+          "look": [
+            -57,
+            33,
+            0
+          ],
+          "endLook": [
+            -42,
+            30,
+            0
+          ],
+          "fov": 43,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#7eabb4",
+          "horizon": "#ffd79d",
+          "key": "#fff1ce",
+          "strength": 2,
+          "sweep": [
+            -1,
+            -0.5
+          ]
+        },
+        "actors": [
+          {
+            "ref": "bird",
+            "from": [
+              -19,
+              38,
+              3
+            ],
+            "to": [
+              18,
+              36,
+              3
+            ],
+            "turn": 0,
+            "endTurn": 0
+          },
+          {
+            "ref": "sea",
+            "from": [
+              -159,
+              0,
+              0
+            ],
+            "to": [
+              -113,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "kid",
+            "from": [
+              0,
+              20,
+              0
+            ],
+            "to": [
+              0,
+              20,
+              0
+            ],
+            "startGesture": 0,
+            "gesture": 0
+          }
+        ],
+        "titles": [],
+        "cues": [
+          {
+            "ref": "sea",
+            "start": 0,
+            "stop": 100,
+            "task": "Biển dựng đứng",
+            "visible": "Sóng phủ dãy nhà sau đuôi"
+          }
+        ]
+      },
+      {
+        "id": "call",
+        "frames": 80,
+        "beat": "Tín hiệu",
+        "intent": "Tín hiệu",
+        "action": "Bé giơ tay về bên phải",
+        "sound": "F4 Mẹ ơi! Con ở trên này!",
+        "entry": "Sóng phủ dãy nhà sau đuôi",
+        "exit": "Bé giơ tay về bên phải",
+        "cut": "Cắt theo nhịp Tín hiệu",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            3,
+            21,
+            7
+          ],
+          "to": [
+            1,
+            21.2,
+            3
+          ],
+          "look": [
+            0,
+            21,
+            0
+          ],
+          "endLook": [
+            0,
+            21,
+            0
+          ],
+          "fov": 40,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#7eabb4",
+          "horizon": "#ffd79d",
+          "key": "#fff1ce",
+          "strength": 2,
+          "sweep": [
+            -1,
+            -0.5
+          ]
+        },
+        "actors": [
+          {
+            "ref": "bird",
+            "from": [
+              18,
+              36,
+              3
+            ],
+            "to": [
+              40,
+              35,
+              3
+            ],
+            "turn": 0,
+            "endTurn": 0
+          },
+          {
+            "ref": "sea",
+            "from": [
+              -113,
+              0,
+              0
+            ],
+            "to": [
+              -94,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "kid",
+            "from": [
+              0,
+              20,
+              0
+            ],
+            "to": [
+              0,
+              20,
+              0
+            ],
+            "startGesture": 0,
+            "gesture": 1
+          }
+        ],
+        "titles": [],
+        "cues": [
+          {
+            "ref": "kid",
+            "start": 0,
+            "stop": 80,
+            "task": "Tín hiệu",
+            "visible": "Bé giơ tay về bên phải"
+          }
+        ]
+      },
+      {
+        "id": "turn",
+        "frames": 100,
+        "beat": "Quay lại",
+        "intent": "Quay lại",
+        "action": "Mũi đỏ xoay qua máy, chĩa về trái",
+        "sound": "F28 Mẹ thấy con rồi.",
+        "entry": "Bé giơ tay về bên phải",
+        "exit": "Mũi đỏ xoay qua máy, chĩa về trái",
+        "cut": "Cắt theo nhịp Quay lại",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            47,
+            34,
+            14
+          ],
+          "to": [
+            38,
+            36,
+            11
+          ],
+          "look": [
+            40,
+            35,
+            3
+          ],
+          "endLook": [
+            42,
+            35,
+            3
+          ],
+          "fov": 34,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#7eabb4",
+          "horizon": "#ffd79d",
+          "key": "#fff1ce",
+          "strength": 2,
+          "sweep": [
+            -1,
+            -0.5
+          ]
+        },
+        "actors": [
+          {
+            "ref": "bird",
+            "from": [
+              40,
+              35,
+              3
+            ],
+            "to": [
+              42,
+              35,
+              3
+            ],
+            "turn": 0,
+            "endTurn": 3.141592653589793
+          },
+          {
+            "ref": "sea",
+            "from": [
+              -94,
+              0,
+              0
+            ],
+            "to": [
+              -80,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "kid",
+            "from": [
+              0,
+              20,
+              0
+            ],
+            "to": [
+              0,
+              20,
+              0
+            ],
+            "startGesture": 1,
+            "gesture": 1
+          }
+        ],
+        "titles": [],
+        "cues": [
+          {
+            "ref": "bird",
+            "start": 0,
+            "stop": 100,
+            "task": "Quay lại",
+            "visible": "Mũi đỏ xoay qua máy, chĩa về trái"
+          }
+        ]
+      },
+      {
+        "id": "run",
+        "frames": 80,
+        "beat": "Bổ nhào",
+        "intent": "Bổ nhào",
+        "action": "Máy bay lao về phía tháp",
+        "sound": "Leo cao",
+        "entry": "Mũi đỏ xoay qua máy, chĩa về trái",
+        "exit": "Máy bay lao về phía tháp",
+        "cut": "Cắt theo nhịp Bổ nhào",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            51,
+            41,
+            11
+          ],
+          "to": [
+            31,
+            32,
+            13
+          ],
+          "look": [
+            32,
+            32,
+            0
+          ],
+          "endLook": [
+            14,
+            25,
+            0
+          ],
+          "fov": 53,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#7eabb4",
+          "horizon": "#ffd79d",
+          "key": "#fff1ce",
+          "strength": 2,
+          "sweep": [
+            -1,
+            -0.5
+          ]
+        },
+        "actors": [
+          {
+            "ref": "bird",
+            "from": [
+              42,
+              35,
+              3
+            ],
+            "to": [
+              23,
+              28,
+              3
+            ],
+            "turn": 3.141592653589793,
+            "endTurn": 3.141592653589793
+          },
+          {
+            "ref": "sea",
+            "from": [
+              -80,
+              0,
+              0
+            ],
+            "to": [
+              -62,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "kid",
+            "from": [
+              0,
+              20,
+              0
+            ],
+            "to": [
+              0,
+              20,
+              0
+            ],
+            "startGesture": 1,
+            "gesture": 1
+          }
+        ],
+        "titles": [],
+        "cues": [
+          {
+            "ref": "bird",
+            "start": 0,
+            "stop": 80,
+            "task": "Bổ nhào",
+            "visible": "Máy bay lao về phía tháp"
+          }
+        ]
+      },
+      {
+        "id": "wide",
+        "frames": 60,
+        "beat": "Kẹp giữa",
+        "intent": "Kẹp giữa",
+        "action": "Hai hướng lao vào mái vàng",
+        "sound": "Dồn trống",
+        "entry": "Máy bay lao về phía tháp",
+        "exit": "Hai hướng lao vào mái vàng",
+        "cut": "Cắt theo nhịp Kẹp giữa",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            4,
+            22,
+            70
+          ],
+          "to": [
+            2,
+            18,
+            53
+          ],
+          "look": [
+            -8,
+            27,
+            0
+          ],
+          "endLook": [
+            -7,
+            29,
+            0
+          ],
+          "fov": 44,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#7eabb4",
+          "horizon": "#ffd79d",
+          "key": "#fff1ce",
+          "strength": 2,
+          "sweep": [
+            -1,
+            -0.5
+          ]
+        },
+        "actors": [
+          {
+            "ref": "bird",
+            "from": [
+              23,
+              28,
+              3
+            ],
+            "to": [
+              14,
+              26,
+              3
+            ],
+            "turn": 3.141592653589793,
+            "endTurn": 3.141592653589793
+          },
+          {
+            "ref": "sea",
+            "from": [
+              -62,
+              0,
+              0
+            ],
+            "to": [
+              -46,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "kid",
+            "from": [
+              0,
+              20,
+              0
+            ],
+            "to": [
+              0,
+              20,
+              0
+            ],
+            "startGesture": 1,
+            "gesture": 1
+          }
+        ],
+        "titles": [],
+        "cues": [
+          {
+            "ref": "bird",
+            "start": 0,
+            "stop": 60,
+            "task": "Kẹp giữa",
+            "visible": "Hai hướng lao vào mái vàng"
+          }
+        ]
+      },
+      {
+        "id": "rush",
+        "frames": 40,
+        "beat": "Sát nóc",
+        "intent": "Sát nóc",
+        "action": "Càng đáp lướt gần khung",
+        "sound": "Gió tạt",
+        "entry": "Hai hướng lao vào mái vàng",
+        "exit": "Càng đáp lướt gần khung",
+        "cut": "Cắt theo nhịp Sát nóc",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            17,
+            22,
+            10
+          ],
+          "to": [
+            10,
+            23,
+            10
+          ],
+          "look": [
+            14,
+            26,
+            3
+          ],
+          "endLook": [
+            9,
+            24,
+            3
+          ],
+          "fov": 42,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#7eabb4",
+          "horizon": "#ffd79d",
+          "key": "#fff1ce",
+          "strength": 2,
+          "sweep": [
+            -1,
+            -0.5
+          ]
+        },
+        "actors": [
+          {
+            "ref": "bird",
+            "from": [
+              14,
+              26,
+              3
+            ],
+            "to": [
+              9,
+              24,
+              3
+            ],
+            "turn": 3.141592653589793,
+            "endTurn": 3.141592653589793
+          },
+          {
+            "ref": "sea",
+            "from": [
+              -46,
+              0,
+              0
+            ],
+            "to": [
+              -34,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "kid",
+            "from": [
+              0,
+              20,
+              0
+            ],
+            "to": [
+              0,
+              20,
+              0
+            ],
+            "startGesture": 1,
+            "gesture": 1
+          }
+        ],
+        "titles": [],
+        "cues": [
+          {
+            "ref": "bird",
+            "start": 0,
+            "stop": 40,
+            "task": "Sát nóc",
+            "visible": "Càng đáp lướt gần khung"
+          }
+        ]
+      },
+      {
+        "id": "reach",
+        "frames": 40,
+        "beat": "Chờ",
+        "intent": "Chờ",
+        "action": "Bé ngước lên, tay vẫn vẫy",
+        "sound": "Hai nốt cao",
+        "entry": "Càng đáp lướt gần khung",
+        "exit": "Bé ngước lên, tay vẫn vẫy",
+        "cut": "Cắt theo nhịp Chờ",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            2,
+            20.5,
+            4
+          ],
+          "to": [
+            1,
+            20.6,
+            2.3
+          ],
+          "look": [
+            0,
+            21,
+            0
+          ],
+          "endLook": [
+            0,
+            21,
+            0
+          ],
+          "fov": 47,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#7eabb4",
+          "horizon": "#ffd79d",
+          "key": "#fff1ce",
+          "strength": 2,
+          "sweep": [
+            -1,
+            -0.5
+          ]
+        },
+        "actors": [
+          {
+            "ref": "bird",
+            "from": [
+              9,
+              24,
+              3
+            ],
+            "to": [
+              7,
+              23,
+              3
+            ],
+            "turn": 3.141592653589793,
+            "endTurn": 3.141592653589793
+          },
+          {
+            "ref": "sea",
+            "from": [
+              -34,
+              0,
+              0
+            ],
+            "to": [
+              -23,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "kid",
+            "from": [
+              0,
+              20,
+              0
+            ],
+            "to": [
+              0,
+              20,
+              0
+            ],
+            "startGesture": 1,
+            "gesture": 1
+          }
+        ],
+        "titles": [],
+        "cues": [
+          {
+            "ref": "kid",
+            "start": 0,
+            "stop": 40,
+            "task": "Chờ",
+            "visible": "Bé ngước lên, tay vẫn vẫy"
+          }
+        ]
+      },
+      {
+        "id": "fall",
+        "frames": 40,
+        "beat": "Đổ ập",
+        "intent": "Đổ ập",
+        "action": "Đầu sóng đuổi đến chân tháp",
+        "sound": "Tăng tốc",
+        "entry": "Bé ngước lên, tay vẫn vẫy",
+        "exit": "Đầu sóng đuổi đến chân tháp",
+        "cut": "Cắt theo nhịp Đổ ập",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            13,
+            36,
+            41
+          ],
+          "to": [
+            9,
+            23,
+            29
+          ],
+          "look": [
+            -3,
+            31,
+            0
+          ],
+          "endLook": [
+            -4,
+            28,
+            0
+          ],
+          "fov": 56,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#7eabb4",
+          "horizon": "#ffd79d",
+          "key": "#fff1ce",
+          "strength": 2,
+          "sweep": [
+            -1,
+            -0.5
+          ]
+        },
+        "actors": [
+          {
+            "ref": "bird",
+            "from": [
+              7,
+              23,
+              3
+            ],
+            "to": [
+              5.8,
+              22.8,
+              3
+            ],
+            "turn": 3.141592653589793,
+            "endTurn": 3.141592653589793
+          },
+          {
+            "ref": "sea",
+            "from": [
+              -23,
+              0,
+              0
+            ],
+            "to": [
+              -16,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "kid",
+            "from": [
+              0,
+              20,
+              0
+            ],
+            "to": [
+              0,
+              20,
+              0
+            ],
+            "startGesture": 1,
+            "gesture": 1
+          }
+        ],
+        "titles": [],
+        "cues": [
+          {
+            "ref": "bird",
+            "start": 0,
+            "stop": 40,
+            "task": "Đổ ập",
+            "visible": "Đầu sóng đuổi đến chân tháp"
+          }
+        ]
+      },
+      {
+        "id": "brake",
+        "frames": 40,
+        "beat": "Hãm",
+        "intent": "Hãm",
+        "action": "Hạ ngang tay bé",
+        "sound": "Cắt âm",
+        "entry": "Đầu sóng đuổi đến chân tháp",
+        "exit": "Hạ ngang tay bé",
+        "cut": "Cắt theo nhịp Hãm",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            3,
+            21,
+            16
+          ],
+          "to": [
+            1,
+            21,
+            11
+          ],
+          "look": [
+            3,
+            22,
+            2
+          ],
+          "endLook": [
+            2,
+            22,
+            2
+          ],
+          "fov": 38,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#7eabb4",
+          "horizon": "#ffd79d",
+          "key": "#fff1ce",
+          "strength": 2,
+          "sweep": [
+            -1,
+            -0.5
+          ]
+        },
+        "actors": [
+          {
+            "ref": "bird",
+            "from": [
+              5.8,
+              22.8,
+              3
+            ],
+            "to": [
+              4.5,
+              22.4,
+              3
+            ],
+            "turn": 3.141592653589793,
+            "endTurn": 3.141592653589793
+          },
+          {
+            "ref": "sea",
+            "from": [
+              -16,
+              0,
+              0
+            ],
+            "to": [
+              -12,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "kid",
+            "from": [
+              0,
+              20,
+              0
+            ],
+            "to": [
+              0,
+              20,
+              0
+            ],
+            "startGesture": 1,
+            "gesture": 1
+          }
+        ],
+        "titles": [],
+        "cues": [
+          {
+            "ref": "bird",
+            "start": 0,
+            "stop": 40,
+            "task": "Hãm",
+            "visible": "Hạ ngang tay bé"
+          }
+        ]
+      },
+      {
+        "id": "pause",
+        "frames": 120,
+        "beat": "Một nhịp thở",
+        "intent": "Một nhịp thở",
+        "action": "Biển che kín trời sau hai mẹ con",
+        "sound": "Im lặng",
+        "entry": "Hạ ngang tay bé",
+        "exit": "Biển che kín trời sau hai mẹ con",
+        "cut": "Cắt theo nhịp Một nhịp thở",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            1,
+            22,
+            16
+          ],
+          "to": [
+            26,
+            12,
+            59
+          ],
+          "look": [
+            2,
+            23,
+            1
+          ],
+          "endLook": [
+            -6,
+            34,
+            0
+          ],
+          "fov": 54,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#7eabb4",
+          "horizon": "#ffd79d",
+          "key": "#fff1ce",
+          "strength": 2,
+          "sweep": [
+            -1,
+            -0.5
+          ]
+        },
+        "actors": [
+          {
+            "ref": "bird",
+            "from": [
+              4.5,
+              22.4,
+              3
+            ],
+            "to": [
+              3.8,
+              22.1,
+              3
+            ],
+            "turn": 3.141592653589793,
+            "endTurn": 3.141592653589793
+          },
+          {
+            "ref": "sea",
+            "from": [
+              -12,
+              0,
+              0
+            ],
+            "to": [
+              -5,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "kid",
+            "from": [
+              0,
+              20,
+              0
+            ],
+            "to": [
+              0,
+              20,
+              0
+            ],
+            "startGesture": 1,
+            "gesture": 1
+          }
+        ],
+        "titles": [],
+        "cues": [
+          {
+            "ref": "bird",
+            "start": 0,
+            "stop": 120,
+            "task": "Một nhịp thở",
+            "visible": "Biển che kín trời sau hai mẹ con"
+          }
+        ]
+      },
+      {
+        "id": "title",
+        "frames": 100,
+        "beat": "Ngược triều",
+        "intent": "Ngược triều",
+        "action": "Đỏ chìm vào đen",
+        "sound": "Trống trầm",
+        "entry": "Biển che kín trời sau hai mẹ con",
+        "exit": "Đỏ chìm vào đen",
+        "cut": "Cắt theo nhịp Ngược triều",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            1,
+            22,
+            16
+          ],
+          "to": [
+            1,
+            22,
+            16
+          ],
+          "look": [
+            2,
+            23,
+            1
+          ],
+          "endLook": [
+            2,
+            23,
+            1
+          ],
+          "fov": 40,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#7eabb4",
+          "horizon": "#ffd79d",
+          "key": "#fff1ce",
+          "strength": 2,
+          "sweep": [
+            -1,
+            -0.5
+          ]
+        },
+        "actors": [
+          {
+            "ref": "bird",
+            "from": [
+              3.8,
+              22.1,
+              3
+            ],
+            "to": [
+              3.8,
+              22.1,
+              3
+            ],
+            "turn": 3.141592653589793,
+            "endTurn": 3.141592653589793
+          },
+          {
+            "ref": "sea",
+            "from": [
+              -5,
+              0,
+              0
+            ],
+            "to": [
+              -5,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "kid",
+            "from": [
+              0,
+              20,
+              0
+            ],
+            "to": [
+              0,
+              20,
+              0
+            ],
+            "startGesture": 1,
+            "gesture": 1
+          }
+        ],
+        "titles": [
+          {
+            "copy": "NGƯỢC TRIỀU",
+            "at": [
+              0.5,
+              0.5
+            ],
+            "start": 1,
+            "stop": 99,
+            "size": 0.125,
+            "ink": "#ffdbab",
+            "fade": 12,
+            "font": "serif",
+            "tracking": 0.21
+          }
+        ],
+        "cues": []
+      },
+      {
+        "id": "echo",
+        "frames": 100,
+        "beat": "Lời hứa",
+        "intent": "Lời hứa",
+        "action": "Trở lại bàn tay trên mái",
+        "sound": "F7 Nắm tay mẹ nào.",
+        "entry": "Đỏ chìm vào đen",
+        "exit": "Trở lại bàn tay trên mái",
+        "cut": "Cắt theo nhịp Lời hứa",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            0.1,
+            21,
+            3
+          ],
+          "to": [
+            -0.5,
+            21.4,
+            1.85
+          ],
+          "look": [
+            0,
+            21,
+            0
+          ],
+          "endLook": [
+            0.2,
+            21.3,
+            0
+          ],
+          "fov": 40,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#7eabb4",
+          "horizon": "#ffd79d",
+          "key": "#fff1ce",
+          "strength": 2,
+          "sweep": [
+            -1,
+            -0.5
+          ]
+        },
+        "actors": [
+          {
+            "ref": "bird",
+            "from": [
+              3.8,
+              22.1,
+              3
+            ],
+            "to": [
+              3.4,
+              22,
+              3
+            ],
+            "turn": 3.141592653589793,
+            "endTurn": 3.141592653589793
+          },
+          {
+            "ref": "sea",
+            "from": [
+              -5,
+              0,
+              0
+            ],
+            "to": [
+              -3,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "kid",
+            "from": [
+              0,
+              20,
+              0
+            ],
+            "to": [
+              0,
+              20,
+              0
+            ],
+            "startGesture": 1,
+            "gesture": 1
+          }
+        ],
+        "titles": [],
+        "cues": [
+          {
+            "ref": "kid",
+            "start": 0,
+            "stop": 100,
+            "task": "Lời hứa",
+            "visible": "Trở lại bàn tay trên mái"
+          }
+        ]
+      },
+      {
+        "id": "out",
+        "frames": 80,
+        "beat": "Dư âm",
+        "intent": "Dư âm",
+        "action": "Lịch chiếu hiện trên nền tối",
+        "sound": "Tín hiệu lần cuối",
+        "entry": "Trở lại bàn tay trên mái",
+        "exit": "Lịch chiếu hiện trên nền tối",
+        "cut": "Cắt theo nhịp Dư âm",
+        "overlap": 0,
+        "camera": {
+          "from": [
+            1,
+            22,
+            16
+          ],
+          "to": [
+            1,
+            22,
+            16
+          ],
+          "look": [
+            2,
+            23,
+            1
+          ],
+          "endLook": [
+            2,
+            23,
+            1
+          ],
+          "fov": 40,
+          "settle": 1
+        },
+        "light": {
+          "sky": "#7eabb4",
+          "horizon": "#ffd79d",
+          "key": "#fff1ce",
+          "strength": 2,
+          "sweep": [
+            -1,
+            -0.5
+          ]
+        },
+        "actors": [
+          {
+            "ref": "bird",
+            "from": [
+              3.4,
+              22,
+              3
+            ],
+            "to": [
+              3.4,
+              22,
+              3
+            ],
+            "turn": 3.141592653589793,
+            "endTurn": 3.141592653589793
+          },
+          {
+            "ref": "sea",
+            "from": [
+              -3,
+              0,
+              0
+            ],
+            "to": [
+              -3,
+              0,
+              0
+            ]
+          },
+          {
+            "ref": "kid",
+            "from": [
+              0,
+              20,
+              0
+            ],
+            "to": [
+              0,
+              20,
+              0
+            ],
+            "startGesture": 1,
+            "gesture": 1
+          }
+        ],
+        "titles": [
+          {
+            "copy": "SẮP KHỞI CHIẾU",
+            "at": [
+              0.5,
+              0.5
+            ],
+            "start": 4,
+            "stop": 76,
+            "size": 0.054,
+            "ink": "#ffdbab",
+            "fade": 10,
+            "font": "sans-serif",
+            "tracking": 0.28
+          }
+        ],
+        "cues": []
+      }
+    ]
+  },
+  "events": {
+    "fly": {
+      "shot": "fly"
+    },
+    "wall": {
+      "shot": "wall"
+    },
+    "call": {
+      "shot": "call"
+    },
+    "turn": {
+      "shot": "turn"
+    },
+    "run": {
+      "shot": "run"
+    },
+    "wide": {
+      "shot": "wide"
+    },
+    "rush": {
+      "shot": "rush"
+    },
+    "reach": {
+      "shot": "reach"
+    },
+    "fall": {
+      "shot": "fall"
+    },
+    "brake": {
+      "shot": "brake"
+    },
+    "pause": {
+      "shot": "pause"
+    },
+    "title": {
+      "shot": "title"
+    },
+    "echo": {
+      "shot": "echo"
+    },
+    "out": {
+      "shot": "out"
+    },
+    "callVO": {
+      "shot": "call",
+      "frame": 4
+    },
+    "turnVO": {
+      "shot": "turn",
+      "frame": 28
+    },
+    "echoVO": {
+      "shot": "echo",
+      "frame": 7
+    }
+  },
+  "markers": {
+    "fly": "Rời phố",
+    "wall": "Biển dựng đứng",
+    "call": "Tín hiệu",
+    "turn": "Quay lại",
+    "run": "Bổ nhào",
+    "wide": "Kẹp giữa",
+    "rush": "Sát nóc",
+    "reach": "Chờ",
+    "fall": "Đổ ập",
+    "brake": "Hãm",
+    "pause": "Một nhịp thở",
+    "title": "Ngược triều",
+    "echo": "Lời hứa",
+    "out": "Dư âm"
+  },
+  "lines": [
+    {
+      "at": "callVO",
+      "speaker": "kid",
+      "text": "Mẹ ơi! Con ở trên này!",
+      "frames": 62,
+      "offscreen": false
+    },
+    {
+      "at": "turnVO",
+      "speaker": "mom",
+      "text": "Mẹ thấy con rồi.",
+      "frames": 62,
+      "offscreen": true
+    },
+    {
+      "at": "echoVO",
+      "speaker": "mom",
+      "text": "Nắm tay mẹ nào.",
+      "frames": 62,
+      "offscreen": true
+    }
+  ],
+  "audio": [
+    {
+      "type": "engine",
+      "at": "fly",
+      "gain": 0.1206,
+      "hz": 58,
+      "seconds": 10,
+      "offset": 0
+    },
+    {
+      "type": "drone",
+      "at": "fly",
+      "gain": 0.2144,
+      "hz": 73,
+      "seconds": 34,
+      "offset": 0
+    },
+    {
+      "type": "rush",
+      "at": "wall",
+      "gain": 0.3216,
+      "hz": 90,
+      "seconds": 4,
+      "offset": 0
+    },
+    {
+      "type": "riser",
+      "at": "turn",
+      "gain": 0.1407,
+      "hz": 44,
+      "seconds": 20,
+      "offset": 0
+    },
+    {
+      "type": "engine",
+      "at": "run",
+      "gain": 0.1474,
+      "hz": 75,
+      "seconds": 15,
+      "offset": 0
+    },
+    {
+      "type": "note",
+      "at": "fly",
+      "gain": 0.2948,
+      "hz": 440,
+      "seconds": 3,
+      "offset": 0
+    },
+    {
+      "type": "note",
+      "at": "fly",
+      "gain": 0.2345,
+      "hz": 659,
+      "seconds": 2,
+      "offset": 14
+    },
+    {
+      "type": "note",
+      "at": "call",
+      "gain": 0.2948,
+      "hz": 440,
+      "seconds": 3,
+      "offset": 0
+    },
+    {
+      "type": "note",
+      "at": "call",
+      "gain": 0.2345,
+      "hz": 659,
+      "seconds": 2,
+      "offset": 14
+    },
+    {
+      "type": "note",
+      "at": "turn",
+      "gain": 0.2948,
+      "hz": 440,
+      "seconds": 3,
+      "offset": 0
+    },
+    {
+      "type": "note",
+      "at": "turn",
+      "gain": 0.2345,
+      "hz": 659,
+      "seconds": 2,
+      "offset": 14
+    },
+    {
+      "type": "note",
+      "at": "title",
+      "gain": 0.2948,
+      "hz": 440,
+      "seconds": 3,
+      "offset": 0
+    },
+    {
+      "type": "note",
+      "at": "title",
+      "gain": 0.2345,
+      "hz": 659,
+      "seconds": 2,
+      "offset": 14
+    },
+    {
+      "type": "note",
+      "at": "out",
+      "gain": 0.2948,
+      "hz": 440,
+      "seconds": 3,
+      "offset": 0
+    },
+    {
+      "type": "note",
+      "at": "out",
+      "gain": 0.2345,
+      "hz": 659,
+      "seconds": 2,
+      "offset": 14
+    },
+    {
+      "type": "kick",
+      "at": "wall",
+      "gain": 0.603,
+      "hz": 63,
+      "seconds": 0.8,
+      "offset": 0
+    },
+    {
+      "type": "note",
+      "at": "wall",
+      "gain": 0.402,
+      "hz": 110,
+      "seconds": 2,
+      "offset": 0
+    },
+    {
+      "type": "kick",
+      "at": "run",
+      "gain": 0.603,
+      "hz": 63,
+      "seconds": 0.8,
+      "offset": 0
+    },
+    {
+      "type": "note",
+      "at": "run",
+      "gain": 0.402,
+      "hz": 110,
+      "seconds": 2,
+      "offset": 0
+    },
+    {
+      "type": "kick",
+      "at": "wide",
+      "gain": 0.603,
+      "hz": 63,
+      "seconds": 0.8,
+      "offset": 0
+    },
+    {
+      "type": "note",
+      "at": "wide",
+      "gain": 0.402,
+      "hz": 110,
+      "seconds": 2,
+      "offset": 0
+    },
+    {
+      "type": "kick",
+      "at": "rush",
+      "gain": 0.603,
+      "hz": 63,
+      "seconds": 0.8,
+      "offset": 0
+    },
+    {
+      "type": "note",
+      "at": "rush",
+      "gain": 0.402,
+      "hz": 110,
+      "seconds": 2,
+      "offset": 0
+    },
+    {
+      "type": "kick",
+      "at": "reach",
+      "gain": 0.603,
+      "hz": 63,
+      "seconds": 0.8,
+      "offset": 0
+    },
+    {
+      "type": "note",
+      "at": "reach",
+      "gain": 0.402,
+      "hz": 110,
+      "seconds": 2,
+      "offset": 0
+    },
+    {
+      "type": "kick",
+      "at": "fall",
+      "gain": 0.603,
+      "hz": 63,
+      "seconds": 0.8,
+      "offset": 0
+    },
+    {
+      "type": "note",
+      "at": "fall",
+      "gain": 0.402,
+      "hz": 110,
+      "seconds": 2,
+      "offset": 0
+    },
+    {
+      "type": "kick",
+      "at": "brake",
+      "gain": 0.603,
+      "hz": 63,
+      "seconds": 0.8,
+      "offset": 0
+    },
+    {
+      "type": "note",
+      "at": "brake",
+      "gain": 0.402,
+      "hz": 110,
+      "seconds": 2,
+      "offset": 0
+    },
+    {
+      "type": "kick",
+      "at": "title",
+      "gain": 0.603,
+      "hz": 63,
+      "seconds": 0.8,
+      "offset": 0
+    },
+    {
+      "type": "note",
+      "at": "title",
+      "gain": 0.402,
+      "hz": 110,
+      "seconds": 2,
+      "offset": 0
+    },
+    {
+      "type": "kick",
+      "at": "run",
+      "gain": 0.2211,
+      "hz": 80,
+      "seconds": 0.27,
+      "offset": 0
+    },
+    {
+      "type": "kick",
+      "at": "run",
+      "gain": 0.2211,
+      "hz": 80,
+      "seconds": 0.27,
+      "offset": 10
+    },
+    {
+      "type": "kick",
+      "at": "run",
+      "gain": 0.2211,
+      "hz": 80,
+      "seconds": 0.27,
+      "offset": 20
+    },
+    {
+      "type": "kick",
+      "at": "run",
+      "gain": 0.2211,
+      "hz": 80,
+      "seconds": 0.27,
+      "offset": 30
+    },
+    {
+      "type": "kick",
+      "at": "run",
+      "gain": 0.2211,
+      "hz": 80,
+      "seconds": 0.27,
+      "offset": 40
+    },
+    {
+      "type": "kick",
+      "at": "run",
+      "gain": 0.2211,
+      "hz": 80,
+      "seconds": 0.27,
+      "offset": 49
+    },
+    {
+      "type": "kick",
+      "at": "run",
+      "gain": 0.2211,
+      "hz": 80,
+      "seconds": 0.27,
+      "offset": 59
+    },
+    {
+      "type": "kick",
+      "at": "run",
+      "gain": 0.2211,
+      "hz": 80,
+      "seconds": 0.27,
+      "offset": 69
+    },
+    {
+      "type": "kick",
+      "at": "run",
+      "gain": 0.2211,
+      "hz": 80,
+      "seconds": 0.27,
+      "offset": 78
+    },
+    {
+      "type": "kick",
+      "at": "run",
+      "gain": 0.2211,
+      "hz": 80,
+      "seconds": 0.27,
+      "offset": 87
+    },
+    {
+      "type": "kick",
+      "at": "run",
+      "gain": 0.2211,
+      "hz": 80,
+      "seconds": 0.27,
+      "offset": 97
+    },
+    {
+      "type": "kick",
+      "at": "run",
+      "gain": 0.2211,
+      "hz": 80,
+      "seconds": 0.27,
+      "offset": 106
+    },
+    {
+      "type": "kick",
+      "at": "run",
+      "gain": 0.2211,
+      "hz": 80,
+      "seconds": 0.27,
+      "offset": 115
+    },
+    {
+      "type": "kick",
+      "at": "run",
+      "gain": 0.2211,
+      "hz": 80,
+      "seconds": 0.27,
+      "offset": 124
+    },
+    {
+      "type": "kick",
+      "at": "run",
+      "gain": 0.2211,
+      "hz": 80,
+      "seconds": 0.27,
+      "offset": 132
+    },
+    {
+      "type": "kick",
+      "at": "run",
+      "gain": 0.2211,
+      "hz": 80,
+      "seconds": 0.27,
+      "offset": 141
+    },
+    {
+      "type": "kick",
+      "at": "run",
+      "gain": 0.2211,
+      "hz": 80,
+      "seconds": 0.27,
+      "offset": 149
+    },
+    {
+      "type": "kick",
+      "at": "run",
+      "gain": 0.2211,
+      "hz": 80,
+      "seconds": 0.27,
+      "offset": 158
+    },
+    {
+      "type": "kick",
+      "at": "run",
+      "gain": 0.2211,
+      "hz": 80,
+      "seconds": 0.27,
+      "offset": 166
+    },
+    {
+      "type": "kick",
+      "at": "run",
+      "gain": 0.2211,
+      "hz": 80,
+      "seconds": 0.27,
+      "offset": 174
+    },
+    {
+      "type": "kick",
+      "at": "run",
+      "gain": 0.2211,
+      "hz": 80,
+      "seconds": 0.27,
+      "offset": 182
+    },
+    {
+      "type": "kick",
+      "at": "run",
+      "gain": 0.2211,
+      "hz": 80,
+      "seconds": 0.27,
+      "offset": 190
+    },
+    {
+      "type": "kick",
+      "at": "run",
+      "gain": 0.2211,
+      "hz": 80,
+      "seconds": 0.27,
+      "offset": 198
+    },
+    {
+      "type": "kick",
+      "at": "run",
+      "gain": 0.2211,
+      "hz": 80,
+      "seconds": 0.27,
+      "offset": 205
+    },
+    {
+      "type": "kick",
+      "at": "run",
+      "gain": 0.2211,
+      "hz": 80,
+      "seconds": 0.27,
+      "offset": 213
+    },
+    {
+      "type": "kick",
+      "at": "run",
+      "gain": 0.2211,
+      "hz": 80,
+      "seconds": 0.27,
+      "offset": 220
+    },
+    {
+      "type": "kick",
+      "at": "run",
+      "gain": 0.2211,
+      "hz": 80,
+      "seconds": 0.27,
+      "offset": 227
+    },
+    {
+      "type": "kick",
+      "at": "run",
+      "gain": 0.2211,
+      "hz": 80,
+      "seconds": 0.27,
+      "offset": 234
+    },
+    {
+      "type": "kick",
+      "at": "run",
+      "gain": 0.2211,
+      "hz": 80,
+      "seconds": 0.27,
+      "offset": 241
+    },
+    {
+      "type": "kick",
+      "at": "run",
+      "gain": 0.2211,
+      "hz": 80,
+      "seconds": 0.27,
+      "offset": 247
+    },
+    {
+      "type": "kick",
+      "at": "run",
+      "gain": 0.2211,
+      "hz": 80,
+      "seconds": 0.27,
+      "offset": 254
+    },
+    {
+      "type": "kick",
+      "at": "run",
+      "gain": 0.2211,
+      "hz": 80,
+      "seconds": 0.27,
+      "offset": 260
+    },
+    {
+      "type": "kick",
+      "at": "run",
+      "gain": 0.2211,
+      "hz": 80,
+      "seconds": 0.27,
+      "offset": 266
+    },
+    {
+      "type": "kick",
+      "at": "run",
+      "gain": 0.2211,
+      "hz": 80,
+      "seconds": 0.27,
+      "offset": 271
+    },
+    {
+      "type": "kick",
+      "at": "run",
+      "gain": 0.2211,
+      "hz": 80,
+      "seconds": 0.27,
+      "offset": 277
+    },
+    {
+      "type": "kick",
+      "at": "run",
+      "gain": 0.2211,
+      "hz": 80,
+      "seconds": 0.27,
+      "offset": 282
+    },
+    {
+      "type": "kick",
+      "at": "run",
+      "gain": 0.2211,
+      "hz": 80,
+      "seconds": 0.27,
+      "offset": 287
+    },
+    {
+      "type": "kick",
+      "at": "run",
+      "gain": 0.2211,
+      "hz": 80,
+      "seconds": 0.27,
+      "offset": 291
+    },
+    {
+      "type": "kick",
+      "at": "run",
+      "gain": 0.2211,
+      "hz": 80,
+      "seconds": 0.27,
+      "offset": 295
+    },
+    {
+      "type": "kick",
+      "at": "run",
+      "gain": 0.2211,
+      "hz": 80,
+      "seconds": 0.27,
+      "offset": 298
+    },
+    {
+      "type": "drone",
+      "at": "title",
+      "gain": 0.268,
+      "hz": 55,
+      "seconds": 5,
+      "offset": 0
+    },
+    {
+      "type": "air",
+      "at": "echo",
+      "gain": 0.1206,
+      "hz": 180,
+      "seconds": 4,
+      "offset": 0
+    }
+  ],
+  "overlays": [],
+  "scene": {
+    "id": "custom",
+    "api": 1,
+    "module": "scene.mjs",
+    "params": {}
+  },
+  "subtitles": false,
+  "voices": {
+    "kid": {
+      "name": "Linh",
+      "pitch": 1.19,
+      "rate": 160
+    },
+    "mom": {
+      "name": "Linh",
+      "pitch": 0.92,
+      "rate": 158
+    }
+  }
+}

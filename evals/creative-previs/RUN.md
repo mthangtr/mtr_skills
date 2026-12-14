@@ -50,3 +50,7 @@ Score independently from 1 to 5 on message, emotion, composition/movement, pace/
 ## Operating limits
 
 The rig is for poses, head direction and prop timing. It cannot validate fingertips, contact physics, lip sync or nuanced acting. The bottle material is illustrative. No third-party model calls, generated reference images or final film delivery are part of rendering. Platform overlays, real performances and audience response require review in their target context. Independent agent coordination is a documented protocol, not a hosted task scheduler.
+
+## Independent trailer trials
+
+Run `node evals/creative-previs/trailer-test.mjs` for inexpensive regression tests. See the [six new briefs and reproduction commands](trailers/README.md) and [evaluation notes](TRAILERS.md).

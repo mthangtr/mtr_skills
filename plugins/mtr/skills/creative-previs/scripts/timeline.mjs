@@ -22,7 +22,9 @@ const anchor = obj({ shot: id, frame: integer, after: id, beat: { type: 'number'
 const audio = obj(
   {
     at: id,
-    type: { enum: ['note', 'click', 'air', 'rush', 'kick', 'engine', 'file', 'room', 'beat'] },
+    type: {
+      enum: ['drone', 'riser', 'note', 'click', 'air', 'rush', 'kick', 'engine', 'file', 'room', 'beat'],
+    },
     gain: { type: 'number', minimum: 0, maximum: 2 },
     end: id,
     offset: integer,
@@ -167,9 +169,13 @@ export function compile(doc, planning = false) {
   const lines = (doc.lines || []).map(span).sort((a, b) => a.start - b.start)
   const overlays = (doc.overlays || []).map(span).map((o) => ({ ...o, frames: o.stop - o.start }))
   for (const o of overlays)
-    if (['caption', 'title'].includes(o.type)) ok(o.text && o.text.split('|').length <= 2, 'overlay text')
+    if (['caption', 'title'].includes(o.type))
+      ok(o.text && o.text.split('|').length <= 2, 'overlay text')
   const tracks = (doc.audio || []).map(span)
   for (const t of tracks) {
+    const seconds =
+      t.seconds ?? (['note', 'kick', 'air', 'click', 'rush'].includes(t.type) ? 0.42 : null)
+    if (seconds !== null) t.stop = Math.min(t.stop, t.start + Math.ceil(seconds * fps))
     ok((t.type === 'file') === !!t.file, 'audio file mismatch')
     if (t.type === 'beat') ok(grid.length, 'beat track requires bpm')
   }
@@ -181,7 +187,8 @@ export function compile(doc, planning = false) {
     ok(
       l.offscreen ||
         shots[i].actors.some(
-          (a) => a.ref === l.speaker && project.assets.some((m) => m.id === a.ref && m.kind === 'person'),
+          (a) =>
+            a.ref === l.speaker && project.assets.some((m) => m.id === a.ref && m.kind === 'person'),
         ),
       'speaker absent ' + l.speaker,
     )
