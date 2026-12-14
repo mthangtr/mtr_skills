@@ -4,15 +4,19 @@ import { execFileSync } from 'node:child_process'
 import Ajv from 'ajv'
 import { hash } from './contract.mjs'
 import { compile } from './timeline.mjs'
-export function loadProject(file, { trust = false, planning = false } = {}) {
+export function loadProject(
+  file,
+  { trust = false, planning = false, audio = false, subtitles = false } = {},
+) {
   const doc = JSON.parse(fs.readFileSync(file))
-  const job = compile(doc, planning)
+  const job = compile(doc, planning, subtitles)
   if (!job.timeline) return job
   const folder = fs.realpathSync(dirname(file)),
     files = new Map()
   function local(name) {
     const path = fs.realpathSync(resolve(folder, name))
-    if (dirname(path) !== folder || !fs.statSync(path).isFile()) throw Error('not a project file ' + name)
+    if (dirname(path) !== folder || !fs.statSync(path).isFile())
+      throw Error('not a project file ' + name)
     files.set(name, path)
     return path
   }
@@ -56,8 +60,9 @@ export function loadProject(file, { trust = false, planning = false } = {}) {
         ).toString('base64')
     }
   }
-  for (const item of [...job.timeline.lines, ...job.timeline.tracks])
-    if (item.take || item.file) local(item.take || item.file)
+  if (audio)
+    for (const item of [...job.timeline.lines, ...job.timeline.tracks])
+      if (item.take || item.file) local(item.take || item.file)
   job.files = files
   job.dependencies = Object.fromEntries(
     [...files].map(([name, path]) => [name, hash(fs.readFileSync(path))]),

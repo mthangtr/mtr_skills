@@ -40,6 +40,23 @@ try {
       1,
     )
   }
+  const jumps = await page.evaluate(async () => {
+    const buttons = [...document.querySelectorAll('button[data-time]')]
+    for (const btn of buttons) {
+      const v = btn.closest('article').querySelector('video')
+      await new Promise((resolve, reject) => {
+        const timer = setTimeout(() => reject(Error('seek timeout')), 4000)
+        v.onseeked = () => {
+          clearTimeout(timer)
+          resolve()
+        }
+        btn.click()
+      })
+      if (Math.abs(v.currentTime - Number(btn.dataset.time)) > 0.05) throw Error('bad timestamp')
+    }
+    return buttons.length
+  })
+  if (jumps) console.log(jumps, 'script jumps OK')
   assert.deepEqual(errors, [])
   console.log(program.length, 'films, mobile + desktop, posters, links, exclusive playback OK')
 } finally {

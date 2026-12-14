@@ -36,7 +36,15 @@ const audio = obj(
   ['at', 'type'],
 )
 const line = obj(
-  { at: id, speaker: id, text, frames: positive, offscreen: { type: 'boolean' }, take: file },
+  {
+    at: id,
+    speaker: id,
+    text,
+    delivery: text,
+    frames: positive,
+    offscreen: { type: 'boolean' },
+    take: file,
+  },
   ['at', 'speaker', 'text', 'frames'],
 )
 const vec = { type: 'array', items: { type: 'number' }, minItems: 3, maxItems: 3 }
@@ -74,6 +82,26 @@ export const spec = obj(
       },
       ['id', 'api', 'module', 'params'],
     ),
+    soundDesign: obj(
+      {
+        voices: map(text),
+        ambience: text,
+        foley: text,
+        effects: text,
+        music: text,
+        silence: text,
+        mix: text,
+        cues: list(
+          obj({
+            at: id,
+            frames: positive,
+            layer: { enum: ['ambience', 'foley', 'effects', 'music', 'silence', 'mix'] },
+            direction: text,
+          }),
+        ),
+      },
+      [],
+    ),
     subtitles: { type: 'boolean' },
     lines: list(line),
     voices: map(
@@ -98,7 +126,7 @@ export const spec = obj(
   ['version', 'project'],
 )
 const check = new Ajv({ allErrors: true }).compile(spec)
-export function compile(doc, planning = false) {
+export function compile(doc, planning = false, subtitles = false) {
   const project = structuredClone(doc.version === 2 ? doc.project : doc)
   if (doc.version !== 2) {
     validate(project, catalog(), planning)
@@ -167,6 +195,17 @@ export function compile(doc, planning = false) {
     return { ...a, start, stop }
   }
   const lines = (doc.lines || []).map(span).sort((a, b) => a.start - b.start)
+  const design = doc.soundDesign
+  const soundCues = (design?.cues || []).map(span).sort((a, b) => a.start - b.start)
+  if (design)
+    for (const l of lines) {
+      ok(Object.hasOwn(design.voices || {}, l.speaker), 'missing voice direction ' + l.speaker)
+      ok(l.delivery, 'missing delivery ' + l.at)
+      ok(
+        !soundCues.some((c) => c.layer === 'silence' && c.start < l.stop && l.start < c.stop),
+        'dialogue overlaps silence ' + l.at,
+      )
+    }
   const overlays = (doc.overlays || []).map(span).map((o) => ({ ...o, frames: o.stop - o.start }))
   for (const o of overlays)
     if (['caption', 'title'].includes(o.type))
@@ -199,7 +238,7 @@ export function compile(doc, planning = false) {
             shot.actors.some((a) => a.ref === l.speaker),
             'speaker absent after cut ' + l.speaker,
           )
-    if (doc.subtitles !== false)
+    if (subtitles)
       for (const [j, s] of shots.entries()) {
         const a = Math.max(l.start - starts[j], 0),
           b = Math.min(l.stop - starts[j], s.frames)
@@ -226,6 +265,7 @@ export function compile(doc, planning = false) {
       events,
       lines,
       tracks,
+      soundCues,
       overlays,
       grid,
       views: doc.views || {},

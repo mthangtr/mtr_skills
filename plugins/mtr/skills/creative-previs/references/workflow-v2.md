@@ -5,10 +5,10 @@ Resolve the project directory to an absolute path before changing directories, e
 ## First build
 
 1. Run `node scripts/previs.mjs init PROFILE NEW_DIR`. Edit NEW_DIR/film.json. The outer version is 2. Inside it, project is the v1 object documented in production.md. Replace all placeholders, including the sample shot and direction. Use stable ASCII IDs, and clear missing only after resolving blockers. See `schema v2` for authoring fields and `schema` for project fields.
-2. Decide which capability is missing. Prefer the default stage for basic forms. Use framing, pose endpoints, handOf, dialogue, audio tracks and overlays before extending it. Use the local scene recipe below only when geometry or action warrants it.
+2. Decide which capability is missing. Prefer the default stage for basic forms. Use framing, pose endpoints, handOf, dialogue, soundDesign and overlays before extending it. Use the local scene recipe below only when geometry or action warrants it.
 3. Run `check FILE` to catch invalid fields, event cycles, slots and timing. Inspect `compile FILE` for resolved shot starts, events, active speech and track ranges. Compiled project.json is derived data. Keep film.json as the editable source.
 4. Run `board FILE FRESH_DIR`. Check the riskiest cut, contact and title first. A custom board repeats each midpoint after a jump. If it differs, reset every object and seed from absolute time. By default boards estimate mouth motion. Add `--with-audio` to board a voiced v2 project with the same measured envelope as render. This also writes mix.wav. The interactive preview stays silent.
-5. Run `render FILE FRESH_DIR [PRIOR_DIR]`, then `verify FRESH_DIR`. Always include the prior directory for revisions when available. Verify the delivered master.mp4 and its audio, including the last frame. Play at speed and test seeking. Open index.html for shot jumps, named markers, dialogue, boards and frame stepping. Clip files and preview.html are silent. Ship the whole output directory for offline review, plus the skill version for rebuilding. A manifest alone does not establish storytelling quality.
+5. Run `render FILE FRESH_DIR [PRIOR_DIR]`, then `verify FRESH_DIR`. Always include the prior directory for revisions when available. Verify master.mp4 through the last frame. Default output has no audio stream. Use --with-audio only on explicit request for scratch audio. Use --with-subtitles independently to burn in dialogue, even for legacy projects with subtitles set. Authored titles and overlays always remain. Play at speed and test seeking. Open index.html for shot jumps, named markers, dialogue, boards and frame stepping. Clip files and preview.html are silent. Ship the whole output directory for offline review, plus the skill version for rebuilding. A manifest alone does not establish storytelling quality.
 
 ## Time, camera and edits
 
@@ -26,24 +26,11 @@ For relative camera endpoints set framing by shot ID. A rule has preset, target 
 
 ## Dialogue, voice and sound
 
-Lines are independent from subtitles, titles and editorial cues. For example:
+Write the [screenplay and sound plan](audio-production.md) before blocking. Run `node scripts/previs.mjs prompts FILE FRESH_DIR` for a text handoff without Chrome, a scene module, TTS or recordings. Render also includes these files. A line from an unseen caller uses offscreen. On-camera actors must remain present across every cut in their line. Mouth motion is estimated for a silent board or render.
 
-```json
-{
-  "events":{"question":{"shot":"A","frame":12},"reply":{"after":"question","frame":40}},
-  "lines":[
-    {"at":"question","speaker":"lead","text":"Đi chưa?","frames":32},
-    {"at":"reply","speaker":"caller","offscreen":true,"text":"Chờ nhé.","frames":34}
-  ],
-  "voices":{"lead":{"name":"Linh","pitch":0.94,"rate":175},"caller":{"name":"Linh","pitch":1.05}},
-  "subtitles":false,
-  "markers":{"reply":"Offscreen response"}
-}
-```
+### Optional scratch audio
 
-A caller heard but never seen needs no visible actor. The on-camera speaker must be present. Use an offscreen line for an off-camera continuation. Keep lines in range. To move the first line by 12 frames change its event, re-evaluate dependent events and test the gap to any independently anchored reply. Keep visible listener business separate. The mouth follows speech energy, not phonemes.
-
-For audio-heavy edits run `node scripts/previs.mjs mix FILE FRESH_DIR` before rendering. This writes mix.wav and timeline.json with measured speech timing without running the scene. Use it to catch missing voices, oversized takes or mistimed impacts cheaply.
+Only when requested, run `node scripts/previs.mjs mix FILE FRESH_DIR` for a standalone WAV, or add `--with-audio` to render for a mixed MP4. Audio uses explicit audio tracks and lines with a take or a voices entry such as `{"caller":{"name":"Linh","rate":175}}`. A creative voice description never selects a TTS voice. Scratch audio does not interpret prose or enforce soundDesign cues. Author the actual tracks separately if a scratch mix needs them.
 
 Prefer a supplied local WAV take on a line. A named macOS voice uses say. Check local voices first. If neither is available, explicitly agree on a silent timing pass or keep the take as a blocker for voiced delivery. Never claim a recorded performance from a scratch voice. For a subtitle-only pass author titles and note the unvoiced script in sound. Oversized takes fail. Synthetic speech may speed up by at most 28 percent. Read the measured samples in timeline.json and listen at normal speed.
 

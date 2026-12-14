@@ -1,3 +1,4 @@
+import { exportPrompts } from './prompt-export.mjs'
 import { mix, assemble, checkMaster } from './audio.mjs'
 import { visualKey } from './timeline.mjs'
 import { shotCards } from './cards.mjs'
@@ -169,7 +170,14 @@ async function encode(frame, p, file, i, n) {
   }
   if ((await done.then(([code]) => code)) !== 0) throw Error('encoder failed')
 }
-export async function render(p, out, prior, profiles = catalog(), job = {}) {
+export async function render(
+  p,
+  out,
+  prior,
+  profiles = catalog(),
+  job = {},
+  { audio = false, subtitles = false } = {},
+) {
   const { starts } = validate(p, profiles)
   const profile = profiles[p.profile]
   if (fs.existsSync(out)) throw Error('Choose a new revision directory')
@@ -186,41 +194,49 @@ export async function render(p, out, prior, profiles = catalog(), job = {}) {
   }
   const old = prior ? read(prior + '/manifest.json') : undefined
   if (job.timeline) {
-    const { lines, tracks, grid, starts, fps, total, views } = job.timeline
-    const engine = tracks.some((a) => a.type === 'engine')
-    const soundKey = hash([
-      lines,
-      tracks,
-      grid,
-      fps,
-      total,
-      job.source.voices,
-      engine ? [views, starts, p.shots.map((s) => s.actors.length)] : null,
-      Object.fromEntries(
-        Object.entries(job.dependencies).filter(([name]) => /\.(wav|mp3|m4a)$/.test(name)),
-      ),
-      manifest.toolchain,
-      process.platform,
-      process.arch,
-      fs.readFileSync(root + 'scripts/audio.mjs', 'utf8'),
-    ])
-    const unchanged =
-      old?.soundKey === soundKey &&
-      old.files['mix.wav'] &&
-      ['mix.wav', 'timeline.json'].every(
-        (f) => fs.existsSync(prior + '/' + f) && old.files[f] === hash(fs.readFileSync(prior + '/' + f)),
-      )
-    if (unchanged) {
-      const cached = read(prior + '/timeline.json')
-      lines.forEach((l, i) =>
-        Object.assign(l, { samples: cached.lines[i].samples, envelope: cached.lines[i].envelope }),
-      )
-      fs.copyFileSync(prior + '/mix.wav', tmp + '/mix.wav')
-    } else mix(job, tmp)
-    manifest.soundKey = soundKey
-    manifest.audioReused = !!unchanged
+    manifest.options = { audio, subtitles }
+    exportPrompts(job, tmp)
+    if (audio) {
+      const { lines, tracks, grid, starts, fps, total, views } = job.timeline
+      const engine = tracks.some((a) => a.type === 'engine')
+      const soundKey = hash([
+        lines,
+        tracks,
+        grid,
+        fps,
+        total,
+        job.source.voices,
+        engine ? [views, starts, p.shots.map((s) => s.actors.length)] : null,
+        Object.fromEntries(
+          Object.entries(job.dependencies).filter(([name]) => /\.(wav|mp3|m4a)$/.test(name)),
+        ),
+        manifest.toolchain,
+        process.platform,
+        process.arch,
+        fs.readFileSync(root + 'scripts/audio.mjs', 'utf8'),
+      ])
+      const unchanged =
+        old?.soundKey === soundKey &&
+        old.files['mix.wav'] &&
+        ['mix.wav', 'timeline.json'].every(
+          (f) =>
+            fs.existsSync(prior + '/' + f) && old.files[f] === hash(fs.readFileSync(prior + '/' + f)),
+        )
+      if (unchanged) {
+        const cached = read(prior + '/timeline.json')
+        lines.forEach((l, i) =>
+          Object.assign(l, { samples: cached.lines[i].samples, envelope: cached.lines[i].envelope }),
+        )
+        fs.copyFileSync(prior + '/mix.wav', tmp + '/mix.wav')
+      } else mix(job, tmp)
+      manifest.soundKey = soundKey
+      manifest.audioReused = !!unchanged
+    }
     manifest.rebuild =
-      'node scripts/previs.mjs render film.json NEW_DIR' + (job.module ? ' --trust-scene' : '')
+      'node scripts/previs.mjs render film.json NEW_DIR' +
+      (job.module ? ' --trust-scene' : '') +
+      (audio ? ' --with-audio' : '') +
+      (subtitles ? ' --with-subtitles' : '')
     manifest.runtime = hash(
       [
         'timeline.mjs',
@@ -339,7 +355,7 @@ export async function render(p, out, prior, profiles = catalog(), job = {}) {
     assemble(tmp, hasAudio)
     manifest.master = checkMaster(tmp + '/master.mp4', p, hasAudio)
   }
-  write(tmp + '/index.html', reviewPage(p, starts, job.timeline))
+  write(tmp + '/index.html', reviewPage(p, starts, job.timeline, audio))
   const vi = p.locale === 'vi'
   const review = [
     '# ' + p.title,
@@ -374,7 +390,11 @@ export async function render(p, out, prior, profiles = catalog(), job = {}) {
     ),
   )
   if (job.timeline)
-    review.splice(1, 0, '[Master](master.mp4) · [Source](film.json) · [Timeline](timeline.json)')
+    review.splice(
+      1,
+      0,
+      '[Master](master.mp4) · [Source](film.json) · [Timeline](timeline.json) · [Screenplay](screenplay.md) · [Generic](generic.md) · [Seedance](seedance-2.5.md)',
+    )
   write(tmp + '/REVIEW.md', review.join('\n\n'))
   manifest.files = Object.fromEntries(
     fs.readdirSync(tmp).map((f) => [f, hash(fs.readFileSync(tmp + '/' + f))]),

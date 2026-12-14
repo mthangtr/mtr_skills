@@ -75,7 +75,7 @@ export function scaffold(profile, dir) {
         events: { start: { shot: 'A' } },
         markers: { start: 'Opening' },
         lines: [],
-        audio: [],
+        soundDesign: { voices: {}, cues: [] },
         overlays: [],
       },
       null,

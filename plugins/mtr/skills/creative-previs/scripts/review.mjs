@@ -5,7 +5,7 @@ const escape = (s) =>
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;')
-export function reviewPage(p, starts, timeline) {
+export function reviewPage(p, starts, timeline, audio = false) {
   const vi = p.locale === 'vi'
   const tr = (en, vn) => (vi ? vn : en)
   const e = escape
@@ -122,7 +122,8 @@ export function reviewPage(p, starts, timeline) {
      : ''
  }</aside>
  <article><header>PREVIS　 /　 ${p.width} × ${p.height}　 ${p.fps} FPS　 ${Number((p.total / p.fps).toFixed(3))} S</header>
- <h1>${e(p.title)}</h1><p>${e(p.direction.concept)}</p>
+ <h1>${e(p.title)}</h1>
+ ${timeline ? `<p>${audio ? tr('Scratch mix', 'Âm thanh tạm') : tr('Silent previs', 'Bản hình câm')}</p><nav><a href="screenplay.md">${tr('Screenplay', 'Kịch bản')}</a><a href="sound-direction.json">${tr('Sound design', 'Thiết kế âm thanh')}</a><a href="generic.md">Prompt</a><a href="seedance-2.5.md">Seedance 2.5</a></nav>` : ''}<p>${e(p.direction.concept)}</p>
  <nav><a href="${master}" download>↓ MP4</a><a href="preview.html">Three.js ↗</a><a href="${timeline ? 'film.json' : 'project.json'}" download>${tr('Source', 'Nguồn')} JSON</a><a href="shots.md" download>${tr('Shot cards', 'Phiếu từng shot')}</a><a href="manifest.json">${tr('Checks', 'Kiểm tra')}</a></nav>
  ${
    timeline

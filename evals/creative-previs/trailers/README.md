@@ -28,7 +28,7 @@ do
   node "$CLI" check "$P/film.json"
   node "$CLI" mix "$P/film.json" "$P/mix"
   node "$CLI" board "$P/film.json" "$P/board" --trust-scene --with-audio
-  node "$CLI" render "$P/film.json" "$P/out" --trust-scene
+  node "$CLI" render "$P/film.json" "$P/out" --trust-scene --with-audio
   node "$CLI" verify "$P/out"
   node "$V/verify-review.mjs" "$P/out"
 done

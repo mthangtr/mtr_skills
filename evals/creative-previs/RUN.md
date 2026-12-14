@@ -54,3 +54,23 @@ The rig is for poses, head direction and prop timing. It cannot validate fingert
 ## Independent trailer trials
 
 Run `node evals/creative-previs/trailer-test.mjs` for inexpensive regression tests. See the [six new briefs and reproduction commands](trailers/README.md) and [evaluation notes](TRAILERS.md).
+
+## Silent picture and sound prompts
+
+Default v2 renders omit audio streams and dialogue subtitles. For an expressly requested scratch mix use --with-audio. Burn dialogue in only with --with-subtitles. Authored graphics remain. The historical trailer reproduction recipe explicitly enables scratch audio.
+
+Run `node evals/creative-previs/sound-trials/test.mjs` from the repository root. It checks six prompt packs and switches a small render between silent and mixed modes. The only recording used by the test is a locally generated tone.
+
+To build the silent six-film review beside the historical renders, choose fresh D and point T to the directory containing the original six NAME/out folders. Review the local scene module first. Five matching silent animatics are reused. Orbit needs a clean picture because the original had burned-in captions.
+
+```sh
+V="$PWD/evals/creative-previs"
+S="$PWD/plugins/mtr/skills/creative-previs"
+T="$V/runs/trailers"
+D=$(mktemp -d)
+node "$V/sound-trials/build.mjs" "$D"
+node "$S/scripts/previs.mjs" render "$D/orbit/film.json" "$D/orbit/out" --trust-scene
+node "$S/scripts/previs.mjs" verify "$D/orbit/out"
+node "$V/sound-trials/room.mjs" "$D" "$T" "$D/final"
+node "$V/test-room.mjs" "$D/final"
+```
