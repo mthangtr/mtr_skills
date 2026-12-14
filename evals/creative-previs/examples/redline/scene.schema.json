@@ -1,0 +1,34 @@
+{
+  "type": "object",
+  "properties": {
+    "brand": {
+      "type": "string",
+      "minLength": 1
+    },
+    "product": {
+      "type": "string",
+      "minLength": 1
+    },
+    "primary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "other": {
+      "type": "string",
+      "minLength": 1
+    },
+    "speed": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 150
+    }
+  },
+  "required": [
+    "brand",
+    "product",
+    "primary",
+    "other",
+    "speed"
+  ],
+  "additionalProperties": false
+}

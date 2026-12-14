@@ -1,0 +1,1605 @@
+{
+  "version": 2,
+  "project": {
+    "version": 1,
+    "id": "kieu-cuoi",
+    "locale": "vi",
+    "title": "Kiểu cuối",
+    "profile": "narrative-film",
+    "brief": "Cảnh đối thoại hai chị em trước lúc đóng cửa tiệm ảnh của bố.",
+    "audience": "Người từng lớn lên cùng album ảnh gia đình",
+    "message": "Người đứng sau máy cũng thuộc về bức ảnh.",
+    "response": "Nhận ra vì sao Hà chọn hẹn giờ.",
+    "platform": "Màn ngang 2:1",
+    "claims": [],
+    "assumptions": [
+      "Dựng thử Three.js. Hai vai dùng chung giọng Linh xử lý khác nhau. Khẩu hình theo khoảng thoại."
+    ],
+    "missing": [],
+    "fps": 24,
+    "width": 1152,
+    "height": 576,
+    "total": 720,
+    "direction": {
+      "status": "delegated",
+      "owner": "Người dùng giao dựng ví dụ tự chọn",
+      "concept": "Một kiểu phim còn lại. Hà định chụp em, An muốn giữ cả chị trong ảnh.",
+      "alternatives": [
+        "Hai chị em tranh bán tiệm cần thêm bối cảnh và giấy tờ khó đọc trong cảnh ngắn."
+      ],
+      "arc": "Trêu → nhớ bố → im lặng → đứng cùng nhau",
+      "look": "Tiệm ảnh xanh dầu, nắng mật ong bên trái. Hà xanh bên trái, An đỏ bên phải. Giữ máy phía +Z."
+    },
+    "details": {
+      "want": "An muốn chụp cùng chị.",
+      "obstacle": "Hà luôn đứng sau máy như bố.",
+      "turn": "Hà hiểu vì sao bố vắng mặt trong album.",
+      "consequence": "Dùng kiểu cuối để chụp cả hai, không còn cơ hội chụp lại."
+    },
+    "assets": [
+      {
+        "id": "Ha",
+        "kind": "person",
+        "color": "#196563",
+        "role": "Hà · chị, 35 tuổi",
+        "locks": [
+          "búi thấp, áo cổ trụ xanh cổ vịt, khuyên tròn vàng"
+        ],
+        "prompt": "Một phụ nữ Việt 35 tuổi, gò má cao, tóc đen rẽ ngôi. Dáng nghiêng về trước như người quen căn nét. Giữ búi thấp, áo cổ trụ xanh cổ vịt, khuyên tròn vàng. Một bảng tham chiếu ngang, ba góc chính diện, nghiêng và sau lưng cùng tỉ lệ trên nền xám. Phong cách búp bê gỗ sơn mờ, khối giản lược, viền hổ phách từ trái, bóng xanh dịu. Không chữ, không logo."
+      },
+      {
+        "id": "An",
+        "kind": "person",
+        "color": "#cc5332",
+        "role": "An · em, 28 tuổi",
+        "locks": [
+          "tóc bob nâu, áo đỏ gạch, cổ kem"
+        ],
+        "prompt": "Một phụ nữ Việt 28 tuổi mặt tròn, mái hất, đồng tử nâu. Đầu hơi ngẩng, vai mở. Giữ tóc bob nâu, áo đỏ gạch, cổ kem. Một bảng tham chiếu ngang, ba góc chính diện, nghiêng và sau lưng cùng tỉ lệ trên nền xám. Phong cách búp bê gỗ sơn mờ, khối giản lược, viền hổ phách từ trái, bóng xanh dịu. Không chữ, không logo."
+      },
+      {
+        "id": "may",
+        "kind": "box",
+        "color": "#30251d",
+        "role": "Máy ảnh · kích thước và điểm chạm",
+        "locks": [
+          "thân đen, nóc bạc, đèn hẹn giờ đỏ phía sau"
+        ],
+        "prompt": "Máy ảnh phim 35 mm cổ trên chân ba chạc. Mặt trước có vòng đồng quanh ống kính, nút nhỏ trên nóc, mặt lưng có ô vuông nhỏ. Giữ thân đen, nóc bạc, đèn hẹn giờ đỏ phía sau. Một bảng tham chiếu ngang, ba góc chính diện, nghiêng và sau lưng cùng tỉ lệ trên nền xám. Phong cách búp bê gỗ sơn mờ, khối giản lược, viền hổ phách từ trái, bóng xanh dịu. Không chữ, không logo."
+      },
+      {
+        "id": "tiem",
+        "kind": "box",
+        "color": "#204746",
+        "role": "Địa lý và nguồn sáng",
+        "locks": [
+          "tường xanh dầu, khung gỗ, nắng trái"
+        ],
+        "prompt": "Tiệm ảnh gia đình Việt Nam cuối thập niên 1990, vắng người. Các ảnh đôi treo trên tường, cửa chớp gỗ bên trái. Để trống giữa phòng. Giữ tường xanh dầu, khung gỗ, nắng trái. Toàn cảnh 2:1 nhìn từ cửa vào, ngang tầm mắt. Phong cách búp bê gỗ sơn mờ, khối giản lược, viền hổ phách từ trái, bóng xanh dịu. Không chữ, không logo."
+      }
+    ],
+    "shots": [
+      {
+        "id": "S01",
+        "frames": 84,
+        "beat": "Còn một kiểu",
+        "intent": "Đặt Hà ngoài bức ảnh",
+        "action": "Hà nhìn máy rồi nhìn An. An đợi ở bên phải.",
+        "entry": "Hà trái, An phải, máy ở giữa tiền cảnh",
+        "exit": "Hà nhìn An",
+        "cut": "Cắt theo ánh mắt Hà",
+        "overlap": 0,
+        "actors": [
+          {
+            "ref": "Ha",
+            "from": [
+              -0.68,
+              0,
+              0
+            ],
+            "to": [
+              -0.68,
+              0,
+              0
+            ],
+            "turn": 1.22,
+            "endTurn": 1.22
+          },
+          {
+            "ref": "An",
+            "from": [
+              0.68,
+              0,
+              0
+            ],
+            "to": [
+              0.68,
+              0,
+              0
+            ],
+            "turn": -1.22,
+            "endTurn": -1.22
+          },
+          {
+            "ref": "may",
+            "from": [
+              -0.36,
+              1.29,
+              0.84
+            ],
+            "to": [
+              -0.36,
+              1.29,
+              0.84
+            ],
+            "turn": 0,
+            "endTurn": 0
+          },
+          {
+            "ref": "tiem",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ],
+            "turn": 0,
+            "endTurn": 0
+          }
+        ],
+        "camera": {
+          "from": [
+            0,
+            1.54,
+            3.65
+          ],
+          "to": [
+            0,
+            1.5272000000000001,
+            3.358
+          ],
+          "look": [
+            0,
+            1.38,
+            0
+          ],
+          "endLook": [
+            0,
+            1.38,
+            0
+          ],
+          "fov": 26,
+          "settle": 0.9
+        },
+        "light": {
+          "sky": "#1e4046",
+          "horizon": "#b36a39",
+          "key": "#ffdfac",
+          "strength": 1.25,
+          "sweep": [
+            0,
+            0
+          ]
+        },
+        "titles": [],
+        "sound": "Ngắt sau “kiểu”, mắt rời máy",
+        "cues": [
+          {
+            "ref": "Ha",
+            "start": 12,
+            "stop": 77,
+            "task": "Giữ em đứng yên",
+            "visible": "Ngắt sau “kiểu”, mắt rời máy"
+          }
+        ]
+      },
+      {
+        "id": "S02",
+        "frames": 72,
+        "beat": "Thiếu một người",
+        "intent": "Kéo chị ra khỏi vai thợ ảnh",
+        "action": "Qua vai Hà, An nghiêng đầu về khoảng trống bên cạnh.",
+        "entry": "Hà nhìn An",
+        "exit": "An chờ Hà",
+        "cut": "Chờ câu chống chế",
+        "overlap": 0,
+        "actors": [
+          {
+            "ref": "Ha",
+            "from": [
+              -0.68,
+              0,
+              0
+            ],
+            "to": [
+              -0.68,
+              0,
+              0
+            ],
+            "turn": 1.22,
+            "endTurn": 1.22
+          },
+          {
+            "ref": "An",
+            "from": [
+              0.68,
+              0,
+              0
+            ],
+            "to": [
+              0.68,
+              0,
+              0
+            ],
+            "turn": -1.22,
+            "endTurn": -1.22
+          },
+          {
+            "ref": "may",
+            "from": [
+              -0.36,
+              1.29,
+              0.84
+            ],
+            "to": [
+              -0.36,
+              1.29,
+              0.84
+            ],
+            "turn": 0,
+            "endTurn": 0
+          },
+          {
+            "ref": "tiem",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ],
+            "turn": 0,
+            "endTurn": 0
+          }
+        ],
+        "camera": {
+          "from": [
+            -1.48,
+            1.58,
+            0.46
+          ],
+          "to": [
+            -1.48,
+            1.58,
+            0.46
+          ],
+          "look": [
+            0.37,
+            1.52,
+            0
+          ],
+          "endLook": [
+            0.37,
+            1.52,
+            0
+          ],
+          "fov": 23,
+          "settle": 0.9
+        },
+        "light": {
+          "sky": "#1e4046",
+          "horizon": "#b36a39",
+          "key": "#ffdfac",
+          "strength": 1.25,
+          "sweep": [
+            0,
+            0
+          ]
+        },
+        "titles": [],
+        "sound": "Nhướng mày ở chữ “chị”",
+        "cues": [
+          {
+            "ref": "An",
+            "start": 7,
+            "stop": 63,
+            "task": "Rủ chị vào ảnh",
+            "visible": "Nhướng mày ở chữ “chị”"
+          }
+        ]
+      },
+      {
+        "id": "S03",
+        "frames": 60,
+        "beat": "Thói quen",
+        "intent": "Cho thấy Hà chưa hiểu",
+        "action": "Qua vai An, Hà hơi ngẩng đầu.",
+        "entry": "An chờ Hà",
+        "exit": "Hà ngẩng cằm",
+        "cut": "Trở lại người đặt câu hỏi",
+        "overlap": 0,
+        "actors": [
+          {
+            "ref": "Ha",
+            "from": [
+              -0.68,
+              0,
+              0
+            ],
+            "to": [
+              -0.68,
+              0,
+              0
+            ],
+            "turn": 1.22,
+            "endTurn": 1.22
+          },
+          {
+            "ref": "An",
+            "from": [
+              0.68,
+              0,
+              0
+            ],
+            "to": [
+              0.68,
+              0,
+              0
+            ],
+            "turn": -1.22,
+            "endTurn": -1.22
+          },
+          {
+            "ref": "may",
+            "from": [
+              -0.36,
+              1.29,
+              0.84
+            ],
+            "to": [
+              -0.36,
+              1.29,
+              0.84
+            ],
+            "turn": 0,
+            "endTurn": 0
+          },
+          {
+            "ref": "tiem",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ],
+            "turn": 0,
+            "endTurn": 0
+          }
+        ],
+        "camera": {
+          "from": [
+            1.49,
+            1.58,
+            0.47
+          ],
+          "to": [
+            1.49,
+            1.58,
+            0.47
+          ],
+          "look": [
+            -0.38,
+            1.52,
+            0
+          ],
+          "endLook": [
+            -0.38,
+            1.52,
+            0
+          ],
+          "fov": 23,
+          "settle": 0.9
+        },
+        "light": {
+          "sky": "#1e4046",
+          "horizon": "#b36a39",
+          "key": "#ffdfac",
+          "strength": 1.25,
+          "sweep": [
+            0,
+            0
+          ]
+        },
+        "titles": [],
+        "sound": "Đáp gọn, cằm nhấc nhẹ",
+        "cues": [
+          {
+            "ref": "Ha",
+            "start": 8,
+            "stop": 47,
+            "task": "Gạt câu hỏi",
+            "visible": "Đáp gọn, cằm nhấc nhẹ"
+          }
+        ]
+      },
+      {
+        "id": "S04",
+        "frames": 84,
+        "beat": "Câu hỏi cũ",
+        "intent": "Khơi ký ức bằng một việc quen",
+        "action": "An nhìn chị, chậm lại trước hai chữ cuối.",
+        "entry": "Hà ngẩng cằm",
+        "exit": "An nhìn thẳng chị",
+        "cut": "Giữ lại một nhịp chờ",
+        "overlap": 0,
+        "actors": [
+          {
+            "ref": "Ha",
+            "from": [
+              -0.68,
+              0,
+              0
+            ],
+            "to": [
+              -0.68,
+              0,
+              0
+            ],
+            "turn": 1.22,
+            "endTurn": 1.22
+          },
+          {
+            "ref": "An",
+            "from": [
+              0.68,
+              0,
+              0
+            ],
+            "to": [
+              0.68,
+              0,
+              0
+            ],
+            "turn": -1.22,
+            "endTurn": -1.22
+          },
+          {
+            "ref": "may",
+            "from": [
+              -0.36,
+              1.29,
+              0.84
+            ],
+            "to": [
+              -0.36,
+              1.29,
+              0.84
+            ],
+            "turn": 0,
+            "endTurn": 0
+          },
+          {
+            "ref": "tiem",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ],
+            "turn": 0,
+            "endTurn": 0
+          }
+        ],
+        "camera": {
+          "from": [
+            -0.54,
+            1.59,
+            0.77
+          ],
+          "to": [
+            -0.49050000000000005,
+            1.5886500000000001,
+            0.7353500000000001
+          ],
+          "look": [
+            0.56,
+            1.56,
+            0
+          ],
+          "endLook": [
+            0.56,
+            1.56,
+            0
+          ],
+          "fov": 22,
+          "settle": 0.9
+        },
+        "light": {
+          "sky": "#1e4046",
+          "horizon": "#b36a39",
+          "key": "#ffdfac",
+          "strength": 1.25,
+          "sweep": [
+            0,
+            0
+          ]
+        },
+        "titles": [],
+        "sound": "Hạ cằm, giữ mắt ở chị",
+        "cues": [
+          {
+            "ref": "An",
+            "start": 8,
+            "stop": 74,
+            "task": "Dẫn chị tự nhớ",
+            "visible": "Hạ cằm, giữ mắt ở chị"
+          }
+        ]
+      },
+      {
+        "id": "S05",
+        "frames": 48,
+        "beat": "Một tiếng",
+        "intent": "Để Hà tự gọi tên người vắng mặt",
+        "action": "Hà đáp rồi im, mắt dừng ở An.",
+        "entry": "An nhìn thẳng chị",
+        "exit": "Hà lặng đi",
+        "cut": "Trở về An khi câu hỏi đổi nghĩa",
+        "overlap": 0,
+        "actors": [
+          {
+            "ref": "Ha",
+            "from": [
+              -0.68,
+              0,
+              0
+            ],
+            "to": [
+              -0.68,
+              0,
+              0
+            ],
+            "turn": 1.22,
+            "endTurn": 1.22
+          },
+          {
+            "ref": "An",
+            "from": [
+              0.68,
+              0,
+              0
+            ],
+            "to": [
+              0.68,
+              0,
+              0
+            ],
+            "turn": -1.22,
+            "endTurn": -1.22
+          },
+          {
+            "ref": "may",
+            "from": [
+              -0.36,
+              1.29,
+              0.84
+            ],
+            "to": [
+              -0.36,
+              1.29,
+              0.84
+            ],
+            "turn": 0,
+            "endTurn": 0
+          },
+          {
+            "ref": "tiem",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ],
+            "turn": 0,
+            "endTurn": 0
+          }
+        ],
+        "camera": {
+          "from": [
+            0.46,
+            1.6,
+            0.77
+          ],
+          "to": [
+            0.46,
+            1.6,
+            0.77
+          ],
+          "look": [
+            -0.54,
+            1.555,
+            0
+          ],
+          "endLook": [
+            -0.54,
+            1.555,
+            0
+          ],
+          "fov": 23,
+          "settle": 0.9
+        },
+        "light": {
+          "sky": "#1e4046",
+          "horizon": "#b36a39",
+          "key": "#ffdfac",
+          "strength": 1.25,
+          "sweep": [
+            0,
+            0
+          ]
+        },
+        "titles": [],
+        "sound": "Môi khép, mắt chớp một lần",
+        "cues": [
+          {
+            "ref": "Ha",
+            "start": 10,
+            "stop": 31,
+            "task": "Trả lời theo phản xạ",
+            "visible": "Môi khép, mắt chớp một lần"
+          }
+        ]
+      },
+      {
+        "id": "S06",
+        "frames": 60,
+        "beat": "Lật câu hỏi",
+        "intent": "Bắt đầu câu hỏi, dành phần cuối cho người nghe",
+        "action": "An liếc máy rồi ngước lên.",
+        "entry": "Hà lặng đi",
+        "exit": "An đang hỏi",
+        "cut": "Nối câu thoại qua điểm cắt",
+        "overlap": 0,
+        "actors": [
+          {
+            "ref": "Ha",
+            "from": [
+              -0.68,
+              0,
+              0
+            ],
+            "to": [
+              -0.68,
+              0,
+              0
+            ],
+            "turn": 1.22,
+            "endTurn": 1.22
+          },
+          {
+            "ref": "An",
+            "from": [
+              0.68,
+              0,
+              0
+            ],
+            "to": [
+              0.68,
+              0,
+              0
+            ],
+            "turn": -1.22,
+            "endTurn": -1.22
+          },
+          {
+            "ref": "may",
+            "from": [
+              -0.36,
+              1.29,
+              0.84
+            ],
+            "to": [
+              -0.36,
+              1.29,
+              0.84
+            ],
+            "turn": 0,
+            "endTurn": 0
+          },
+          {
+            "ref": "tiem",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ],
+            "turn": 0,
+            "endTurn": 0
+          }
+        ],
+        "camera": {
+          "from": [
+            -0.54,
+            1.59,
+            0.77
+          ],
+          "to": [
+            -0.54,
+            1.59,
+            0.77
+          ],
+          "look": [
+            0.56,
+            1.56,
+            0
+          ],
+          "endLook": [
+            0.56,
+            1.56,
+            0
+          ],
+          "fov": 22,
+          "settle": 0.9
+        },
+        "light": {
+          "sky": "#1e4046",
+          "horizon": "#b36a39",
+          "key": "#ffdfac",
+          "strength": 1.25,
+          "sweep": [
+            0,
+            0
+          ]
+        },
+        "titles": [],
+        "sound": "Chậm ở “ấy”, để hở câu",
+        "cues": [
+          {
+            "ref": "An",
+            "start": 6,
+            "stop": 54,
+            "task": "Gợi cuốn album",
+            "visible": "Chậm ở “ấy”, để hở câu"
+          }
+        ]
+      },
+      {
+        "id": "S07",
+        "frames": 96,
+        "beat": "Khoảng trống",
+        "intent": "Thấy quyết định trên gương mặt người nghe",
+        "action": "Giữ trên Hà. An nói ngoài khung. Hà cúi về nút hẹn giờ.",
+        "entry": "An đang hỏi",
+        "exit": "Hà cúi nhìn máy",
+        "cut": "Theo hướng mắt xuống nút",
+        "overlap": 0,
+        "actors": [
+          {
+            "ref": "Ha",
+            "from": [
+              -0.68,
+              0,
+              0
+            ],
+            "to": [
+              -0.68,
+              0,
+              0
+            ],
+            "turn": 1.22,
+            "endTurn": 1.22
+          },
+          {
+            "ref": "An",
+            "from": [
+              0.68,
+              0,
+              0
+            ],
+            "to": [
+              0.68,
+              0,
+              0
+            ],
+            "turn": -1.22,
+            "endTurn": -1.22
+          },
+          {
+            "ref": "may",
+            "from": [
+              -0.36,
+              1.29,
+              0.84
+            ],
+            "to": [
+              -0.36,
+              1.29,
+              0.84
+            ],
+            "turn": 0,
+            "endTurn": 0
+          },
+          {
+            "ref": "tiem",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ],
+            "turn": 0,
+            "endTurn": 0
+          }
+        ],
+        "camera": {
+          "from": [
+            0.46,
+            1.6,
+            0.77
+          ],
+          "to": [
+            0.32,
+            1.5937000000000001,
+            0.6622
+          ],
+          "look": [
+            -0.54,
+            1.555,
+            0
+          ],
+          "endLook": [
+            -0.54,
+            1.5,
+            0
+          ],
+          "fov": 23,
+          "settle": 0.9
+        },
+        "light": {
+          "sky": "#1e4046",
+          "horizon": "#b36a39",
+          "key": "#ffdfac",
+          "strength": 1.25,
+          "sweep": [
+            0,
+            0
+          ]
+        },
+        "titles": [],
+        "sound": "Nhẹ giọng ở “bố”, thôi thúc rồi dừng",
+        "cues": [
+          {
+            "ref": "An",
+            "start": 0,
+            "stop": 54,
+            "task": "Để chị tự nhận ra",
+            "visible": "Nhẹ giọng ở “bố”, thôi thúc rồi dừng"
+          },
+          {
+            "ref": "Ha",
+            "start": 50,
+            "stop": 96,
+            "task": "Tìm cách có mặt trong ảnh",
+            "visible": "Im, hạ mắt rồi cúi đầu về máy"
+          }
+        ]
+      },
+      {
+        "id": "S08",
+        "frames": 48,
+        "beat": "Hẹn giờ",
+        "intent": "Biến ý nghĩ thành hành động",
+        "action": "Tay Hà chạm nút, đèn bật rồi tay rời máy.",
+        "entry": "Hà cúi nhìn máy",
+        "exit": "Đèn hẹn giờ bật",
+        "cut": "Cắt khi đèn đỏ nháy",
+        "overlap": 0,
+        "actors": [
+          {
+            "ref": "Ha",
+            "from": [
+              -0.68,
+              0,
+              0
+            ],
+            "to": [
+              -0.68,
+              0,
+              0
+            ],
+            "turn": 1.22,
+            "endTurn": 1.22
+          },
+          {
+            "ref": "An",
+            "from": [
+              0.68,
+              0,
+              0
+            ],
+            "to": [
+              0.68,
+              0,
+              0
+            ],
+            "turn": -1.22,
+            "endTurn": -1.22
+          },
+          {
+            "ref": "may",
+            "from": [
+              -0.36,
+              1.29,
+              0.84
+            ],
+            "to": [
+              -0.36,
+              1.29,
+              0.84
+            ],
+            "turn": 0,
+            "endTurn": 0
+          },
+          {
+            "ref": "tiem",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ],
+            "turn": 0,
+            "endTurn": 0
+          }
+        ],
+        "camera": {
+          "from": [
+            -0.12,
+            1.75,
+            1.56
+          ],
+          "to": [
+            -0.12,
+            1.75,
+            1.56
+          ],
+          "look": [
+            -0.403,
+            1.39,
+            0.84
+          ],
+          "endLook": [
+            -0.403,
+            1.39,
+            0.84
+          ],
+          "fov": 24,
+          "settle": 0.9
+        },
+        "light": {
+          "sky": "#1e4046",
+          "horizon": "#b36a39",
+          "key": "#ffdfac",
+          "strength": 1.25,
+          "sweep": [
+            0,
+            0
+          ]
+        },
+        "titles": [],
+        "sound": "F22 · Tách nút, tiếng đếm.",
+        "cues": [
+          {
+            "ref": "Ha",
+            "start": 0,
+            "stop": 47,
+            "task": "Tự đưa mình vào ảnh",
+            "visible": "Chạm tại F22, rút tay sau tiếng tách"
+          }
+        ]
+      },
+      {
+        "id": "S09",
+        "frames": 96,
+        "beat": "Đổi chỗ",
+        "intent": "Hà chấp nhận bỏ vị trí sau máy",
+        "action": "Hai người dịch về giữa, cùng quay về ống kính.",
+        "entry": "Đèn hẹn giờ bật",
+        "exit": "Hai chị em đứng sát nhau",
+        "cut": "Cắt sang góc nhìn của máy ảnh",
+        "overlap": 0,
+        "actors": [
+          {
+            "ref": "Ha",
+            "from": [
+              -0.68,
+              0,
+              0
+            ],
+            "to": [
+              -0.213,
+              0,
+              0
+            ],
+            "turn": 1.22,
+            "endTurn": 0
+          },
+          {
+            "ref": "An",
+            "from": [
+              0.68,
+              0,
+              0
+            ],
+            "to": [
+              0.213,
+              0,
+              0
+            ],
+            "turn": -1.22,
+            "endTurn": 0
+          },
+          {
+            "ref": "may",
+            "from": [
+              -0.36,
+              1.29,
+              0.84
+            ],
+            "to": [
+              -0.36,
+              1.29,
+              0.84
+            ],
+            "turn": 0,
+            "endTurn": 0
+          },
+          {
+            "ref": "tiem",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ],
+            "turn": 0,
+            "endTurn": 0
+          }
+        ],
+        "camera": {
+          "from": [
+            0,
+            1.56,
+            3.35
+          ],
+          "to": [
+            0,
+            1.5474,
+            3.1155
+          ],
+          "look": [
+            0,
+            1.38,
+            0
+          ],
+          "endLook": [
+            0,
+            1.38,
+            0
+          ],
+          "fov": 25,
+          "settle": 0.9
+        },
+        "light": {
+          "sky": "#1e4046",
+          "horizon": "#b36a39",
+          "key": "#ffdfac",
+          "strength": 1.25,
+          "sweep": [
+            0,
+            0
+          ]
+        },
+        "titles": [],
+        "sound": "Giọng nhỏ, dứt ở “tí”",
+        "cues": [
+          {
+            "ref": "Ha",
+            "start": 7,
+            "stop": 49,
+            "task": "Xin em nhường chỗ",
+            "visible": "Giọng nhỏ, dứt ở “tí”"
+          }
+        ]
+      },
+      {
+        "id": "S10",
+        "frames": 72,
+        "beat": "Có cả hai",
+        "intent": "Trả lại một bức hình đủ người",
+        "action": "Hai chị em nghiêng đầu vào nhau. Chớp sáng rồi giữ hình.",
+        "entry": "Hai chị em đứng sát nhau",
+        "exit": "Ảnh đôi",
+        "cut": "Kết trên ảnh tĩnh",
+        "overlap": 0,
+        "actors": [
+          {
+            "ref": "Ha",
+            "from": [
+              -0.213,
+              0,
+              0
+            ],
+            "to": [
+              -0.213,
+              0,
+              0
+            ],
+            "turn": 0,
+            "endTurn": 0
+          },
+          {
+            "ref": "An",
+            "from": [
+              0.213,
+              0,
+              0
+            ],
+            "to": [
+              0.213,
+              0,
+              0
+            ],
+            "turn": 0,
+            "endTurn": 0
+          },
+          {
+            "ref": "may",
+            "from": [
+              -0.36,
+              1.29,
+              0.84
+            ],
+            "to": [
+              -0.36,
+              1.29,
+              0.84
+            ],
+            "turn": 0,
+            "endTurn": 0
+          },
+          {
+            "ref": "tiem",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0
+            ],
+            "turn": 0,
+            "endTurn": 0
+          }
+        ],
+        "camera": {
+          "from": [
+            -0.36,
+            1.29,
+            0.84
+          ],
+          "to": [
+            -0.36,
+            1.29,
+            0.84
+          ],
+          "look": [
+            0,
+            1.54,
+            0
+          ],
+          "endLook": [
+            0,
+            1.54,
+            0
+          ],
+          "fov": 44,
+          "settle": 0.9
+        },
+        "light": {
+          "sky": "#1e4046",
+          "horizon": "#b36a39",
+          "key": "#ffdfac",
+          "strength": 1.25,
+          "sweep": [
+            0,
+            0
+          ]
+        },
+        "titles": [],
+        "sound": "F36 · Màn trập. Để tiếng phòng tan dần.",
+        "cues": [
+          {
+            "ref": "An",
+            "start": 0,
+            "stop": 72,
+            "task": "Giữ chị ở lại",
+            "visible": "Nghiêng đầu về chị, nhìn vào ống kính"
+          }
+        ]
+      }
+    ]
+  },
+  "scene": {
+    "api": 1,
+    "id": "studio",
+    "module": "scene.mjs",
+    "params": {
+      "people": [
+        "Ha",
+        "An"
+      ],
+      "prop": "may",
+      "wall": "#124650"
+    },
+    "requires": [
+      "press",
+      "release",
+      "freeze",
+      "move",
+      "portrait",
+      "look",
+      "line2",
+      "line5",
+      "line6",
+      "line7"
+    ],
+    "schema": "scene.schema.json"
+  },
+  "events": {
+    "start": {
+      "shot": "S01",
+      "frame": 0
+    },
+    "line1": {
+      "shot": "S01",
+      "frame": 12
+    },
+    "line2": {
+      "shot": "S02",
+      "frame": 7
+    },
+    "line3": {
+      "shot": "S03",
+      "frame": 8
+    },
+    "line4": {
+      "shot": "S04",
+      "frame": 8
+    },
+    "line5": {
+      "shot": "S05",
+      "frame": 10
+    },
+    "line6": {
+      "shot": "S06",
+      "frame": 6
+    },
+    "line7": {
+      "shot": "S07",
+      "frame": 0
+    },
+    "line9": {
+      "shot": "S09",
+      "frame": 7
+    },
+    "press": {
+      "shot": "S08",
+      "frame": 22
+    },
+    "move": {
+      "shot": "S09",
+      "frame": 0
+    },
+    "portrait": {
+      "shot": "S10",
+      "frame": 0
+    },
+    "flash": {
+      "shot": "S10",
+      "frame": 36
+    },
+    "look": {
+      "after": "press",
+      "frame": -63
+    },
+    "release": {
+      "after": "press",
+      "frame": 5
+    },
+    "freeze": {
+      "after": "flash",
+      "frame": -3
+    }
+  },
+  "markers": {
+    "press": "Hẹn giờ",
+    "portrait": "Ảnh đôi",
+    "flash": "Màn trập",
+    "line7": "Câu hỏi ngoài hình"
+  },
+  "views": {
+    "S09": "move",
+    "S10": "portrait"
+  },
+  "audio": [
+    {
+      "type": "room",
+      "at": "start",
+      "gain": 0.018
+    },
+    {
+      "type": "note",
+      "at": "start",
+      "offset": 0,
+      "hz": 220,
+      "gain": 0.068,
+      "seconds": 2.7
+    },
+    {
+      "type": "note",
+      "at": "start",
+      "offset": 13,
+      "hz": 330,
+      "gain": 0.068,
+      "seconds": 2.7
+    },
+    {
+      "type": "note",
+      "at": "line5",
+      "offset": 14,
+      "hz": 196,
+      "gain": 0.068,
+      "seconds": 2.7
+    },
+    {
+      "type": "note",
+      "at": "press",
+      "offset": -38,
+      "hz": 165,
+      "gain": 0.068,
+      "seconds": 2.7
+    },
+    {
+      "type": "note",
+      "at": "move",
+      "offset": 0,
+      "hz": 220,
+      "gain": 0.068,
+      "seconds": 2.7
+    },
+    {
+      "type": "note",
+      "at": "move",
+      "offset": 12,
+      "hz": 330,
+      "gain": 0.068,
+      "seconds": 2.7
+    },
+    {
+      "type": "note",
+      "at": "portrait",
+      "offset": 0,
+      "hz": 440,
+      "gain": 0.068,
+      "seconds": 2.7
+    },
+    {
+      "type": "note",
+      "at": "flash",
+      "offset": 0,
+      "hz": 330,
+      "gain": 0.068,
+      "seconds": 2.7
+    },
+    {
+      "type": "note",
+      "at": "press",
+      "offset": 0,
+      "hz": 1174,
+      "seconds": 0.1,
+      "gain": 0.11
+    },
+    {
+      "type": "note",
+      "at": "press",
+      "offset": 24,
+      "hz": 1174,
+      "seconds": 0.1,
+      "gain": 0.11
+    },
+    {
+      "type": "note",
+      "at": "press",
+      "offset": 48,
+      "hz": 1174,
+      "seconds": 0.1,
+      "gain": 0.11
+    },
+    {
+      "type": "note",
+      "at": "press",
+      "offset": 72,
+      "hz": 1174,
+      "seconds": 0.1,
+      "gain": 0.11
+    },
+    {
+      "type": "note",
+      "at": "press",
+      "offset": 96,
+      "hz": 1174,
+      "seconds": 0.1,
+      "gain": 0.11
+    },
+    {
+      "type": "note",
+      "at": "press",
+      "offset": 120,
+      "hz": 1174,
+      "seconds": 0.1,
+      "gain": 0.11
+    },
+    {
+      "type": "note",
+      "at": "press",
+      "offset": 132,
+      "hz": 1174,
+      "seconds": 0.1,
+      "gain": 0.11
+    },
+    {
+      "type": "note",
+      "at": "press",
+      "offset": 144,
+      "hz": 1174,
+      "seconds": 0.1,
+      "gain": 0.11
+    },
+    {
+      "type": "note",
+      "at": "press",
+      "offset": 150,
+      "hz": 1174,
+      "seconds": 0.1,
+      "gain": 0.11
+    },
+    {
+      "type": "click",
+      "at": "press",
+      "gain": 0.38
+    },
+    {
+      "type": "click",
+      "at": "flash",
+      "gain": 0.38
+    },
+    {
+      "type": "click",
+      "at": "flash",
+      "offset": 2,
+      "gain": 0.22
+    }
+  ],
+  "overlays": [
+    {
+      "type": "vignette",
+      "at": "start"
+    },
+    {
+      "type": "flash",
+      "at": "flash"
+    }
+  ],
+  "voices": {
+    "Ha": {
+      "name": "Linh",
+      "rate": 170,
+      "pitch": 0.91
+    },
+    "An": {
+      "name": "Linh",
+      "rate": 183,
+      "pitch": 1.055
+    }
+  },
+  "lines": [
+    {
+      "speaker": "Ha",
+      "text": "Còn một kiểu. Em đứng yên nhé.",
+      "at": "line1",
+      "frames": 65
+    },
+    {
+      "speaker": "An",
+      "text": "Thế chị đứng bên đấy làm gì?",
+      "at": "line2",
+      "frames": 56
+    },
+    {
+      "speaker": "Ha",
+      "text": "Thì chụp cho em.",
+      "at": "line3",
+      "frames": 39
+    },
+    {
+      "speaker": "An",
+      "text": "Hồi bé, ai chụp cho hai đứa mình?",
+      "at": "line4",
+      "frames": 66
+    },
+    {
+      "speaker": "Ha",
+      "text": "Bố.",
+      "at": "line5",
+      "frames": 21
+    },
+    {
+      "speaker": "An",
+      "text": "Thế trong cả quyển ảnh ấy…",
+      "at": "line6",
+      "frames": 48
+    },
+    {
+      "speaker": "An",
+      "text": "…có tấm nào có bố không?",
+      "at": "line7",
+      "frames": 54,
+      "offscreen": true
+    },
+    {
+      "speaker": "Ha",
+      "text": "Dịch vào một tí.",
+      "at": "line9",
+      "frames": 42
+    }
+  ]
+}

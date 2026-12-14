@@ -1,6 +1,6 @@
 # Đề xuất nâng cấp creative-previs sau hai dự án
 
-Trạng thái đề xuất để duyệt. Đối chiếu skill tại `d4b2a27` với hai example trong workspace. Chưa thay đổi runtime. Hai thư mục example đang nằm ngoài Git, nên cần lưu source và fixture trước khi dùng chúng làm mốc hồi quy cho máy khác.
+Bản ghi trước khi triển khai. Các script cũ trong bảng nằm ở commit `3865300`. Xem [kết quả v2](V2-REPORT.md) để biết hiện trạng. Đối chiếu skill tại `d4b2a27` với hai example trong workspace. Chưa thay đổi runtime. Hai thư mục example đang nằm ngoài Git, nên cần lưu source và fixture trước khi dùng chúng làm mốc hồi quy cho máy khác.
 
 ## Quyết định kiến trúc
 
@@ -14,12 +14,12 @@ Skill hiện có [router](../../plugins/mtr/skills/creative-previs/SKILL.md), [s
 
 | Công đoạn | Kiểu cuối · 10 shot | Red Bull · 59 shot | Phần cần dùng chung |
 |---|---|---|---|
-| Lên lịch | [story.mjs](examples/kieu-cuoi/story.mjs) tự ghép câu thoại, góc máy và JSON | [edit.mjs](examples/redline/edit.mjs) tự viết 24 thiết lập máy và nhịp 144 BPM | Biên dịch beat, thoại, thời lượng khóa và camera thành lịch frame |
-| Dàn cảnh | [studio.js](examples/kieu-cuoi/studio.js) dựng tiệm ảnh, người, mắt, tay, máy ảnh | [race.js](examples/redline/race.js) dựng xe, bánh, đối thủ, đường, lon, nhãn, tia lửa | Cây đối tượng, vật liệu, điểm gắn, chuyển động theo đường, camera theo vật thể |
-| Tích hợp | [prepare.py](examples/kieu-cuoi/prepare.py) thay createStage, thêm chớp sáng và viền ảnh | [prep.py](examples/redline/prep.py) thay createStage, nhúng texture và vẽ end card | Giao diện mở rộng cảnh và lớp đồ họa có phiên bản |
-| Tiếng | [mix.py](examples/kieu-cuoi/mix.py) dùng macOS Linh, xử lý cao độ, đếm giờ và màn trập | [sound.py](examples/redline/sound.py) tổng hợp nhịp, máy, gió và hiệu ứng theo góc | Track thoại, nhạc, tiếng nền, hiệu ứng, bộ trộn và đồng bộ |
-| Đóng gói | [build.sh](examples/kieu-cuoi/build.sh) sao chép skill và ghép audio riêng | [build.sh](examples/redline/build.sh) tải ảnh, vá thời lượng FFmpeg và ghép audio riêng | Build trong thư mục dự án, xác minh cả MP4 có tiếng và tài sản |
-| Duyệt | [review.py](examples/kieu-cuoi/review.py) dựng tab thoại, sơ đồ, storyboard | [review.py](examples/redline/review.py) dựng danh sách shot, nút tới pha vượt và end card | Một player có âm thanh, các bảng hiển thị theo dữ liệu |
+| Lên lịch | `examples/kieu-cuoi/story.mjs` tự ghép câu thoại, góc máy và JSON | `examples/redline/edit.mjs` tự viết 24 thiết lập máy và nhịp 144 BPM | Biên dịch beat, thoại, thời lượng khóa và camera thành lịch frame |
+| Dàn cảnh | `examples/kieu-cuoi/studio.js` dựng tiệm ảnh, người, mắt, tay, máy ảnh | `examples/redline/race.js` dựng xe, bánh, đối thủ, đường, lon, nhãn, tia lửa | Cây đối tượng, vật liệu, điểm gắn, chuyển động theo đường, camera theo vật thể |
+| Tích hợp | `examples/kieu-cuoi/prepare.py` thay createStage, thêm chớp sáng và viền ảnh | `examples/redline/prep.py` thay createStage, nhúng texture và vẽ end card | Giao diện mở rộng cảnh và lớp đồ họa có phiên bản |
+| Tiếng | `examples/kieu-cuoi/mix.py` dùng macOS Linh, xử lý cao độ, đếm giờ và màn trập | `examples/redline/sound.py` tổng hợp nhịp, máy, gió và hiệu ứng theo góc | Track thoại, nhạc, tiếng nền, hiệu ứng, bộ trộn và đồng bộ |
+| Đóng gói | `examples/kieu-cuoi/build.sh` sao chép skill và ghép audio riêng | `examples/redline/build.sh` tải ảnh, vá thời lượng FFmpeg và ghép audio riêng | Build trong thư mục dự án, xác minh cả MP4 có tiếng và tài sản |
+| Duyệt | `examples/kieu-cuoi/review.py` dựng tab thoại, sơ đồ, storyboard | `examples/redline/review.py` dựng danh sách shot, nút tới pha vượt và end card | Một player có âm thanh, các bảng hiển thị theo dữ liệu |
 
 Các profile nên mô tả mục tiêu và cách đánh giá. Ví dụ một brand film có thể vừa có đối thoại, vừa có xe chạy và cận sản phẩm. Người dùng không cần chọn thêm một profile lai cho mỗi tổ hợp.
 
@@ -41,7 +41,7 @@ Các profile nên mô tả mục tiêu và cách đánh giá. Ví dụ một bra
 
 - Kiểu cuối dùng các mốc tuyệt đối cho tay, đèn và màn trập. Vị trí tương đối của nhân vật còn phụ thuộc thứ tự actors. Thoại gắn với titles khiến tắt phụ đề có thể làm mất cả chuyển động miệng và giọng.
 - Red Bull tách tên góc máy từ câu mô tả cut. Sửa câu chữ hay dịch nó có thể làm đổi hình và âm thanh. Con số 10 frame mỗi beat chỉ đúng tại 144 BPM và 24 fps.
-- Bản nối đầu Red Bull có 1.440 frame nhưng FFprobe báo 59,998698 giây. [timing.py](examples/redline/timing.py) ghi duration theo frame cho từng clip và bản cuối đạt 60 giây, 24 fps. Cần đưa cách xử lý về bộ ghép chung và kiểm tra thêm các frame rate và overlap.
+- Bản nối đầu Red Bull có 1.440 frame nhưng FFprobe báo 59,998698 giây. `examples/redline/timing.py` ghi duration theo frame cho từng clip và bản cuối đạt 60 giây, 24 fps. Cần đưa cách xử lý về bộ ghép chung và kiểm tra thêm các frame rate và overlap.
 - Lệnh verify hiện kiểm tra sản phẩm của renderer. File có tiếng, trang review riêng và tài nguyên đầu vào của hai example nằm ngoài phạm vi hash của lần verify đó.
 
 ## 3. Kiến trúc đề xuất

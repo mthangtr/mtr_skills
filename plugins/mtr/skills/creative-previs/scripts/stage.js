@@ -1,3 +1,5 @@
+import { kit, motors, follow, aim } from './modules/rigs.js'
+import { composite } from './modules/composite.js'
 // Pure local-frame seeks. Scene coordinates use Three.js Y-up, front toward +Z.
 import * as T from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
@@ -185,6 +187,7 @@ function person(group, a) {
   sphere(head, 0, -0.012, 0.112, 0.018, 0.021, 0.022, skin)
   mesh(group, cylinder(0.052, 0.12), skin, 0, 1.437)
   mesh(group, box(0.41, 0.53, 0.235, 0.096), cloth, 0, 1.185)
+  const mouth = sphere(head, 0, -0.046, 0.116, 0.019, 0.003, 0.006, dark)
   const arms = []
   for (const side of [-1, 1]) {
     sphere(head, 0.045 * side, 0.018, 0.109, 0.011, 0.009, 0.009, dark)
@@ -208,6 +211,7 @@ function person(group, a) {
   foot.rotation.x = -Math.PI / 2
   group.add(foot)
   return (t, x, e, o) => {
+    if (mouth) mouth.y = 0.003 + 0.011 * (o.speech || 0)
     head.rotation.set(
       mix(o.startPitch || 0, o.pitch || 0, t),
       mix(o.startGaze || 0, o.gaze || 0, t),
@@ -311,21 +315,65 @@ function createStage(p, renderer) {
     renderer.render(scene, camera)
   }
 }
-export function makePlayer(p, canvas) {
+export function makePlayer(p, canvas, timeline, factory, config) {
   canvas.width = p.width
   canvas.height = p.height
   const ctx = canvas.getContext('2d'),
     renderer = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true })
   renderer.setSize(p.width, p.height)
-  const draw = createStage(p, renderer)
+  const helpers = { mesh, mix, ease, lerp }
+  const { width, height, fps } = p
+  const asset = (id) => {
+    const a = p.assets.find((a) => a.id === id)
+    if (!a) throw Error('unknown asset ' + id)
+    const { role, prompt, source, locks, ...visual } = a
+    return visual
+  }
+  const custom = factory?.({
+    T,
+    renderer,
+    width,
+    height,
+    fps,
+    asset,
+    events: timeline.events,
+    params: config.params,
+    textures: config.textures,
+    kit: kit(helpers),
+    motors: motors(helpers),
+    follow,
+    aim,
+    ...helpers,
+  })
+  if (factory && (typeof custom?.sample !== 'function' || typeof custom.dispose !== 'function'))
+    throw Error('scene must implement sample and dispose')
+  const draw = custom ? null : createStage(p, renderer)
   const layer = document.createElement('canvas')
   layer.width = p.width
   layer.height = p.height
   const g = layer.getContext('2d')
   function shot(i, n, alpha = 1, zoom = 1) {
     const s = p.shots[i]
-    draw(s, n, zoom)
+    const f = (timeline?.starts[i] ?? 0) + n
+    const speech = (id) => {
+      const line = timeline?.lines.find(
+        (l) => !l.offscreen && l.speaker === id && l.start <= f && l.stop > f,
+      )
+      if (!line) return 0
+      const phase = f - line.start
+      return line.envelope?.[phase] ?? Math.abs(Math.sin(phase * 0.57))
+    }
+    if (custom) {
+      const { cues, cut, beat, intent, entry, exit, action, sound, ...image } = s
+      custom.sample({ shot: image, frame: f, local: n, view: timeline.views[s.id], zoom, speech })
+    } else
+      draw(
+        timeline ? { ...s, actors: s.actors.map((a) => ({ ...a, speech: speech(a.ref) })) } : s,
+        n,
+        zoom,
+      )
     g.drawImage(renderer.domElement, 0, 0)
+    if (timeline) composite(g, width, height, f, timeline.overlays)
     for (const c of s.titles) {
       if (n < c.start || n >= c.stop) continue
       const v = c.fade ? ease((n - c.start) / c.fade) : 1
@@ -360,5 +408,12 @@ export function makePlayer(p, canvas) {
     })
     return last.id
   }
-  return { shot, seek }
+  return {
+    shot,
+    seek,
+    dispose() {
+      custom?.dispose()
+      renderer.dispose()
+    },
+  }
 }

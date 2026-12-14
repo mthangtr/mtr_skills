@@ -12,6 +12,10 @@ node scripts/previs.mjs render examples/soir.json /tmp/soir-v1
 node scripts/previs.mjs verify /tmp/soir-v1
 ```
 
+For new productions and film.json follow [v2](workflow-v2.md). Its authoring file and the sibling module, schema, textures and takes form the editable project. The project.json revision instructions below apply only to v1.
+
+## V1 and shared shot fields
+
 Use a new output directory each time. For another brief, author a fresh project using the example structure. Read the profile's required details from its manifest. Use short filesystem-safe ASCII IDs. A pending direction or nonempty missing array permits check only. For a revision copy project.json into your working area, edit it and append the previous output folder after the new folder in the render command. SHA-256 keys reuse unchanged clips. Preserve earlier folders for rollback. Set locale to vi for a Vietnamese review or en for English. Open index.html to seek shots and copy prompts. The standalone preview.html supports playback, frame scrubbing and inspection zoom. Changes to zoom are temporary. Edit JSON to persist a camera move.
 
 | Data | Meaning |
@@ -37,6 +41,6 @@ Record each review finding with shot IDs, frames, expected and observed behavior
 
 ## Add a profile
 
-Copy one profile folder, change the manifest ID to its directory name, increment version and supply trigger, supported capabilities, module names, a JSON Schema for details and a direction guide with a calibrated rubric and failure case. Run list, contract tests and a rendered fixture. Keep shared contracts stable. If an effect exceeds the existing primitives, extend the renderer and test its seeks before advertising the capability.
+Copy one profile folder, change the manifest ID to its directory name, increment version and supply trigger, supported capabilities, module names, a JSON Schema for details and a direction guide with a calibrated rubric and failure case. Run list, contract tests and a rendered fixture. Keep shared contracts stable. For effects beyond existing primitives, build and test a project-local scene with the v2 template. Keep the shared renderer unchanged.
 
 The optional asset field `role` and shot array `cues` follow [rehearsal](rehearsal.md). The renderer exports shots.md with master intervals, local cue ranges and frame links. Changing role or cues alone refreshes the handoff and preserves clip cache keys. For visual revisions edit the staged action as well.
