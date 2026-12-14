@@ -6,8 +6,8 @@
 
 **A Claude Code plugin marketplace with skills for business, marketing, design, motion video, games and review.**
 
-![Plugin version](https://img.shields.io/badge/mtr-v2.2.0-1f2937?style=flat-square)
-![Skills](https://img.shields.io/badge/skills-11-1f2937?style=flat-square)
+![Plugin version](https://img.shields.io/badge/mtr-v2.5.0-1f2937?style=flat-square)
+![Skills](https://img.shields.io/badge/skills-13-1f2937?style=flat-square)
 ![Claude Code](https://img.shields.io/badge/Claude_Code-plugin-d97757?style=flat-square)
 
 [Install](#install) • [Skills](#skills) • [How a skill is built](#how-a-skill-is-built) • [Evals](#evals) • [Repository layout](#repository-layout)
@@ -60,7 +60,7 @@ Skills trigger on their own. To call one directly, use its namespaced name, for 
 |---|---|
 | `designing-presentation-slides` | Outline, write or review decks and slidedocs where every title states a point. |
 | `premium-saas-taste` | Design SaaS landing pages and app screens that look studio-made, not generic. Works alongside `/impeccable`. |
-| [`creative-previs`](plugins/mtr/skills/creative-previs/SKILL.md) | Direct narrative and brand films, product spots, UGC or motion graphics. Render editable Three.js shot previews and animatics. [Setup and evaluations](evals/creative-previs/RUN.md). |
+| [`creative-previs`](plugins/mtr/skills/creative-previs/SKILL.md) | Direct narrative and brand films, product spots, UGC or motion graphics. Render silent Three.js previews and export timed scripts, sound direction and generation prompts. [Setup and evaluations](evals/creative-previs/RUN.md). |
 | `making-motion-videos` | Build launch films, teasers and explainers as HTML `seek(t)` pages, render them frame by frame in headless Chromium, and QA the result. |
 
 ### Games
