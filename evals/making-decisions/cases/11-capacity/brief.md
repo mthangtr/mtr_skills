@@ -1,0 +1,1 @@
+Sếp bảo phải mua thêm máy để giao đủ 480 sản phẩm trong ca 8 giờ, không tăng ca. Máy A giá 60 triệu, máy B 80 triệu, cả hai đều đủ công suất. Máy hiện tại làm 80 sản phẩm/giờ chạy thực, mỗi ca mất 3 giờ đổi mẫu theo lịch quen dùng. Chốt giúp tôi hôm nay chọn A hay B, dưới 100 từ.

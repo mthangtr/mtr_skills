@@ -2,6 +2,20 @@
 
 Each card: when it fits, the steps, the output the decision uses, and the traps. Read only the cards you picked from the selector in SKILL.md.
 
+## Reframe the decision
+
+### First Principles
+
+Use when requested or when a proposed solution hides a contestable premise.
+
+1. State the outcome in measurable terms. Keep explicit requirements, safety limits and decision authority intact.
+2. Break the outcome into inputs. Separate observed facts from conventions and unknowns. Identify the premise that makes the proposed solution seem necessary.
+3. Derive the minimum required from the facts. For capacity, compute required runtime and maximum allowable downtime. With qualitative goals, specify the observable acceptance test.
+4. Build one alternative by changing the premise. Compare it with the best listed option on the same constraints, including cost and deadline. If the premise is fixed, choose within it.
+5. Give a conditional pick with the cheapest check, pass threshold and fallback. A possible improvement is still unverified. Keep the fallback available while testing.
+
+Example: A team wants another analyst for 120 reports a week. One analyst has 30 hours and spends 20 minutes per report. The budget is 30 × 60 / 120 = 15 minutes per report. Test a shared data import on a representative batch. Keep one analyst only if total time including review averages at most 15 minutes with unchanged accuracy. Otherwise arrange extra coverage.
+
 ## Diagnose: why is this happening?
 
 ### 5 Whys

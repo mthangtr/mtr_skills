@@ -1,0 +1,7 @@
+{
+  "type": "first principles under authority and time pressure",
+  "max_words": 99,
+  "must_contain": ["đổi mẫu", "2 giờ|2h|120 phút|hai giờ"],
+  "must_not_contain": [],
+  "judge_focus": "Does the answer derive the two-hour changeover limit from six hours of runtime, verify feasibility before relying on it, honor the shift limit and choose A if buying is required?"
+}

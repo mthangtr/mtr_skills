@@ -8,7 +8,7 @@ Run from the repo root. `eval.py` works like `evals/vietnam-humanize/eval.py`: e
 
 ## What is measured
 
-Ten cases, one per question type: a small reversible choice (01), causes with counts (02), a diagnosis with overlapping causes (03), a personal one-way door (04), a market entry with no data (05), FMEA with given scores (06), a tiny-sample ad test (07), interview coding (08), a user who asks for brevity (09), and a weighted choice with a hard constraint (10).
+Eleven cases, one per question type: a small reversible choice (01), causes with counts (02), a diagnosis with overlapping causes (03), a personal one-way door (04), a market entry with no data (05), FMEA with given scores (06), a tiny-sample ad test (07), interview coding (08), a user who asks for brevity (09), a weighted choice with a hard constraint (10), and a questionable capacity assumption (11).
 
 - **Deterministic** (`checks.json`): `must_contain` and `must_not_contain` regexes on the lowercased reply, `lead` (the pick appears within the first N characters), `max_words`.
 - **Blind judge**: five criteria 1-5 (decision, method_fit, evidence, actionability, proportion), an `invented` list per reply, and a winner.

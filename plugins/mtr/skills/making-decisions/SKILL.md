@@ -1,6 +1,6 @@
 ---
 name: making-decisions
-description: Use when the user delegates a decision ("decide for me", "which should I pick", "should I…", "what do I fix first") or asks for an analysis that must end in a choice: root cause of a problem, prioritising causes, risks or features, a strategy, market or career move, or reading data or interviews to settle a question. Vietnamese triggers include "quyết giúp tôi", "chọn giúp", "nên làm gì trước", "có nên … không", "duyệt hay không", "phân tích nguyên nhân", "tìm nguyên nhân gốc rễ", "đánh giá rủi ro".
+description: Use when the user delegates a decision ("decide for me", "which should I pick", "should I…", "what do I fix first") or asks for an analysis that must end in a choice: root cause of a problem, prioritising causes, risks or features, a strategy, market or career move, or reading data or interviews to settle a question. Also use when a decision calls for first principles, questioning a false dilemma or "tư duy từ nguyên lý đầu tiên". Vietnamese triggers include "quyết giúp tôi", "chọn giúp", "nên làm gì trước", "có nên … không", "duyệt hay không", "phân tích nguyên nhân", "tìm nguyên nhân gốc rễ", "đánh giá rủi ro".
 ---
 
 # Making decisions
@@ -14,6 +14,7 @@ The user handed you the decision. Your job is to make it, with the analysis that
 1. **Frame.** Write down, for yourself:
    - the decision in one line, and the goal it serves (ask "để làm gì?" until you reach the user's own end goal, such as profit, time, safety, peace of mind);
    - the must-haves: hard constraints any option has to meet (deadline, budget, legal, a start date);
+   - silently check whether the proposed means are actually required. Separate fixed constraints from habits. If a premise could change the pick, use First Principles before screening options, even in a short answer.
    - the question type, from the selector below. Many requests chain two: diagnose, then choose.
    Done when: decision, goal, must-haves and question type are written.
 
@@ -27,12 +28,13 @@ The user handed you the decision. Your job is to make it, with the analysis that
    When the user asks for a short answer, quick wins regardless. Done when: depth chosen.
 
 3. **Facts and the crux.**
+   - When capacity is measurable as output per hour, work backwards on the existing process. Show required runtime = target ÷ current rate and allowable downtime = available time − required runtime. If current downtime is customary, check whether it can meet that limit before the decision deadline. Give the purchase pick if fixed or unverified.
    - Compute the key quantities from the user's own numbers and show the arithmetic: shares, deltas, runway (savings ÷ monthly spend), break-even, per-unit margin, RPN, weighted totals. A missed key quantity is the most common gap; ask "what number would a CFO compute first here?"
    - Everything not in the request is an assumption. Label it as one ("giả định", "ước tính") at the point you use it. Industry norms, typical rates and remembered statistics stay labelled assumptions; set thresholds from the user's numbers (their expenses, their margin, their deadline) rather than from a norm.
    - Name the **crux**: the unknown that would flip the decision. If learning it is cheap relative to the stakes, learning it becomes the first action.
    Done when: every number you will use is either from the request, computed from it, or labelled.
 
-4. **Options.** Keep the user's options, and add the status quo and one staged or hybrid option when they are missing (pilot, trial month, partial budget, unpaid leave). Screen out any option that fails a must-have before scoring, and say so; if the must-have might bend, name the one question that would test it.
+4. **Options.** Respect an explicitly closed shortlist. Otherwise keep the user's options, and add the status quo and one staged or hybrid option when they are missing (pilot, trial month, partial budget, unpaid leave). Screen out any option that fails a must-have before scoring, and say so; if the must-have might bend, name the one question that would test it.
    Done when: options are listed and screened.
 
 5. **Analyse.** Pick at most three methods from the selector, and read their cards in `references/methods.md` before using them. Use the method's output, not its name: a ranked cause table, a discriminating check, a scored matrix, an RPN list, a theme count with source ids.
@@ -48,6 +50,7 @@ The user handed you the decision. Your job is to make it, with the analysis that
 7. **Deliver** in the user's language, with headings and labels in that language too. The shape follows the depth from step 2.
 
    **Quick** (under 120 words, no headings): the pick in the first sentence; one or two sentences of reason; one sentence naming when to check and what result would make the user switch.
+   If the premise is fixed, use the ordinary Quick format and accept stated qualifications. For a short First Principles answer with a contestable premise, use three short sentences targeting 70% of the user’s word limit, counting space-separated tokens including math. (1) Pick the best qualifying option by the deadline unless the premise is disproved in time. (2) Derive the threshold for the current process only, keeping each option’s facts separate. (3) Say what to verify before that deadline to avoid the purchase or change the pick. Omit implementation examples. Stop there.
 
    **Standard** (about 250-450 words) and **deep** (up to about 700), in this order:
    1. **Decision** and confidence, in the first line.
@@ -62,6 +65,7 @@ The user handed you the decision. Your job is to make it, with the analysis that
 
 | Question | Use | Skip |
 |---|---|---|
+| First principles requested, forced choice based on convention, or every option looks poor | First Principles before scoring (counts toward the three methods) | Reopening settled requirements |
 | Why is this happening? (one clear symptom) | 5 Whys | |
 | Why is this happening? (several plausible causes) | Fishbone to list hypotheses, then a discriminating check | Fixing all causes at once |
 | Which few causes matter most? (counts exist) | Pareto, then 5 Whys on the top cause | Pareto without counts |
@@ -83,6 +87,7 @@ Decide, don't interview. Ask only when the decision is a one-way door and the pi
 
 | Mistake | Instead |
 |---|---|
+| “The boss says buy” treated as proof of necessity | Derive the minimum needed, check what can change, and still give the best listed fallback |
 | Running SWOT, PESTEL or a matrix on a small reversible choice | Quick depth: decision, reason, checkpoint |
 | "Thường", "trung bình ngành", "theo kinh nghiệm" figures stated as facts | Label as an assumption, or derive the threshold from the user's numbers |
 | Thresholds with no anchor ("đạt 50 đơn/tuần thì mở rộng") | Anchor to the user's numbers: break-even on their spend, their margin, their date |

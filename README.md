@@ -6,7 +6,7 @@
 
 **A Claude Code plugin marketplace with skills for business, marketing, design, motion video, games and review.**
 
-![Plugin version](https://img.shields.io/badge/mtr-v2.5.0-1f2937?style=flat-square)
+![Plugin version](https://img.shields.io/badge/mtr-v2.6.0-1f2937?style=flat-square)
 ![Skills](https://img.shields.io/badge/skills-13-1f2937?style=flat-square)
 ![Claude Code](https://img.shields.io/badge/Claude_Code-plugin-d97757?style=flat-square)
 
@@ -74,7 +74,7 @@ Skills trigger on their own. To call one directly, use its namespaced name, for 
 
 | Skill | Use it to |
 |---|---|
-| `making-decisions` | Make a decision you delegate, with only the analysis it needs: frame the goal, size the effort to the stakes and how easy it is to undo, pick the method (5 Whys, fishbone, Pareto, SWOT/TOWS, PESTEL, MECE, process map, FMEA, thematic coding, statistics, weighted matrix), and reply with the pick, its numbers, its assumptions and the results that would reverse it. |
+| `making-decisions` | Make a decision you delegate, with only the analysis it needs: frame the goal, size the effort to the stakes and how easy it is to undo, pick the method (First Principles, 5 Whys, fishbone, Pareto, SWOT/TOWS, PESTEL, MECE, process map, FMEA, thematic coding, statistics, weighted matrix), and reply with the pick, its numbers, its assumptions and the results that would reverse it. |
 
 ### Review
 
